@@ -32,6 +32,10 @@ To serve the site with GitHub Pages, set Pages to deploy from the `docs/` folder
 
 `notes/build-plan.md` is the project's plan: the framework, the eras, the renderings and the decisions taken.
 
+## Research
+
+`research/` holds the research files behind the drawing: the case profile (`metz-case-profile.md`, every fact with its value, status, source and date), the buildings table (`metz-buildings.csv`, one row per building or site, with the renderings it appears in), the georeferencing notes and plat overlay (`metz-georef.md`, `metz-georef-plat-overlay.png`), and the earlier report on the Ferrier mills (`ferrier-mills-report.md`). The on-screen text cites only borrowed concepts. The sources for the facts are here.
+
 ## Credits
 
 The 3D engine and drawing conventions are borrowed from the author's earlier series, Where the Cloud Lands.

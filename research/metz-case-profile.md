@@ -1,0 +1,570 @@
+# Metz case profile (academic version)
+
+Session 0 · 2026-12-20 · research only, nothing drawn · for approval before Session 1
+
+Companion files: `metz-buildings.csv` (59 buildings and sites), `metz-georef.md` (control points, fit error, what survives), `metz-georef-plat-overlay.png` (the 1880 plat on the 2017 LiDAR).
+
+## How to read this
+
+Every fact row gives **value**, **unit**, **status**, **source** and **date** (the year the fact holds for). Status follows Part 7 of the plan:
+
+- **documented**: a record, map or photograph shows it
+- **reported**: a county history, biography, later account or memory says it
+- **inferred**: my reasoning from the evidence; the row says what it rests on
+- **unknown**: looked for and not found; the value reads "not found"
+
+No number is estimated to fill a gap. Positions are in feet east (E) and north (N) of the Metz corner (E Metz Rd x S 800 E), from `metz-georef.md`.
+
+### Source keys
+
+| Key | Source |
+|---|---|
+| B80-plat | J. H. Beers & Co., *Atlas of Steuben County, Indiana* (Chicago, 1880), p. 33, Metz plat inset (PDF p. 37). The PDF in the bundle carries the archive.org identifier historicalatlassteu00beer |
+| B80-R, B80-Y | Same atlas, Richland Township map p. 23 (PDF 27); York Township map p. 42 (PDF 46) |
+| B80-Rh, B80-Yh | Same atlas, Richland Township history p. 13 (PDF 17); York Township history p. 11 (PDF 15) |
+| B80-UB | Same atlas, "The United Brethren in Christ," county church history, p. 7 (PDF 11). New in Session 0 |
+| B80-bio | Same atlas, William Ferrier biography, p. 26 (PDF 30) |
+| B80-pat, B80-dir | Same atlas, patrons' directory p. 56 (PDF 60); business directory p. 57 (PDF 61) |
+| B80-cty | Same atlas, county map |
+| H1885 | *History of Steuben County, Indiana* (Inter-State, 1885), as quoted with page numbers in `ferrier-mills-report.md` |
+| ING | Steuben County INGenWeb, "Town History of Metz" (M. Gleason, transcribed from the 1885 history; secondary) |
+| GAZ1880, GAZ1882 | *Indiana State Gazetteer* 1880-81; Polk's 1882-83, Metz entries, as quoted in `ferrier-mills-report.md` |
+| MILLS | `ferrier-mills-report.md` (2026-10-04) |
+| GT | Genealogy Trails 1880 biographies, as summarized in plan Part 8 (site not reachable from this session) |
+| WIKI | Wikipedia "Metz, Indiana," citing Morley 1955, Anspaugh 1997 and Jim Forte Postal History, as summarized in plan Part 8 (leads only) |
+| CHURCH | metzchristianchurch.org, as summarized in plan Part 8 |
+| IVFA | Indiana Volunteer Firefighters Association listing, as summarized in plan Part 8 |
+| SR1912 | *Steuben Republican*, 7 Aug 1912, via Steuben Indiana History blog, as summarized in plan Part 8 |
+| PC1920 | Postcard "Consolidated Schools, Metz, Ind." no. 3591, undated |
+| P1950 | Metz vs Hamilton program and Metz Mohawks roster, 21 Nov 1950 |
+| SF2026 | Spencer Ferrier, note in the Session 0 review, 2026-12-20, with screenshots of a school corporation map of Steuben County and the stats.indiana.edu map of Metz |
+| UNSD | US Census TIGER/Line 2024, unified school districts, Indiana (tl_2024_18_unsd), read 2026-12-20 |
+| MAP1936 | Indiana State Highway Commission, Map of Steuben County, Cultural (1936), Indiana Memory p15078coll8/id/919; screenshots only: the Metz area (bundle) and the legend panel (Spencer, 2026-12-20). The map is a survey of school bus and mail routes plus buildings by type |
+| AT16 | Later atlas, p. 16 of 56 on archive.org; title and year unknown; screenshot |
+| AE1990 | Color oblique aerial print, facing northwest; date not known, likely 1970s to about 1990 (Spencer, 2026-12-20; earlier given as about 1990). The key keeps its old name. If it is from the 1970s, the photo belongs to Era 5 as much as Era 6, and rendering E's "about 1990" should read "1970s to about 1990" |
+| ESRI | Esri/Maxar aerial screenshot of the village (date not shown) |
+| GE | Google Earth historical imagery, same view of the village, screenshots by Spencer, 2026-12-20: 4 Apr 1994, 6 Apr 1998, 6 Sep 2003, 22 Sep 2004, 31 Mar 2005, 27 Aug 2010, 26 Oct 2015, 28 Oct 2019, 28 Sep 2025 (the timeline also lists 1985, 2006 to 2008, 2013 and 2024, not sent). About 2.8 ft per screen px from the 300 m bar; positions placed to about 30 ft |
+| KPC2017 | Amy Oberlin, "Earth Friendly Recyclers open in Metz," *KPC News* (Herald Republican), April 7, 2017, updated April 8, 2017; screenshots by Spencer, 2026-12-20 (kpcnews.com not reachable from this session) |
+| GAI2026 | Google search AI overview, screenshots by Spencer, 2026-12-20; a lead only, citing KPC News (2012, 2017), FMCSA and business directories |
+| SV | Google Street View screenshots, Spencer, 2026-12-20: S 800 E north of the corner (May 2023; Jun 2009), 2024 S 800 E (Jun 2009), 8025 E 200 S (Oct 2013; Sep 2023 also listed), the church at 1932 S 800 E and a view east up the school drive (dates not shown) |
+| LIDAR | USGS 3DEP 1 m DEM, Indiana Statewide LiDAR 2017 (flown Mar to Apr 2017, QL2), read 2026-12-20 |
+| TIGER | US Census TIGER/Line 2024 roads, linear water, places, county subdivisions, read 2026-12-20 |
+| PEP | US Census Bureau, sub-county population estimates 2020-2023 (sub-est2023_18.csv), read 2026-12-20 |
+
+## Findings from Session 0 that change the plan
+
+1. **The United Brethren church is found** (conflict 3). The atlas's county church history (B80-UB, p. 7) says the first UB class met in 1841 at David Waller's house, one mile southeast of Metz, and that its growth "is seen to-day in the Mount Pleasant class and the beautiful church on the hill one-half mile east of Metz." The Richland map draws a church symbol just south of the township road at the half-mile road (E 2,746, N -549); the 1936 map draws a church and cemetery at the same crossing; the LiDAR shows a low rise there (987 to 991 ft, against 970 ft in the swale between it and the village). The UB church stood half a mile east, which is why the village plat does not draw it. A church still stands on the site today, at the SE corner of E Metz Rd and S 850 E (Spencer, 2026-12-20), 73 ft from the 1880 symbol: the second church of the place has kept its site for about 150 years.
+2. **The "north of town" owners in Part 8 are a misreading.** S. V. Scott, M. E. Scott, Joel Fox, J. M. Rodgers, Henry Twichell, Sam'l Harper, Mud Lake, Goodrich Lake and Beaver Dam Lake are on the Mill Grove Township map (T38N R12E, the county's northwest corner), printed on p. 33 above the Metz inset. The land north of Metz is on the York map: J. Robinson 160 a with School District No. 1, O. Finch 35 a, C. Rakestraw 57.50 a, Townsend & Robinson, Roxana A. Barron, N. Pettit 95.50 a, S. A. Powers 80 a, Elizabeth Wood 84 a.
+3. **The side street east of the N-S road is not Water St.** It follows the unnamed street that divides Ferrier's Addition between lots 5 and 6 (fitted to within 14 to 23 ft). Water St survives too, 190 ft further east, as the south leg of the rounded Washington St loop.
+4. **The 1880 Store & P.O. stood south of Main**, on the northeast corner of the N. Pettit tract in Richland Sec. 6, outside the platted additions; the Hotel stood north of Main on Original Town lot 9.
+5. **A. Williams's blacksmith shop was 0.45 mile west** of the corner on the township road (Sec. 6), not at the village.
+6. **Fish Creek at the mill crossing is a named legal drain.** TIGER carries the creek at E Metz Rd as both "Fish Crk" and "Myron Powers Ditch." Other named drains around Metz carry 1880 landholder names: Waller Ditch, G Powers (on the West Branch), Creel Ditch, Burch Ditch (conflict 5, partly).
+7. **State roads came within a mile.** US 20 crosses S 800 E exactly 5,288 ft north of the corner. TIGER names the road continuing north from that junction "Old State Rd 1"; State Road 1 today ends at US 20 about 3.5 miles further west. The Indiana Toll Road (I-80/90) passes 1.45 miles northeast of the corner at its nearest point, where it crosses US 20 about a mile east and a mile north of Metz.
+8. **The 1959 school split runs down Main St.** Metz students were split between Angola and Hamilton, with Edon, Ohio also open (Spencer). The Census school district map puts the Hamilton and Steuben County MSD line exactly on the E Metz Rd centerline through the village, along the York and Richland township line. The township line the 1854 plat straddled now divides the village's children between two districts. That the 1959 split followed the same line is inferred.
+9. **The OCR is wrong on two Ferrier dates.** The archive.org text layer reads the marriage as 1860 and David Ferrier's death as 1864; the printed page reads 14 March 1850 and June 1854. The plan's dates stand.
+10. **The 1919 school building still stands** (conflict 11). Spencer identifies the orange-brick building east of the village as the Metz school and the building beside it as the gym. On the aerials they are the two large buildings on the rise east of the Washington St loop: the school at about E 518, N 402 (roof about 100 x 67 ft), the gym at about E 570, N 312 (about 87 x 92 ft). The school stands about 160 ft east-southeast of the 1880 school symbol, so the 1919 building went up beside the old school lot. The largest relict at Metz is not the church but the school that closed in 1959.
+
+## Era 1. Entry, 1835 to 1849
+
+### 1. Who produced the space?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| First land entry, Richland Township | John Douglass, W ½ NW ¼ Sec. 20 | entry | reported | B80-Rh | 11 Oct 1835 |
+| First land entry, York Township | Richard Peters, fractional Sec. 4 | entry | reported | B80-Yh | 12 May 1836 |
+| First settler on the Metz site | Fayette Barron, cabin "on the site of the present village" | person | reported | B80-Yh (summer 1836); ING (fall 1836) | 1836 |
+| Barron's entry | 160 | acres, Sec. 32 | reported | H1885 via MILLS | 1836 or later |
+| Other first settler | Joseph Bennett | person | reported | ING | not found |
+| Powers family entries | Calvin and Clark entered "a large tract" in York Twp.; Stephen A. and Winn arrived 8 July 1837; Winn bought 120 a in Sec. 29 | persons, acres | reported | GT | 1836 to 1838 |
+| Origin of York's early settlers | "most" from New York State | share | reported | B80-Yh | 1830s |
+| First frame house, Richland | Gera Goodale | building | reported | B80-Rh | 1843 |
+| First mill, Richland | Horatio E. Gordon (site not given) | mill | reported | B80-Rh | spring 1842 |
+| First store near Metz | Henry Letcher, half a mile south | store | reported | ING | 1841 |
+| United Brethren class | organized at David Waller's house, 1 mi SE of Metz | congregation | reported | B80-UB | 1841 |
+| Disciples congregation | organized by Disciples from Bedford, Ohio; Burdett B. Goodale, pastor | congregation | reported | B80-Yh | 1842 |
+| Same, church's own account | 10 Christians met in the home of DeWitt Goodale | congregation | reported | CHURCH | Jan 1843 |
+| Andrew and Catherine Ferrier settle in York Twp. | Andrew died soon after | household | reported | B80-bio | 1844 |
+| Pepper Mill built on Fish Creek | builder Andrew Ferrier (B80-Yh; H1885 pp. 606, 617); David Ferrier (H1885 p. 607; ING) | grist mill | reported | B80-Yh; H1885 via MILLS; ING | 1844 |
+| David Ferrier's household arrives | from Williams Co., Ohio, to a farm half a mile east of the later village; opens a store | household, store | reported | B80-bio; H1885 p. 685 via MILLS | 1849 |
+
+### 2. What did the state do?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Federal survey grid | T37N (York) and T36N (Richland), R15E, 2nd P.M.; Metz corner is the Secs. 31/32 and 5/6 corner on the township line | PLSS | documented | B80-R; B80-Y; B80-plat | survey date not found |
+| Land offered as federal entries | entries recorded from 1835 | entries | reported | B80-Rh; B80-Yh | 1835 to 1836 |
+| Richland made a township | separated from Otsego Township | civil township | reported | B80-Rh | May 1839 |
+| First justice of the peace, York | Stephen A. Powers | office | reported | B80-Yh | not found |
+| First school, York | log cabin near the later Powers Schoolhouse, taught by Winn Powers | school | reported | B80-Yh via plan Part 8 | winter 1838 |
+| Frame York Schoolhouse | built | school | reported | B80-Yh via plan Part 8 | 1844 |
+| Metz post office established | 1849 (Forte) or 1850 (H1885) | post office | reported | WIKI; H1885 via MILLS | 1849 or 1850 |
+| First postmaster | Joseph Bennett; where the office stood is not found | person | reported | ING | 1849 or 1850 |
+
+### 3. What did distance allow?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Letcher store to the later corner | "half a mile" south; the 1880 Letcher heirs tract centre is 0.76 mi south | mi | reported / documented (tract) | ING; B80-R | 1841; 1880 |
+| Ferrier farm store to the corner | half a mile east | mi | reported | B80-bio | 1849 |
+| Pepper Mill site to the corner | 0.94 (Fish Creek at E Metz Rd, E 4,970) | mi | documented (crossing); inferred (mill at the crossing, medium-high) | TIGER; MILLS | 1844 |
+| The Powers settlement | on "the main east and west road through the county," known "for a hundred miles each way"; 1 mi north of the corner | mi | reported | B80-Yh | 1830s |
+| Railroad in reach | none found for this era | | unknown | | 1849 |
+
+### 4. Where did functions move?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Functions near, not at, the corner | store ½ mi S, store ½ mi E, mill 0.94 mi E, worship in farmhouses, school in a cabin 1 mi N | pattern | inferred from the rows above | ING; B80-bio; B80-UB; B80-Yh | 1836 to 1849 |
+
+### 5. What does the place mean?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Origin of the name "Metz" | not found | | unknown | | |
+| The Pepper Mill's name | "facetiously said that it cracked two grains of corn into three pieces" | quotation | reported | B80-Yh | 1844 onward |
+
+### Velocity counts, Era 1
+
+| Measure | Count | Status | Source |
+|---|---|---|---|
+| Businesses at the corner | 0 | inferred (none reported before 1851) | ING |
+| Businesses within about 1 mi | 3 by 1849 (Letcher store 1841, Pepper Mill 1844, Ferrier store 1849) | reported | ING; B80-Yh; B80-bio |
+| Institutions | 1 to 2: post office (1849 or 1850); congregations meeting in houses (UB 1841, Disciples 1842 or 1843) | reported | WIKI; H1885; B80-UB; B80-Yh |
+| Buildings standing at the corner | 1 (Barron cabin) | reported | B80-Yh |
+| Plats recorded | 0 | inferred (survey 1854) | B80-Rh |
+| People, Metz | not found | unknown | |
+| People, York and Richland townships | not found (1840 census counts not gathered) | unknown | |
+| Land use round the corner | not found | unknown | |
+
+### Sociometabolic note (fits here: why a water mill sat on Fish Creek)
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Drainage area at the crossing | about 30 | sq mi | documented (modern) | MILLS (USGS WBD) | today |
+| Median flow | about 15 | cfs | inferred (scaled from two gauges, one year) | MILLS | 2004 record |
+| Head | low 3, likely 5, high 8 | ft | inferred | MILLS | 1844 |
+| Power | low 0.5, likely 2.7, high 6.4 | hp | inferred | MILLS | 1844 |
+| Output | likely about 18 | bushels of corn meal per 10-hour day | inferred | MILLS | 1844 |
+| Steam already in the township | George Peters steam saw mill, Sec. 4, about 4 mi north | mill | reported | B80-Yh | 1846 |
+
+Reading (Sociometabolic, E W D): the first processing at Metz ran on an organic energy regime, a small water head on a low-gradient creek, so it had to sit where the creek crossed the road and could only grind seasonally. Steam was already available in the township two years later, so water power was a local choice, not the only one.
+
+## Era 2. Formation, 1849 to 1870
+
+### 1. Who produced the space?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| William Ferrier clerks in his father's store, then buys the stock | 4 years as clerk | years | reported | B80-bio | 1849 to about 1853 |
+| William Ferrier marries Olive M. Thompson | (printed page; the OCR reads 1860) | date | reported | B80-bio | 14 Mar 1850 |
+| First goods at the crossroads | Justus Barron, sold to Oscar Swift | store | reported | ING | 1851 |
+| First blacksmith | Joel Wilson | shop | reported | ING | 1851 |
+| First hotels | Dr. E. Pattee (1851); Edward Sargeant (1854) | hotels | reported | ING | 1851, 1854 |
+| First wagon shop | Nathaniel Petitt | shop | reported | ING | 1854 |
+| Warren A. Wood, physician, resident of Metz | from 1851; died 1868 | person | reported | GT | 1851 |
+| David Ferrier dies | (printed page; the OCR reads 1864) | date | reported | B80-bio; H1885 p. 616 via MILLS (27 June) | June 1854 |
+| Village surveyed | by Erastus Farnham for Justus Barron and Jared Graves, on Secs. 31 and 32, T37N R15E | plat | reported | B80-Rh | 22 Aug 1854 |
+| Original Town | 24 lots between Washington St, Main St and Water St, straddling the Sec. 31/32 line | lots | documented | B80-plat | by 1880 |
+| Goodale's Addition | C. W. Goodale, Sec. 32; 18 lots | lots | reported (maker); documented (lots) | B80-Rh; B80-plat | after 1854; date not found |
+| Ferrier's and Barcalow's Additions | "Ferrier & Barcalow," Sec. 5, T36N; 20 lots and 16 lots (21 to 36) | lots | reported (makers); documented (lots) | B80-Rh; B80-plat | after 1854; date not found |
+| United Brethren church | William Ferrier "instrumental in having built the United Brethren Church at Metz, giving largely" | church | reported | B80-bio | 1861 |
+| UB "Bethel" | the Patterson class's "neat church house, known as the 'Bethel,' built in 1861" (Richland Twp.; site not given) | church | reported | B80-UB | 1861 |
+| Disciples (Christian) church built | building | church | reported | WIKI; plan Part 8 | 1864 |
+| Hugh D. Wood begins practice at Metz | with his brother | person | reported | GT | Feb 1861 |
+| T. F. Wood practises at Metz | with his brother 1863 to 1864, then alone | person | reported | GT | 1863 |
+| Mt. Pleasant Lodge No. 239, IOOF | chartered; 7 charter members | lodge | reported | ING | 15 May 1865 |
+| William Ferrier in trade | merchant to 1868; partner with brother Jacob at Metz 1869; alone until summer 1872 | years | reported | B80-bio | 1853 to 1872 |
+
+### 2. What did the state do?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Post office continues | postmasters for 1850 to 1870 not found | | unknown | | |
+| Plat recorded with the county | 1854 (survey) or 1855 (MILLS, from H1885) | year | reported | B80-Rh; MILLS | 1854 or 1855 |
+| Township school at Metz | not found for this era | | unknown | | |
+
+### 3. What did distance allow?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Stage or mail route | not found for this era | | unknown | | |
+| Railroad in the county | not found for this era | | unknown | | |
+
+### 4. Where did functions move?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Trade converges on the crossroads | from farm stores ½ mi S and ½ mi E to goods, smithy and hotel at the corner, three years before the survey | pattern | inferred from the rows above | ING; B80-bio | 1849 to 1854 |
+| First professional to leave for the county seat | Hugh D. Wood to Angola | person | reported | GT | 1869 |
+
+### 5. What does the place mean?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| "Mount Pleasant" as a local name | the UB class and the IOOF lodge both carry it | name | reported | B80-UB; ING | 1865 (lodge) |
+| Names that recur across eras | Barron, Goodale, Porter, Graves, Musser, Wood | names | inferred (continuity unproven) | ING; B80-plat; P1950 | 1836 to 1950 |
+
+### Velocity counts, Era 2
+
+| Measure | Count | Status | Source |
+|---|---|---|---|
+| Businesses at the corner (first listed) | 3 in 1851; 5 by 1854 (2 hotels, goods, smithy, wagon shop); whether all ran at once is not found | reported | ING |
+| Institutions | post office; Disciples church (1864); UB church (1861, ½ mi E); IOOF lodge (1865); physicians 1 (1851) to 3 (1863) | reported | WIKI; B80-bio; ING; GT |
+| Buildings standing | not found | unknown | |
+| Plats and additions recorded | 1 (1854) plus 3 additions with dates not found | reported | B80-Rh |
+| People | not found | unknown | |
+| Land use | not found | unknown | |
+
+Sociometabolic note: none. Part 3 gives this era no fit; the change here is property, the post office and trade, not energy.
+
+## Era 3. Height, 1870 to 1900
+
+### 1. Who produced the space?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Lots platted | 78 (Original Town 24, Goodale's 18, Ferrier's 20, Barcalow's 16) | lots | documented | B80-plat | 1880 |
+| Original Town lot size | about 53 x 153 (fitted scale) | ft | inferred (measured from the plat) | metz-georef.md | 1880 |
+| One-acre tracts north of Goodale's Add. | 6 (P. King, Harriet Musser ½ a, Barbara Vaughn, Wm. Ferrier, Mable Hand, T. P. Dean); each measures 1.05 a | tracts, acres | documented (labels); inferred (area) | B80-plat | 1880 |
+| W. Ferrier Steam Saw Mill | south of Mill St, east of Barcalow's Add. (E 634, N -483) | mill | documented | B80-plat | 1880 |
+| Saw mill operator | Ferrier Wm (1880-81); Reeks William (1882-83); "William Keek/Reek" (1885) | person | documented | GAZ1880; GAZ1882; H1885 via MILLS; ING | 1880 to 1885 |
+| Steam flouring mill at the Fish Creek crossing | "Grist Mill" symbol (E 5,012, N 258); Shaffer & Shinower 1880-81; J. B. Shaffer 1882-85 | mill | documented | B80-R; GAZ1880; GAZ1882; ING | 1880 to 1885 |
+| William Ferrier's land near the creek crossing | 123 (Sec. 5) + 32 (Sec. 4) + 62.50 (York Sec. 32) + 1 (Metz) = 218.5 | acres | documented (map labels) | B80-R; B80-Y; B80-plat | 1880 |
+| Other Ferrier holdings | M. Ferrier 40 a, Anna Ferrier 24 a (Sec. 6); J. Ferrier 123 a (Sec. 17); a parcel marked "W.W.F." in Sec. 4 (reading to check) | acres | documented | B80-R | 1880 |
+| Angola capital in the hinterland | J. J. Kinney 160 a, Sec. 8; probably the Angola banker | acres | documented (holding); inferred (identity) | B80-R | 1880 |
+| Businesses listed | 14: J. W. Goodale furniture and undertaking; Goodale & Stevens, Culver & Norris dry goods; C. S. Myers drugs; Bowsier & Porter hardware; S. D. Porter post office; Caleb Rakestraw hotel; Job Williams blacksmith; B. Burch wagon shop; J. B. Shaffer flouring mill; William Reek saw mill; Henry Rapp shoemaker; Elmus Barron gunsmith; Mrs. Culver millinery | listings | reported | ING | 1885 |
+| Physicians | 4: F. F. (T. F.) Wood, C. W. Goodale, E. F. Stauffer, H. M. Byall | persons | reported | ING; B80-dir | 1885 |
+
+### 2. What did the state do?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Post office | in the "Store & P.O." on the SW corner, Richland Sec. 6 (E -53, N -51) | building | documented | B80-plat | 1880 |
+| Postmaster | Samuel D. Porter | person | reported | ING | 1885 |
+| School | on the plat north of Washington St, east edge of Goodale's Add. (E 374, N 450); "a good school" | school | documented; reported | B80-plat; B80-Rh | 1880 |
+| District schools within about a mile | S.D. No. 1 York, Sec. 31 (E -512, N 4,854); S.D. No. 1 Richland, Sec. 5/8 line (E 1,921, N -4,976) | schools | documented | B80-Y; B80-R | 1880 |
+| Railroad | Fort Wayne, Jackson and Saginaw through Angola, Pleasant Lake and Fremont; a "Proposed" Chicago and Canada Southern line along the county's south edge | lines | documented | B80-cty | 1880 |
+
+### 3. What did distance allow?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Nearest railroad point | Angola | 9 mi | reported | GAZ1880 via MILLS | 1880 |
+| Stage | tri-weekly | trips per week | reported | GAZ1880 via MILLS | 1880 |
+| Post office reach | Metz patrons live in York Secs. 20, 21, 29, 30, 31 and Richland Secs. 4, 6, 8 (to more than a mile out) | sections | reported | B80-pat | 1880 |
+| The other small center | Richland Center (NW Sec. 20): post office, graded school, store | place | reported | B80-Rh | 1880 |
+
+### 4. Where did functions move?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| William Ferrier retires from trade | summer 1872 | date | reported | B80-bio | 1872 |
+| William Ferrier moves to Angola | "identified with her interests as a capitalist" | person | reported | B80-bio | 1875 |
+| Daughters marry into Angola | Amanda to Dr. W. H. Waller of Angola (married at Metz 15 Apr 1875); Dora to Stephen A. Powers of Angola | persons | reported | B80-bio; GT | 1875 to 1880 |
+| Saw mill run by others | Reeks by 1882 | person | documented | GAZ1882 via MILLS | 1882 |
+
+### 5. What does the place mean?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Population | "about two hundred"; 200 | people | reported | B80-Rh; GAZ1880 via MILLS | 1880 |
+| Self-description | "quite a flourishing village"; "a progressive, public-spirited class of citizens" | quotation | reported | B80-Rh | 1880 |
+| Disciples membership | "about 150 members" | members | reported | B80-Yh | 1880 |
+
+### Velocity counts, Era 3
+
+| Measure | Count | Status | Source |
+|---|---|---|---|
+| Businesses listed | 14 (1885). The 1880-81 gazetteer entry is quoted only in part, so its count is not found | reported | ING |
+| Institutions | post office; school; Disciples church; IOOF lodge; 4 physicians (1885); UB church ½ mi E | documented / reported | B80-plat; ING; B80-UB |
+| Building symbols on the plat | 13 (church, school, hotel, store and P.O., saw mill, 8 houses on tracts). Lots carry no symbols, so this is a minimum | documented | B80-plat |
+| Plats and additions | 4 plats, 78 lots | documented | B80-plat |
+| People | about 200 (1880) | reported | B80-Rh |
+| Township population | not found | unknown | |
+| Land use round the corner | farms in 20 to 222 a tracts; woodland, lakes and streams drawn | documented | B80-R; B80-Y |
+
+### Sociometabolic note (fits here: steam reaches the village)
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Steam saw mill in the village | 1 | mill | documented | B80-plat | 1880 |
+| Steam flouring mill replaces the water mill at the creek | "near its site" | mill | reported | H1885 p. 607 via MILLS | by 1880 |
+| Saw mill power | likely 20 (10 to 30) | hp | inferred | MILLS | 1880 |
+| Saw mill output | likely about 3,000 | board feet per 10-hour day | inferred (calibrated to two documented county mills, 3,000 and 4,000) | MILLS | 1880 |
+| Boiler water | about 900 | gallons per day | inferred | MILLS | 1880 |
+
+Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw mill could stand on a village lot by Mill St, fired with its own slabs, and the grist mill at the creek turned to steam as well. Steam was not new to the township (1846), so this is the village catching up, not the arrival of a regime.
+
+## Era 4. Institutional center, 1900 to 1959
+
+### 1. Who produced the space?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Alonzo Williams, blacksmith, "of Metz," with wife and 14 children | household | persons | reported | SR1912 | 1912 |
+| Metz Consolidated School | long two-story brick building, curved Mission-style parapets with shields, taller centre block, end pavilions; about 150 students and staff in front | building | documented | PC1920 | about 1919 to 1920 |
+| Metz Consolidated School, site | standing on the rise east of the Washington St loop, about E 518, N 402, about 160 ft ESE of the 1880 school symbol; roof about 100 x 67 ft | building | documented (standing; Spencer's identification); inferred (size, from GE at about 2.8 ft per px, +/- 10 ft) | SF2026; SV; GE | today |
+| School gymnasium | the basketball gym, always part of the school; the large building beside it, about E 570, N 312; roof about 87 x 92 ft; date built not found | building | reported (use, Spencer); inferred (size) | SF2026; GE | before 1959 |
+| Village houses, when built | most of the houses in the village were built between 1880 and 1950; year built for each not found (assessor) | houses | reported (Spencer) | SF2026 | 1880 to 1950 |
+| Coach and principal | Quentin Shore; Edgar Mills | persons | documented | P1950 | 1950 |
+
+### 2. What did the state do?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| School consolidation | York and Richland township schools consolidated into Metz; kindergarten to grade 12 | school | reported | WIKI | 1919 |
+| US 20 | runs on the Sec. 30/31 line, 1 mi north (5,288 ft at S 800 E) | highway | documented | MAP1936; TIGER | by 1936 |
+| Former State Road 1 | TIGER names the road north from US 20 at the 800 E line "Old State Rd 1"; SR 1 today ends at US 20 about 3.5 mi further west | road | documented (names); dates not found | TIGER | not found |
+| Post office | discontinued 1944 (Blevins and Helbock) or 1959 (Forte) | year | reported | plan Part 8; WIKI | 1944 or 1959 |
+
+### 3. What did distance allow?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Roads at Metz as routes | Main St and the N-S road drawn as solid lines: "school bus & mail routes" | route class | documented | MAP1936 legend | 1936 |
+| The half-mile road east | drawn as a finely dashed double line, which matches "mail routes only" | route class | documented (probable match; low-resolution screenshot) | MAP1936 legend | 1936 |
+| Other line styles | dashed-block lines match "school bus lines only." The diagonal hatching along Main St and the chevrons on the road to the west are not in the part of the legend seen; they may be the "star mail routes" symbol, which the legend sample is too small to match | | unknown | MAP1936 | 1936 |
+| What the map was for | the 1936 survey drew every road as a school bus route, a mail route, both or neither: the routes that tied farms to the Metz school and post office | | documented | MAP1936 legend | 1936 |
+| School transport | not found | | unknown | | |
+| Car, truck and tractor numbers | not found | | unknown | | |
+
+### 4. Where did functions move?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| School functions move in | district schools gathered into the Metz school | pattern | reported | WIKI | 1919 |
+| District schoolhouses round Metz | 4 symbols within about a mile on the later atlas (Secs. 29, 31, 5, 8); dates of closing not found | symbols | documented | AT16 | year of atlas not found |
+| Mail moves out | see post office row | | reported | | 1944 or 1959 |
+
+### 5. What does the place mean?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| School team | the Mohawks | name | documented | P1950 | 1950 |
+| Squad | 10 players: 2 seniors, 5 juniors, 3 sophomores | players | documented | P1950 | 1950 |
+| Officials | Stebing (Auburn), Zerkel (Decatur) | persons | documented | P1950 | 21 Nov 1950 |
+
+### Velocity counts, Era 4
+
+| Measure | Count | Status | Source |
+|---|---|---|---|
+| Building symbols in the village core (from 0.36 mi west of the corner to the half-mile road east) | about 16 dwellings, 13 "small store or business" symbols, 6 "row or group of dwellings" bars, 1 church, 1 school or hotel symbol, 1 cemetery (about 37 symbols; a bar stands for several dwellings, so this is not a building count) | documented (map); counts approximate, from a low-resolution screenshot | MAP1936 and legend |
+| Building symbols at the half-mile road east | about 9 dwellings, 1 church, 1 cemetery (the UB church site of 1880) | documented (map); approximate | MAP1936 |
+| Institutions | consolidated school (from 1919); a church symbol at the NE corner of the crossroads; the Christian church on its 1864 site (not drawn as a church in the NW quarter in 1936; see conflict 28); a school or hotel symbol at the NW corner; a cemetery in the SE quarter; the church and cemetery at the half-mile road east; post office to 1944 or 1959 | documented / reported | PC1920; MAP1936; WIKI |
+| Businesses | 13 "small store or business" symbols in the village core; more than the 1885 list of 14 suggests could still be running, so the symbol may also cover shops at houses | documented (map); approximate | MAP1936 |
+| Businesses, 1886 to 1935 | not found (gazetteers 1884 to 1917 not gathered) | unknown | |
+| Plats | not found (1898 plat book not in the bundle) | unknown | |
+| People | not found | unknown | |
+| Land use | farmstead dwelling dots spread evenly through the sections | documented | MAP1936 |
+
+### Sociometabolic note (fits: throughput on the farmland; cars and trucks)
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Fish Creek at the mill crossing carried as a named drain | "Myron Powers Ditch" (Myron Powers: Metz patron, York Sec. 30, settled 1837) | name | documented (name); date not found | TIGER; B80-pat | today |
+| Other named drains round Metz | Waller Ditch (crosses S 800 E near the Sec. 5/8 corner), Creel Ditch (crosses S 800 E 4,145 ft north), G Powers (West Branch at US 20), Burch Ditch | names | documented (names); dates not found | TIGER | today |
+
+Reading (Sociometabolic, L W C; throughput ecology): the drains named for 1880 landholders show that the farmland round Metz was reworked into a drained, ditched surface. When that happened, and how much it raised output, is not found. Cars, trucks and tractors fit Part 3 here, but no Metz figures were found, so no card should claim a number yet.
+
+## Era 5. Loss of function, 1959 to about 1980
+
+### 1. Who produced the space?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Owners and builders of this era | not found | | unknown | | |
+
+### 2. What did the state do?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Metz school closes | after 40 years; enrollment fell | school | reported | WIKI | 1959 |
+| Where Metz students went | split between Angola and Hamilton; students could also go to Edon, Ohio | | reported | SF2026 | 1959 |
+| Where the split fell | along the township line, Main St: the York side to Angola, the Richland side to Hamilton | | inferred (from today's district line and the townships; not yet found in a 1959 record) | UNSD; TIGER | 1959 |
+| Post office | closed 1959 (Forte) unless it closed in 1944 | | reported | WIKI | 1959 |
+| Indiana Toll Road (I-80/90) | nearest point 7,640 ft (1.45 mi) northeast of the corner, at its US 20 crossing | road | documented (alignment); opening year not found in the sources checked | TIGER | today |
+| I-69 in Steuben County | opening dates not found | | unknown | | |
+
+### 3. What did distance allow?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Paved county roads, commuting, school buses | not found | | unknown | | |
+
+### 4. Where did functions move?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Schooling | out of Metz to Angola (York side) and Hamilton (Richland side), with Edon, Ohio as another choice | | reported | WIKI (closing); SF2026 (destinations) | 1959 |
+| Trade | businesses close "in the highway era" (plan); no closing dates found | | unknown | | |
+
+### 5. What does the place mean?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Memory of the school and team | not gathered (oral history listed in plan Part 9) | | unknown | | |
+| The township line divides the village again | the line the 1854 plat straddled ("the township line dividing it," B80-Rh) became, by the school split, a line between two school districts; children on opposite sides of Main St go to different schools today | | documented (today); inferred (that it dates from 1959) | B80-Rh; UNSD; SF2026 | 1854; 1959; 2024 |
+
+### Velocity counts, Era 5
+
+| Measure | Count | Status | Source |
+|---|---|---|---|
+| Businesses | not found | unknown | |
+| Institutions | school lost (1959); post office lost (1944 or 1959); church remains | reported | WIKI |
+| Buildings | not found (1960s and 1970s aerials and the 1970 Rockford plat book not gathered) | unknown | |
+| Plats | not found | unknown | |
+| People | not found | unknown | |
+| Land use | not found | unknown | |
+
+Sociometabolic note: Part 3 fits cars and trucks here, but nothing local was found. Leave the card as a proposition without numbers.
+
+## Era 6. Relict crossroads, about 1980 to today
+
+### 1. Who produced the space?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Brick commercial block | 2 stories, two joined sections, flat roofs, storefronts | building | documented | AE1990 | 1970s to about 1990 |
+| Frame commercial building beside it | 2 stories, flat roof, storefront | building | documented | AE1990 | 1970s to about 1990 |
+| Flat-roofed building with overhead doors | garage or service station (probable) | building | documented (form); inferred (use) | AE1990 | 1970s to about 1990 |
+| Houses and barns in the photo | about two dozen frame houses; several red barns | buildings | documented (photo); count approximate | AE1990 | 1970s to about 1990 |
+| Metz Apartments | standing on the NE corner of Main St and S 800 E (Original Town lot 8); main block about 40 x 85 ft with a smaller east wing | building | documented (location); inferred (size, from aerials) | SF2026; ESRI | today |
+| Metz Apartments, form | white two-story frame building (sided), low hipped roof, overhead door and windows on the S 800 E side; a roof antenna | building | documented | SV (May 2023) | 2023 |
+| One-story red brick storefront building | just east of the apartments on the north side of Main | building | documented (form); use and date not found | SV (Jun 2009; May 2023) | 2009 to 2023 |
+| Two-story red brick house | gable roof, chimney, one window boarded; on the SW corner of Main St and S 800 E (Spencer's pin), at about E -55, N -76: the site of the 1880 "Store & P.O." (E -53, N -51). Whether it is the store building itself not found. A concrete foundation of a demolished building lies across Main from it (Street View, Oct 2013; exact lot to confirm) | building; foundation | documented (form, location); inferred (link to the 1880 store) | SV (Oct 2013); SF2026; B80-plat | 2013; today |
+| Metz Christian Church, form | white frame church facing east onto S 800 E (1932 S 800 E): square corner tower with a tall spire at the SE front corner, pointed-arch stained-glass window in the gable, fieldstone foundation, a side wing with a metal roof on the north | building | documented | SV (date not shown) | today |
+| Metz Apartments as the old hotel | the building was the old hotel | | reported | SF2026 | 2026-12-20 |
+
+### 2. What did the state do?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| School district line today | Hamilton Community Schools and Steuben County MSD meet on the centerline of E Metz Rd (Main St) through the village, 0 ft offset in TIGER; the line runs straight 8.5 mi west from the Ohio line along the north edge of Richland and Otsego townships, which lie wholly in the Hamilton district | district line | documented | UNSD; TIGER | 2024 |
+| Metz census-designated place | Metz CDP; land 213,195 m² (0.082 sq mi, 52.7 acres); no water area | CDP | documented | TIGER | 2024 |
+| CDP first recognized | 2022 | year | reported | plan Part 8 | 2022 |
+| Metz population | not found (CDP too recent for the 2020 count; ACS not gathered) | | unknown | | |
+| York Township population | 694 (2020 base); 703 (2023 estimate) | people | documented | PEP | 2020, 2023 |
+| Richland Township population | 404 (2020 base); 407 (2023 estimate) | people | documented | PEP | 2020, 2023 |
+| Fire department | Metz Volunteer Fire Dept., 2105 S. 800 E., District 6; building placed on the west side of S 800 E about 590 ft south of the corner | firehouse | documented (address); inferred (building) | IVFA; ESRI | today |
+| Second church, half a mile east | Mt. Pleasant United Brethren, at the SE corner of E Metz Rd and S 850 E (E 2,790, N -607), on the 1880 UB church site | church | documented (standing, location); reported (name) | SF2026; B80-R | today |
+| The congregation's name over time | the "Mount Pleasant class" of the United Brethren (1880) is still Mt. Pleasant United Brethren today, on the same corner | name | reported | B80-UB; SF2026 | 1880; today |
+| Denomination today | still called United Brethren, so probably the Church of the United Brethren in Christ, the branch that kept the name after the 1889 split, rather than the majority that merged into the Evangelical United Brethren (1946) and the United Methodist Church (1968) | | inferred (to check with the church) | general church history | 1889; 1946; 1968 |
+| Firehouse building | a smaller, darker-roofed building on the site in 1994 and 1998; a large bright-roofed building from Sep 2003 on (built, enlarged or re-roofed between Apr 1998 and Sep 2003); an asphalt lot on its north side added between Oct 2019 and Sep 2025 | building | documented (images); inferred (which change) | GE | 1994 to 2025 |
+| New building east of the loop | red-roofed building with a paved lot to Main St, north side of Main at about E 610 to 700, N 160 to 230; first seen Sep 2025, absent Oct 2019; use not found | building | documented (images); use unknown | GE | 2019 to 2025 |
+| The school and gym (E 500 to 590, N 300 to 450) | the school's roof is bright in every image from Apr 1994; the gym's roof first shows bright in Apr 1998 (re-roofed between 1994 and 1998, inferred; the gym itself is older); rows of trailers or buses parked north of them in 2004 to 2010, and trailers on the lots in 2023; present use not found | buildings | documented (images; identity from Spencer); use unknown | GE; SV; SF2026 | 1994 to 2025 |
+| School building after 1959 | turned over and repurposed as a freight and logistics operation, hauling and storing medical equipment, by the 1990s; since April 2017 the premises of Earth Friendly Recyclers, an electronic-waste drop-off and teardown business that a local family rents the building for; the business name and stock were bought from an earlier Earth Friendly Recyclers on Wohlert Street in Angola | use | reported (Spencer; KPC2017); documented (map label and aerial) | SF2026; KPC2017; Apple Maps (2026-12-20); GE; SV | by the 1990s; April 2017 to today |
+| School address | 8100 E. Metz Road | address | documented | KPC2017 | 2017 |
+| Recycling flows | collection Monday to Friday at the schoolhouse and by appointment; collection days at the Edgerton, Ohio, city hall (third one being prepared in 2017); metal scrap sold to MetalX; many items taken to the Northeast Indiana Solid Waste Management District; fees follow the district's (CRT monitors $7, alkaline batteries $1 in 2017) | flows | reported | KPC2017 | 2017 |
+| Earlier Angola business | Earth Friendly Recyclers at 1400 Wohlert St., Angola, about 2012, under an earlier owner | location | reported (search summary only, not checked against the article) | GAI2026 | about 2012 |
+| Other firms at the address | a motor carrier registered with the FMCSA (USDOT 1800805), intrastate, hauling tools and equipment, at 8100 E. Metz Rd.; a "Tall Garage" in business directories; dates not found. The carrier may be the freight operation Spencer reported (inferred) | firms | reported (search summary only, not checked) | GAI2026 | not found |
+| The loop road to the school | Apple Maps names the rounded Washington St and Water St loop "E County Road 193 S"; TIGER leaves it unnamed | road name | documented (map label) | Apple Maps (2026-12-20); TIGER | today |
+| Metz Christian Church lot | gravel circle drive to 2019; asphalt parking lot by Sep 2025 | | documented | GE | 2019 to 2025 |
+| Building on the NE corner (Metz Apartments) | stands in every image, 1994 to 2025 | building | documented | GE | 1994 to 2025 |
+
+### 3. What did distance allow?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| Distance to US 20 | 1.0 | mi | documented | TIGER | today |
+| Distance to the Toll Road (nearest point) | 1.45 | mi | documented | TIGER | today |
+| Mailing address | Angola, IN 46703 (the fire department's) | address | reported | IVFA | today |
+
+### 4. Where did functions move?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| What remains at the corner | church, firehouse with a pop machine, Metz Apartments, about a dozen houses | functions | reported | WIKI; plan | today |
+
+### 5. What does the place mean?
+
+| Fact | Value | Unit | Status | Source | Date |
+|---|---|---|---|---|---|
+| The 1864 church site still in use | today's Metz Christian Church stands 17 ft from the 1880 plat symbol | ft | documented | B80-plat; ESRI; metz-georef.md | 1880; today |
+| Plat streets still in use | Main, the N-S street, Washington (east part), Water, Mill and the Ferrier's Add. street survive as roads | streets | documented | TIGER; metz-georef.md | today |
+| The name | survives on E Metz Rd, the CDP and the fire department | names | documented | TIGER; IVFA | today |
+
+### Velocity counts, Era 6
+
+| Measure | Count | Status | Source |
+|---|---|---|---|
+| Businesses | in the photo (1970s to about 1990): brick block, frame store, garage (uses not confirmed); today: none found | documented (1990 forms); unknown (today) | AE1990 |
+| Institutions | Metz Christian Church and the fire department in the village; Mt. Pleasant United Brethren half a mile east | documented / reported | ESRI; IVFA; SF2026 |
+| Buildings standing | not counted (parcel data and year built not reachable; the GE screenshots are too coarse to count small buildings) | unknown | |
+| Buildings added or rebuilt, 1994 to 2025 | at least 2 built or rebuilt (the firehouse, 1998 to 2003; the red-roofed building east of the loop, 2019 to 2025) and 1 re-roofed (the gym, 1994 to 1998). Losses not countable at this resolution | documented (images); count is a minimum | GE |
+| Plats | not found | unknown | |
+| People | townships 694 and 404 (2020); Metz itself not found | documented | PEP |
+| Land use | crop fields to the plat edges on three sides; regraded ground NE; ponds NW and SW | documented | LIDAR; ESRI |
+
+Sociometabolic note (card approved by Spencer, 2026-12-20; still an interpretation card, numbered as a proposition): the school building did not fall empty. It turned over and was repurposed for freight and logistics (medical equipment) by the 1990s and then a recycling business, and became a node in material flows that pass through Metz without serving it: freight for medical equipment, then scrap and recycling (Sociometabolic, M D; throughput). It fits Part 3 only if the card stays on the building's reuse and does not call the village an exhaustion ecology or a sacrifice zone. The 2017 newspaper report dates the recycling use and shows its reach: discarded electronics come from the county and from Edgerton, Ohio, and leave as scrap metal and sorted waste for a regional district. It also shows a function moving down the settlement hierarchy, from Angola to the crossroads, because the old school offered space. The start and end of the freight use are not found.
+
+## Velocity line: what can be drawn now
+
+Velocity is net change per decade in the counts above. Only a few points are firm enough to plot:
+
+| Year | Businesses at or near Metz | Institutions | Building count | Status |
+|---|---|---|---|---|
+| 1849 | 3 within 1 mi, 0 at the corner | 1 to 2 | 1 (corner) | reported |
+| 1854 | 5 at the corner | 1 to 2 | not found | reported |
+| 1865 | not found | 4 (post office, 2 churches, lodge) plus 2 to 3 physicians | not found | reported |
+| 1880 to 1885 | 14 | 5 plus 4 physicians | 13 or more (plat minimum) | documented / reported |
+| 1936 | 13 store or business symbols (approximate) | 3 to 4 | about 45 symbols, including 6 bars that each stand for several dwellings | documented (map and legend) |
+| 1970s to about 1990 | about 3 commercial buildings | 1 to 2 | about 25 or more | documented (photo; date not known) |
+| today | none found | 2 | about a dozen houses plus church, firehouse, apartments | reported |
+
+The 1880 plat and the 1936 map count different things (the plat skips buildings on lots), so the line between them is not a measured rate. Filling 1890 to 1930 needs the gazetteers (1884 to 1917) and the 1898 plat book; 1940 to 1980 needs the IHAPI aerials.
+
+## Part 8 conflicts: resolved or flagged
+
+| # | Conflict | Outcome | Basis |
+|---|---|---|---|
+| 1 | Post office opened 1849 or 1850; closed 1944 or 1959 | **Flagged.** Both pairs stand on secondary sources. Opening: 1849 (Forte, via WIKI) against 1850 (H1885). A gap between appointment and operation could explain it, but that is a guess. Closing: 1944 (Blevins and Helbock) against 1959 (Forte) | NARA M841 appointment registers and M1126 site reports settle both |
+| 2 | Where Metz students went in 1959 | **Resolved (reported):** split between Angola and Hamilton, with Edon, Ohio also open (SF2026). Today's district line runs down Main St, so the split most likely followed the township line (York to Angola, Richland to Hamilton; inferred). Still open: a 1959 record of the split, and whether Edon took students by transfer | SF2026; UNSD; State Archives reorganization records; newspapers |
+| 3 | The UB church (1861) and why the plat does not draw it | **Resolved in part, site confirmed.** The UB church stood "on the hill one-half mile east of Metz" (B80-UB), drawn on B80-R at E 2,746, N -549, with a church and cemetery there in 1936; a church still stands on the site today, at the SE corner of E Metz Rd and S 850 E, 73 ft from the 1880 symbol (Spencer's pin, 2026-12-20). Spencer gives its name today as Mt. Pleasant United Brethren, the same "Mount Pleasant class" named in 1880. Not found: whether the building is the original, and whether the cemetery is the "Mount Pleasant Cemetery" listed among Metz cemeteries (probable, inferred from the shared name). Still open: whether Ferrier's 1861 "UB church at Metz" is this church or the 1861 "Bethel" of the Patterson class; and whether the 1936 church symbol at the NE corner of the village (conflict 28) was a second church | B80-UB; B80-R; MAP1936; LIDAR; SF2026 |
+| 4 | Which business closed when; highway or county roads | **Flagged.** New context: US 20 1 mi north by 1936; former SR 1 ran north from US 20 at the 800 E line; the Toll Road passes 1.45 mi northeast at its nearest. No closing dates found | TIGER; MAP1936 |
+| 5 | Was Fish Creek dredged as a county ditch, and when | **Resolved in part.** TIGER names the creek at the crossing "Myron Powers Ditch" as well as "Fish Crk," which points to a legal drain. Date not found | TIGER; County Surveyor drain records |
+| 6 | Plat date 1854 or 1855 | **Flagged, probable reading:** surveyed 22 Aug 1854 (B80-Rh), recorded or counted as platted 1855 (MILLS). Inferred | County Recorder |
+| 7 | Where the first center was | **Flagged.** Stores ½ mi S (1841) and ½ mi E (1849) before trade reached the corner in 1851; Bennett's office site not found | NARA M1126 |
+| 8 | Pepper Mill builder | **Andrew Ferrier as the builder named in the sources, medium-high.** Three passages name Andrew (B80-Yh; H1885 pp. 606-607 and p. 617); one names David (H1885 p. 607), and ING repeats David. The mills report's reading (a family mill on Andrew's land, David as the working builder) remains possible, medium-low. Who ran it after Andrew's death: not found | B80-Yh; MILLS |
+| 9 | Saw mill owner after William's retirement | **Flagged.** "W. Ferrier" on the 1880 plat and "Ferrier Wm" in 1880-81, Reeks by 1882. New lead: a small Sec. 4 parcel marked "W.W.F." near the creek crossing (reading to check), which may mean the son William W. held local property | GAZ1880; GAZ1882; B80-R; deeds |
+| 10 | Was the Chicago and Canada Southern ever built along the south edge | **Flagged, not verified.** The 1880 county map marks it "Proposed"; the Hudson plat on p. 33 also draws it | B80-cty; B80-plat (Hudson) |
+| 11 | School site 1880 and 1919 | **Resolved.** 1880 site placed at E 374, N 450 (documented). The 1919 school still stands about 160 ft ESE of it, at about E 518, N 402, with its gym beside it at about E 570, N 312 (Spencer's identification of the orange-brick building and gym, 2026-12-20; positions from GE). What it was used for after 1959, and when the gym was built, not found | B80-plat; SF2026; SV; GE |
+| 12 | The four symbols on the later atlas | **Resolved in part.** The Sec. 31 and Sec. 8 symbols fall on the 1880 School District No. 1 sites of York and Richland; the Sec. 5 symbol falls at the half-mile road, where 1880 draws the UB church; the Sec. 29 symbol fits the Powers church or school. Closing dates not found; the atlas's title and year are still unknown | AT16; B80-R; B80-Y |
+| 13 | US 20: when routed and paved | **Flagged.** Documented 1 mi north by 1936; route and paving dates not found | INDOT history; MAP1936 |
+| 14 | The 1936 legend | **Resolved in part** (legend panel, Spencer, 2026-12-20). Solid lines are school bus and mail routes; dashed-block lines school bus only; finely dashed lines mail only. Long bars are rows or groups of dwellings, not single long buildings (so M42 is not the school). Stepped L shapes are small stores or businesses. Still open: the hatching and chevrons, and a sharper reading of the two corner symbols (conflict 28) | MAP1936 legend; the full-resolution download from Indiana Memory |
+| 28 (new) | Church and school symbols at the crossroads in 1936 | **Flagged.** On the screenshot the NE corner carries a church symbol (square with a cross) and the NW corner a square with a pennant (school house) or a stepped top (hotel); the two cannot be told apart at this resolution. The Christian church, on the NW block since 1864, has no church symbol of its own. Possible readings: the church symbol is displaced across the road (symbols are about 200 ft wide at map scale); or a second church stood on the NE corner, perhaps the UB church "at Metz" of 1861 (conflict 3). If the NW symbol is a hotel, it fits the 1880 hotel on lot 9 (conflict 27); if a school, it may mark the 1919 school (conflict 11) | MAP1936; B80-plat; full scan. Now that the 1919 school is placed (NE of the corner, about 520 ft east and 400 ft north), a school symbol at the NW corner would be displaced by about 600 ft, so the NW symbol is more likely the hotel or another building; the full scan should settle it | MAP1936; B80-plat; SF2026 |
+| 15 | The half-mile-east cluster | **Resolved in part.** In 1880 it was a small cluster of lots by the half-mile road with the UB church just south (B80-R; B80-UB). That it was also the 1849 Ferrier farm store is still inferred, low | B80-R; B80-UB; B80-bio |
+| 16 | The "main east and west road" of the Powers settlement | **Probable:** the Sec. 30/31 line road that carries US 20, 1 mi north (inferred, medium). Whether the 1830s road kept that line is not found | B80-Yh; MAP1936; TIGER |
+| 17 | Gaskill saw mill, Sec. 5 | **Flagged, not found.** No saw mill symbol other than Ferrier's on the plat | B80-dir; B80-plat |
+| 18 | Church founding 1842 or 1843 | **Flagged.** 1842 (B80-Yh) against January 1843 (CHURCH) | Church history book (not reachable) |
+| 19 (new) | "North of town" owners | **Corrected** (see Findings, item 2) | B80-plat page layout; B80-Y |
+| 20 (new) | A. Williams's blacksmith shop "at the village" | **Corrected:** 0.45 mi west, Sec. 6 | B80-R; metz-georef.md |
+| 21 (new) | Side street east of the N-S road | **Corrected:** the Ferrier's Add. street between lots 5 and 6, not Water St | metz-georef.md |
+| 22 (new) | Ferrier marriage and David's death | **Confirmed** 1850 and 1854 on the printed page; the OCR's 1860 and 1864 are errors | B80-bio image |
+| 23 (new) | Plat scale | Fitted 421 ft per printed inch against the stated 400 (5 percent); internally consistent | metz-georef.md |
+| 24 (new) | Cross symbol south of the village on the Richland map (E 151, N -1,447) | **Flagged:** probably a cemetery; not identified. A "Mount Pleasant Cemetery" is listed among Metz cemeteries on Find a Grave (search result only; pages not reachable) | B80-R |
+| 25 (new) | Dash-dot line north-south through Secs. 31 and 6 on the later atlas | **Flagged:** meaning unknown | AT16 |
+| 26 (still open from Part 8) | Dr. W. H. Waller's two birthplaces in the transcription | **Flagged:** Genealogy Trails not reachable; check the atlas page | GT |
+| 27 (new) | Which corner the hotel stood on | **Flagged.** The 1880 plat draws the Hotel on Original Town lot 9, the NW corner. Spencer reports that today's Metz Apartments, on the NE corner (lot 8), were the old hotel; the two sites are about 100 ft apart across the N-S street, well beyond the plat's 17 to 33 ft fit error. Possible readings: the hotel moved or was rebuilt on the NE corner after 1880 (1885 keeper Caleb Rakestraw); the remembered hotel is a later one; or a building was moved. The apartments may also be the two-story frame commercial building in the oblique photo (1970s to about 1990) (inferred, to confirm). The 1898 plat book, the 1936 map and the IHAPI aerials can show when a building first stood on lot 8 | B80-plat; SF2026; AE1990. New from the aerial series (GE): no large commercial block shows at the NW corner as early as Apr 1994, and the NE corner building stands in every image from 1994. So either the photo's brick block stood elsewhere or came down between the photo (1970s to about 1990) and Apr 1994, or the brick block (two joined flat-roofed sections) is itself today's apartments building, whose roof also shows two sections. Whether the apartments are brick or frame would decide it | B80-plat; SF2026; AE1990; GE. Street View (May 2023) shows the apartments as a white two-story frame building (sided), with a low hipped roof and an overhead door on the S 800 E side, so they are not the brick block; they may be the photo's frame commercial building. A one-story red brick building with a storefront stands just east of it (Jun 2009, May 2023) | B80-plat; SF2026; AE1990; GE; SV |
+
+## Gaps
+
+Not found, and where to look:
+
+- **Dates of the three additions** (Goodale's; Ferrier & Barcalow's) and the plat's recording date: County Recorder.
+- **Footprints and heights** for every building except the Pepper Mill (20 x 20 ft, reported) and the inferred saw mill: Sanborn maps (none known for Metz), the IHAPI aerials, assessor data, photographs.
+- **The 1919 school's site, size and demolition**, and a 1959 record of the Angola and Hamilton split (and of any Edon transfers): State Archives, newspapers, Historical Society.
+- **The brick block, frame store and garage**: their location, uses and dates gone, and whether the frame store is today's Metz Apartments; Spencer's memory sketch is the quickest source.
+- **When the hotel came to the NE corner** (conflict 27), and how many stories the apartments building has.
+- **The date of the oblique photo** (1970s to about 1990). The 1985 Google Earth image will not load (Spencer, 2026-12-20), so the nearest dated views are the IHAPI aerials, the 1970s Rockford plat books and the 1994 Google Earth image.
+- **Businesses 1886 to 1958**: gazetteers 1884 to 1917 (State Library), newspapers.
+- **People**: no Metz count before the CDP; township counts 1840 to 2010 not gathered.
+- **Post office** opening, closing and sites: NARA M841 and M1126.
+- **Highway dates**: US 20 and former SR 1 in Steuben County; the Toll Road; I-69.
+- **Drain dates**: Myron Powers Ditch and the others (County Surveyor).
+- **The 1936 map at full resolution** (the download button on the Indiana Memory page): the two corner symbols, the hatching and chevrons, and a recount; the later atlas's title and year.
+- **The 1898 plat book** pages (family copy): not in the bundle, so the era between C and D has no map.
+- **Year built for standing houses**: Steuben County parcel viewer (not reachable from here).
+
+## Blocked from this session
+
+archive.org and tnmaccess.nationalmap.gov are blocked from the shell. Neither stopped the work: the bundled atlas PDF is the archive.org item, and the LiDAR tiles came from the USGS S3 bucket. Also blocked: INGenWeb, Indiana Memory, Find a Grave, ldsgenealogy, Genealogy Trails and the church website. These hold the 1936 scan, the 1885 town history page, the cemetery listing and the church history book.
