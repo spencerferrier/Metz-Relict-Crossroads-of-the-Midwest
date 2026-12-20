@@ -10,7 +10,7 @@ Created by Spencer Ferrier · Built with Claude Code
 
 ## Two versions
 
-- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): numbered propositions and Chicago author-date citations, given only where a concept is borrowed.
+- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): the full reading, with numbered propositions.
 - **[Public](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)** (`docs/public/`): the same model with plain-language wording.
 
 Only the wording differs. Each version's text lives in its own files, `src/text/<version>.json` and `src/cases/metz/text/<version>.json`, never in the scene code.
@@ -36,7 +36,7 @@ GitHub Pages deploys the `docs/` folder of `main` to https://spencerferrier.gith
 
 ## Research
 
-`research/` holds the research files behind the drawing: the case profile (`metz-case-profile.md`, every fact with its value, status, source and date), the buildings table (`metz-buildings.csv`, one row per building or site, with the renderings it appears in), the georeferencing notes and plat overlay (`metz-georef.md`, `metz-georef-plat-overlay.png`), and the earlier report on the Ferrier mills (`ferrier-mills-report.md`). The on-screen text cites only borrowed concepts. The sources for the facts are here.
+`research/` holds the research files behind the drawing: the case profile (`metz-case-profile.md`, every fact with its value, status, source and date), the buildings table (`metz-buildings.csv`, one row per building or site, with the renderings it appears in), the georeferencing notes and plat overlay (`metz-georef.md`, `metz-georef-plat-overlay.png`), and the earlier report on the Ferrier mills (`ferrier-mills-report.md`). The sources for the facts are here.
 
 ## Credits
 
