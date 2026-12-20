@@ -6,10 +6,12 @@ The reading treats Metz as a palimpsest: a relict crossroads whose built form ou
 
 Created by Spencer Ferrier · Built with Claude Code
 
+**View it:** [academic version](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/) · [public version](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)
+
 ## Two versions
 
-- **Academic** (`docs/`): numbered propositions and Chicago author-date citations, given only where a concept is borrowed.
-- **Public** (`docs/public/`): the same model with plain-language wording.
+- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): numbered propositions and Chicago author-date citations, given only where a concept is borrowed.
+- **[Public](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)** (`docs/public/`): the same model with plain-language wording.
 
 Only the wording differs. Each version's text lives in its own files, `src/text/<version>.json` and `src/cases/metz/text/<version>.json`, never in the scene code.
 
@@ -22,7 +24,7 @@ npm run build:public   # public version into dist/town-public/
 npm run pages          # both, copied into docs/ for GitHub Pages
 ```
 
-To serve the site with GitHub Pages, set Pages to deploy from the `docs/` folder of the default branch.
+GitHub Pages deploys the `docs/` folder of `main` to https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/. The address is case-sensitive.
 
 ## Data
 
