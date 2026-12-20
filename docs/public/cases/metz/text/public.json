@@ -242,11 +242,11 @@
    },
    {
     "key": "D",
-    "year": 1950,
-    "button": "1950",
+    "year": 1951,
+    "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. Most houses in the village were built between 1880 and 1950, so the houses still standing in 1994 are shown here as probable. A 1936 state map shows about thirty-seven buildings, which have not yet been placed on this model.",
+    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. An aerial photograph from 1951 shows the school, the church, a two-part block of stores on the southeast corner, and a row of buildings on the northeast corner. Most houses are hidden by trees in that photograph, so a house still standing in 1994 is shown as probable unless its roof can be seen in 1951 or in a view from the 1960s. A 1936 state map shows about thirty-seven buildings, which have not yet been placed on this model.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -266,7 +266,7 @@
     "button": "1985",
     "name": "After the school",
     "range": "1970s to about 1990",
-    "caption": "The school closed in 1959, and its students went to Angola and Hamilton. The post office closed in 1959, or possibly 1944. A photograph from the 1970s or 1980s shows a two-story brick store building, a frame store, and a garage at the corner, which have not been placed on the model yet. The houses shown are the ones standing in 1994. By the 1990s the school building was being used for freight storage.",
+    "caption": "The school closed in 1959, and its students went to Angola and Hamilton. The post office closed in 1959, or possibly 1944. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -559,13 +559,57 @@
    "osm_building": {
     "name": "Building",
     "use": "Not found"
+   },
+   "M62": {
+    "name": "Store block, west part",
+    "use": "Probably stores",
+    "built": "Not known, standing by 1951",
+    "gone": "Gone by April 1994",
+    "note": "Half of a two-part block on the southeast corner, traced from a 1960s aerial photograph. It is probably the two-story brick building in a photograph from the 1970s or 1980s. Today the corner is an empty lot with old sidewalks."
+   },
+   "M63": {
+    "name": "Store block, east part",
+    "use": "Probably stores",
+    "built": "Not known, standing by 1951",
+    "gone": "Gone by April 1994",
+    "note": "The east half of the block on the southeast corner, traced from a 1960s aerial photograph."
+   },
+   "M64": {
+    "name": "Building east of the storefront",
+    "use": "Not known",
+    "built": "Not known, standing by 1951",
+    "gone": "Gone by April 1994",
+    "note": "Part of the row of buildings on the northeast corner, traced from a 1960s aerial photograph."
+   },
+   "M65": {
+    "name": "Light-roofed building",
+    "use": "Not known",
+    "built": "Not known, standing in the 1960s",
+    "gone": "After 1994, year not known",
+    "note": "East of the side lane, traced from a 1960s aerial photograph. A roof is still there in 1994, and nothing stands there today."
+   },
+   "M66": {
+    "name": "House",
+    "use": "House",
+    "built": "Between 1951 and the 1960s",
+    "gone": "Not known, gone today",
+    "note": "West of S 800 E. The lot is empty in 1951. What happened to it after the 1960s is not known."
+   },
+   "M67": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing in the 1960s",
+    "gone": "Not known, gone today",
+    "note": "West of S 800 E, traced from a 1960s aerial photograph. What happened to it after that is not known."
    }
   },
   "builtRules": {
    "seen94": "Not found, standing by 1994",
    "after94": "After 1994, year not found",
    "unknown": "Not found, standing today",
-   "gone": "Standing"
+   "gone": "Standing",
+   "seen51": "Not known, standing by 1951",
+   "seen60": "Not known, standing in the 1960s"
   },
   "layers": {
    "main": "Main St · Township Line",
@@ -601,8 +645,8 @@
   ],
   "method": [
    "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and stretched four times taller in the three-mile view so the hills show.",
-   "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings before 1994 sit where the 1880 map marks them, and their shapes are a best guess unless a photograph shows them.",
-   "Today’s buildings are mapped outlines, dated by comparing them with aerial photographs from 1994 to 2025. Solid buildings are confirmed for that year and pale ones are probable. Houses standing in 1994 are shown as probable from 1950, since most were built between 1880 and 1950, and a building with no likely date appears only once a record shows it. With “Show what’s gone” on, faint buildings are ones that are gone.",
+   "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings in 1880 sit where that map marks them, and their shapes are a best guess unless a photograph shows them.",
+   "Today’s buildings are mapped outlines, dated by comparing them with aerial photographs from 1951, the 1960s, and 1994 to 2025. The 1960s view has no year, so it is placed at 1960. Solid buildings are confirmed for that year and pale ones are probable. Trees hide most houses in the 1951 photograph, so a house standing in 1994 is shown as probable from 1951 unless an earlier roof can be seen. Buildings that are gone today, such as the stores on the southeast corner, are traced from the 1960s view and appear only in the years a photograph shows them. With “Show what’s gone” on, faint buildings are ones that are gone.",
    "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so highways with no known opening date appear only today. The proposed 1880 railroad is a rough sketch.",
    "The line under the slider counts businesses and public institutions in the years a source lists them. The dotted parts cross years with no count.",
    "The drawing style and the 3D engine come from the author’s earlier series on data centers, Where the Cloud Lands."

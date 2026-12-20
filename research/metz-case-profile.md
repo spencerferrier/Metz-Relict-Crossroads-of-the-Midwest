@@ -578,6 +578,17 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 
 **Conflict 29 (new). Where was Rakestraw's hotel?** The 1880 plat draws one "Hotel," on Original Town lot 9, the northwest corner, and the gazetteers of 1880-81 and 1884-85 list one hotel, Caleb Rakestraw's. That puts his hotel on the northwest corner. Spencer's sense is that it is the building now called the Metz Apartments, on the northeast corner. Both can be true if the hotel moved, if the frame building was moved across the road, or if a later hotel stood on the northeast corner. Settle it with the deeds for lot 9 and for the apartments' lot, the 1897 county directory, and the 1880 census order of households. Flagged.
 
+## Aerial evidence, 1951 and the 1960s (added 2026-12-20)
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| 1951 aerial | about 2.4 ft per pixel, fitted to today's roads within about 1 ft at three junctions; most houses sit under trees and cannot be read one by one | documented | AE1951 (Spencer's screenshots) | 1951 |
+| Roofs on today's outlines, 1951 | the church, the school and a building on the gym's site, the apartments and storefront, the white house at 8050, OSM 5, 11, 12, 14 and 49 | documented (reading at the limit of the image) | AE1951 | 1951 |
+| Roofs on today's outlines, 1960s | OSM 3, 4, 13, 15, 16, 19 and 20 as well | documented | HA1960 (year not given, placed at 1960) | 1960s |
+| Lost buildings traced | M62 and M63 (two-part block on the SE corner, 1951 to before Apr 1994), M64 (NE row, 1951 to before 1994), M65 (light-roofed building east of the lane, 1960s to after 1994), M66 and M67 (houses west of S 800 E, 1960s; M66's lot is open in 1951) | documented (positions +/-5 ft) | AE1951; HA1960; GE 1994 | 1951 to 1994 |
+| Brick block of the oblique photo | probably M62 and M63, the two-part block on the SE corner | inferred | HA1960; oblique photo | 1970s to about 1990 |
+| Rendering D year | moved from 1950 to 1951 to match the aerial | method | | |
+
 ## Gaps
 
 Not found, and where to look:

@@ -11,7 +11,7 @@ page.on('pageerror', (e) => console.log('[page error]', e.message));
 await page.goto(`http://127.0.0.1:${port}/index.html`);
 await page.waitForFunction(() => window.__ready, null, { timeout: 300000 });
 await page.evaluate(() => document.fonts.ready);
-const names = { A: '1849', B: '1854', C: '1880', D: '1950', E: '1985', F: 'today' };
+const names = { A: '1849', B: '1854', C: '1880', D: '1951', E: '1985', F: 'today' };
 for (const k of Object.keys(names)) {
   const url = await page.evaluate((key) => window.__social(key), k);
   const f = `${outdir}/metz-${k}-${names[k]}.png`;
