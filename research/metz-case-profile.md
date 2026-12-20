@@ -28,7 +28,8 @@ No number is estimated to fill a gap. Positions are in feet east (E) and north (
 | B80-cty | Same atlas, county map |
 | H1885 | *History of Steuben County, Indiana* (Inter-State, 1885), as quoted with page numbers in `ferrier-mills-report.md` |
 | ING | Steuben County INGenWeb, "Town History of Metz" (M. Gleason, transcribed from the 1885 history; secondary) |
-| GAZ1880, GAZ1882 | *Indiana State Gazetteer* 1880-81; Polk's 1882-83, Metz entries, as quoted in `ferrier-mills-report.md` |
+| GAZ1880, GAZ1882 | *Indiana State Gazetteer and Business Directory* 1880-81 (full Metz entry, vol. 1, p. 520 to 521, transcribed at ldsgenealogy.com, sent by Spencer 2026-12-20); Polk's 1882-83, Metz entry, as quoted in `ferrier-mills-report.md` |
+| GAZ1884 | Polk's *Indiana State Gazetteer and Business Directory* 1884-85, Metz entry (archive.org item polksindianastat18841885rlpo, p. 492; page image sent by Spencer 2026-12-20) |
 | MILLS | `ferrier-mills-report.md` (2026-10-04) |
 | GT | Genealogy Trails 1880 biographies, as summarized in plan Part 8 (site not reachable from this session) |
 | WIKI | Wikipedia "Metz, Indiana," citing Morley 1955, Anspaugh 1997 and Jim Forte Postal History, as summarized in plan Part 8 (leads only) |
@@ -227,7 +228,12 @@ Sociometabolic note: none. Part 3 gives this era no fit; the change here is prop
 | Original Town lot size | about 53 x 153 (fitted scale) | ft | inferred (measured from the plat) | metz-georef.md | 1880 |
 | One-acre tracts north of Goodale's Add. | 6 (P. King, Harriet Musser ½ a, Barbara Vaughn, Wm. Ferrier, Mable Hand, T. P. Dean); each measures 1.05 a | tracts, acres | documented (labels); inferred (area) | B80-plat | 1880 |
 | W. Ferrier Steam Saw Mill | south of Mill St, east of Barcalow's Add. (E 634, N -483) | mill | documented | B80-plat | 1880 |
-| Saw mill operator | Ferrier Wm (1880-81); Reeks William (1882-83); "William Keek/Reek" (1885) | person | documented | GAZ1880; GAZ1882; H1885 via MILLS; ING | 1880 to 1885 |
+| Saw mill operator | Ferrier Wm, "saw mill" (1880-81); Reeks William (1882-83 and 1884-85); "William Keek/Reek" (1885). So William Ferrier still held the mill in 1880-81, after he moved to Angola, and Reeks had it by 1882 (conflict 9) | person | documented | GAZ1880; GAZ1882; GAZ1884; H1885 via MILLS; ING | 1880 to 1885 |
+| Metz in the 1880-81 gazetteer | "Stands on line between Richland and York townships ... 9 miles east of Angola, the county seat, and nearest rail approach. Contains United Brethren church and district school. Has tri-weekly stage route to Angola. Population 200. Mail daily. N. Pettit, postmaster." | entry | documented | GAZ1880 | 1880-81 |
+| Businesses, 1880-81 | 22 trades: Austin (blacksmith), Barfarow (carpenter), Barron (gunsmith), Dunham (stock dealer), Ferrier (saw mill), Hall (milliner), Hight (harness maker), La Rue & Hoose (carpenters), McCain (agricultural implements), Pettit & Finala (general store), Rakestraw (hotel), Rapp & La Rue (shoemakers), Rummels (general store), Schmiser (wagon maker), Shaffer & Shinower (flour mill), Simmons (furniture), Souders (undertaker), Mrs. Stevens (milliner), Stoner (drugs), Townsend (live stock), Wetherell (livery), Williams (blacksmith). Also 2 physicians (T. F. Wood, N. C. Woodcox), a dentist (A. T. Young), a justice (B. Allman), a music teacher (J. Bergman), and 2 clergy (Rev. George Bechtol, United Brethren; Rev. R. A. Griffin, Disciple) | listings | documented | GAZ1880 | 1880-81 |
+| Metz in the 1884-85 gazetteer | "Population 225. Stage tri-weekly to Butler; fare, $1. Produce and live stock are shipped. S D Porter, postmaster." Angola is named as the banking town and shipping station | entry | documented | GAZ1884 | 1884-85 |
+| Businesses, 1884-85 | 23 trades: Austin (blacksmith), Barron (gunsmith), Bauersox & Norris (general store), Bunch (wagon maker), Dunham, Foster and Townsend (live stock), Goodale & Kogin (undertakers), Goodale & Stevens (general store), Mrs. Hoose and Mrs. Stevens (milliners), La Rue & Hoose and La Rue & Sickles (carpenters), Meyers & Co (drugs), Porter Bros (hardware and tinware), S. D. Porter (hardware), Rakestraw (hotel), Rapp (shoemaker), Reeks (saw mill), Shaffer (flour mill), Warner (agricultural implements), Wetherell (livery), Williams (blacksmith). Also 3 physicians (Stauffer, Wickham, T. F. Wood) and a justice (Allman) | listings | documented | GAZ1884 | 1884-85 |
+| Turnover, 1880-81 to 1884-85 | 13 of the 22 trades of 1880-81 are gone from the 1884-85 list, and 14 new ones appear; Rakestraw's hotel, the mills, the blacksmiths and the stock dealers carry through | listings | documented (count); inferred (reading) | GAZ1880; GAZ1884 | 1880 to 1885 |
 | Steam flouring mill at the Fish Creek crossing | "Grist Mill" symbol (E 5,012, N 258); Shaffer & Shinower 1880-81; J. B. Shaffer 1882-85 | mill | documented | B80-R; GAZ1880; GAZ1882; ING | 1880 to 1885 |
 | William Ferrier's land near the creek crossing | 123 (Sec. 5) + 32 (Sec. 4) + 62.50 (York Sec. 32) + 1 (Metz) = 218.5 | acres | documented (map labels) | B80-R; B80-Y; B80-plat | 1880 |
 | Other Ferrier holdings | M. Ferrier 40 a, Anna Ferrier 24 a (Sec. 6); J. Ferrier 123 a (Sec. 17); a parcel marked "W.W.F." in Sec. 4 (reading to check) | acres | documented | B80-R | 1880 |
@@ -240,6 +246,8 @@ Sociometabolic note: none. Part 3 gives this era no fit; the change here is prop
 | Fact | Value | Unit | Status | Source | Date |
 |---|---|---|---|---|---|
 | Post office | in the "Store & P.O." on the SW corner, Richland Sec. 6 (E -53, N -51) | building | documented | B80-plat | 1880 |
+| Who kept the Store & P.O. | N. Pettit was postmaster in 1880-81 and Pettit & Finala kept a general store, so the plat's "Store & P.O." is probably theirs. The N. Pettit tract on the plat lies to the southwest. Today's brick house (M56) stands on the site | firm | inferred | GAZ1880; B80-plat | 1880 |
+| The hotel on the plat | Rakestraw's is the only hotel listed in 1880-81 and 1884-85, so the plat's "Hotel" on Original Town lot 9, the NW corner (E -49, N 56), is probably Rakestraw's. The C. Rakestraw tract on the plat also lies on the west side. Today's apartments, reported to be the old hotel, stand on the NE corner (conflict 29) | building | inferred | GAZ1880; GAZ1884; B80-plat | 1880 to 1885 |
 | Postmaster | Samuel D. Porter | person | reported | ING | 1885 |
 | School | on the plat north of Washington St, east edge of Goodale's Add. (E 374, N 450); "a good school" | school | documented; reported | B80-plat; B80-Rh | 1880 |
 | District schools within about a mile | S.D. No. 1 York, Sec. 31 (E -512, N 4,854); S.D. No. 1 Richland, Sec. 5/8 line (E 1,921, N -4,976) | schools | documented | B80-Y; B80-R | 1880 |
@@ -275,11 +283,11 @@ Sociometabolic note: none. Part 3 gives this era no fit; the change here is prop
 
 | Measure | Count | Status | Source |
 |---|---|---|---|
-| Businesses listed | 14 (1885). The 1880-81 gazetteer entry is quoted only in part, so its count is not found | reported | ING |
+| Businesses listed | 22 trades (1880-81) and 23 (1884-85) in the state gazetteer; 14 in the 1885 county history list, which is shorter | documented | GAZ1880; GAZ1884; ING |
 | Institutions | post office; school; Disciples church; IOOF lodge; 4 physicians (1885); UB church ½ mi E | documented / reported | B80-plat; ING; B80-UB |
 | Building symbols on the plat | 13 (church, school, hotel, store and P.O., saw mill, 8 houses on tracts). Lots carry no symbols, so this is a minimum | documented | B80-plat |
 | Plats and additions | 4 plats, 78 lots | documented | B80-plat |
-| People | about 200 (1880) | reported | B80-Rh |
+| People | about 200 (1880; also the 1880-81 gazetteer); 225 (1884-85 gazetteer) | reported | B80-Rh; GAZ1880; GAZ1884 |
 | Township population | not found | unknown | |
 | Land use round the corner | farms in 20 to 222 a tracts; woodland, lakes and streams drawn | documented | B80-R; B80-Y |
 
@@ -527,7 +535,8 @@ Velocity is net change per decade in the counts above. Only a few points are fir
 | 1849 | 3 within 1 mi, 0 at the corner | 1 to 2 | 1 (corner) | reported |
 | 1854 | 5 at the corner | 1 to 2 | not found | reported |
 | 1865 | not found | 4 (post office, 2 churches, lodge) plus 2 to 3 physicians | not found | reported |
-| 1880 to 1885 | 14 | 5 plus 4 physicians | 13 or more (plat minimum) | documented / reported |
+| 1880-81 | 22 | 5 plus 2 physicians and a dentist | 13 or more (plat minimum) | documented |
+| 1884-85 | 23 | 5 plus 3 physicians | not found | documented |
 | 1936 | 13 store or business symbols (approximate) | 3 to 4 | about 45 symbols, including 6 bars that each stand for several dwellings | documented (map and legend) |
 | 1970s to about 1990 | about 3 commercial buildings | 1 to 2 | about 25 or more | documented (photo; date not known) |
 | today | none found | 2 | about a dozen houses plus church, firehouse, apartments | reported |
@@ -566,6 +575,8 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 | 25 (new) | Dash-dot line north-south through Secs. 31 and 6 on the later atlas | **Flagged:** meaning unknown | AT16 |
 | 26 (still open from Part 8) | Dr. W. H. Waller's two birthplaces in the transcription | **Flagged:** Genealogy Trails not reachable; check the atlas page | GT |
 | 27 (new) | Which corner the hotel stood on | **Flagged.** The 1880 plat draws the Hotel on Original Town lot 9, the NW corner. Spencer reports that today's Metz Apartments, on the NE corner (lot 8), were the old hotel; the two sites are about 100 ft apart across the N-S street, well beyond the plat's 17 to 33 ft fit error. Possible readings: the hotel moved or was rebuilt on the NE corner after 1880 (1885 keeper Caleb Rakestraw); the remembered hotel is a later one; or a building was moved. The apartments may also be the two-story frame commercial building in the oblique photo (1970s to about 1990) (inferred, to confirm). The 1898 plat book, the 1936 map and the IHAPI aerials can show when a building first stood on lot 8 | B80-plat; SF2026; AE1990. New from the aerial series (GE): no large commercial block shows at the NW corner as early as Apr 1994, and the NE corner building stands in every image from 1994. So either the photo's brick block stood elsewhere or came down between the photo (1970s to about 1990) and Apr 1994, or the brick block (two joined flat-roofed sections) is itself today's apartments building, whose roof also shows two sections. Whether the apartments are brick or frame would decide it | B80-plat; SF2026; AE1990; GE. Street View (May 2023) shows the apartments as a white two-story frame building (sided), with a low hipped roof and an overhead door on the S 800 E side, so they are not the brick block; they may be the photo's frame commercial building. A one-story red brick building with a storefront stands just east of it (Jun 2009, May 2023) | B80-plat; SF2026; AE1990; GE; SV |
+
+**Conflict 29 (new). Where was Rakestraw's hotel?** The 1880 plat draws one "Hotel," on Original Town lot 9, the northwest corner, and the gazetteers of 1880-81 and 1884-85 list one hotel, Caleb Rakestraw's. That puts his hotel on the northwest corner. Spencer's sense is that it is the building now called the Metz Apartments, on the northeast corner. Both can be true if the hotel moved, if the frame building was moved across the road, or if a later hotel stood on the northeast corner. Settle it with the deeds for lot 9 and for the apartments' lot, the 1897 county directory, and the 1880 census order of households. Flagged.
 
 ## Gaps
 

@@ -503,21 +503,21 @@
     "use": "Hotel",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "On lot 9 at the corner. Caleb Rakestraw kept a hotel at Metz in 1885."
+    "note": "On lot 9 at the northwest corner. Caleb Rakestraw kept the only hotel listed at Metz in 1880-81 and 1884-85, so this is probably his. Whether it is the building now called the Metz Apartments, across the road, is not settled."
    },
    "store1880": {
     "name": "Store and post office, 1880",
     "use": "Store and post office",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "Samuel D. Porter kept the post office in 1885. A brick house stands on the site today."
+    "note": "N. Pettit was postmaster in 1880-81, and Pettit and Finala kept a general store, so this was probably theirs. Samuel D. Porter, a hardware dealer, had the post office by 1884. A brick house stands on the site today."
    },
    "sawmill": {
     "name": "W. Ferrier steam sawmill",
     "use": "Sawmill (steam)",
     "built": "By 1880",
     "gone": "Not found, last listed in 1885",
-    "note": "South of Mill Street, east of Barcalow’s Addition. William Reek ran a sawmill at Metz in 1885, but whether it was this one is not found.",
+    "note": "South of Mill Street, east of Barcalow’s Addition. William Ferrier still kept the sawmill in 1880-81. William Reeks ran a sawmill at Metz from 1882, probably this one.",
     "mills": true
    },
    "gaskill_h": {
