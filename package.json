@@ -1,0 +1,31 @@
+{
+  "name": "metz-relict-crossroads-of-the-midwest",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Metz, Indiana: a relict crossroads of the Midwest, drawn at true scale on its ground at six moments, read through sociospatial and sociometabolic perspectives.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-town-site.mjs",
+    "build:public": "node scripts/build-town-site.mjs public",
+    "pages": "node scripts/build-town-site.mjs && node scripts/build-town-site.mjs public && node scripts/copy-pages.mjs"
+  },
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "5.3.1",
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "@fontsource/space-mono": "5.3.1",
+    "d3-geo": "3.1.2",
+    "three": "0.187.0",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@geo-maps/earth-lakes-10km": "0.6.0",
+    "esbuild": "0.25.10",
+    "geotiff": "3.0.5",
+    "shapefile": "0.6.6"
+  },
+  "license": "MIT"
+}

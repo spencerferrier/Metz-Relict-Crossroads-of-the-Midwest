@@ -1,0 +1,103 @@
+{
+ "meta": {
+  "series": "Metz Interactive",
+  "version": "public"
+ },
+ "status": {
+  "documented": {
+   "name": "Documented",
+   "gloss": "record, map or photo, drawn solid"
+  },
+  "reported": {
+   "name": "Reported",
+   "gloss": "county history, memory or later account, outline with see-through fill"
+  },
+  "inferred": {
+   "name": "Inferred",
+   "gloss": "reconstruction, pale ghost, marked probable"
+  },
+  "unknown": {
+   "name": "Not found",
+   "gloss": "dashed wireframe"
+  }
+ },
+ "units": {
+  "mi": "mi",
+  "ft": "ft",
+  "lots": "lots",
+  "plats": "plats",
+  "members": "members",
+  "people": "people",
+  "hp": "hp",
+  "board feet per day": "board feet a day",
+  "houses": "houses",
+  "listings": "listings",
+  "ft RMSE": "ft RMSE"
+ },
+ "approxPrefix": "about ",
+ "legendTitle": "How solid a thing looks shows how well it is known",
+ "sourcesTitle": "Sources",
+ "credit": "Created by Spencer Ferrier · Built with Claude Code",
+ "variables": {
+  "title": "Variables",
+  "n": "Node",
+  "K": "Capital",
+  "E": "Energy",
+  "W": "Water",
+  "M": "Materials",
+  "L": "Land, labor",
+  "H": "Heat",
+  "C": "Pollutants, runoff",
+  "Δ": "Rate effects",
+  "D": "Output that leaves",
+  "R": "Rents, revenues",
+  "S": "Sign value",
+  "P": "Legitimacy, contestation"
+ },
+ "propositions": {
+  "Pr1": {
+   "name": "Pr1, a produced crossroads",
+   "claim": "Metz was produced as a place while property, the state and everyday travel converged on the crossroads, and it lost its functions when each was reorganized around a larger center (Gottdiener 1985; Pred 1984)."
+  }
+ },
+ "references": [
+  {
+   "id": "gottdiener-1985",
+   "cite": "Gottdiener 1985",
+   "sort": "gottdiener 1985",
+   "text": "Gottdiener, Mark. 1985. <i>The Social Production of Urban Space</i>. Austin: University of Texas Press."
+  },
+  {
+   "id": "pred-1984",
+   "cite": "Pred 1984",
+   "sort": "pred 1984",
+   "text": "Pred, Allan. 1984. “Place as Historically Contingent Process: Structuration and the Time-Geography of Becoming Places.” <i>Annals of the Association of American Geographers</i> 74 (2): 279–97."
+  },
+  {
+   "id": "brenner-katsikis-2020",
+   "text": "Brenner, Neil, and Nikos Katsikis. 2020. “Operational Landscapes: Hinterlands of the Capitalocene.” <i>Architectural Design</i> 90 (1): 22–31."
+  },
+  {
+   "id": "brenner-ghosh-2025",
+   "cite": "Brenner and Ghosh 2025",
+   "sort": "brenner ghosh 2025",
+   "text": "Brenner, Neil, and Swarnabh Ghosh. 2025. “The Monster ‘Within’: Capitalist Urbanization as Geometabolic Escalation.” <i>Development and Change</i> 56 (4–5): 668–728."
+  },
+  {
+   "id": "friedmann-mcmichael-1989",
+   "text": "Friedmann, Harriet, and Philip McMichael. 1989. “Agriculture and the State System: The Rise and Decline of National Agricultures, 1870 to the Present.” <i>Sociologia Ruralis</i> 29 (2): 93–117."
+  },
+  {
+   "id": "cochrane-1958",
+   "text": "Cochrane, Willard W. 1958. <i>Farm Prices: Myth and Reality</i>. Minneapolis: University of Minnesota Press."
+  },
+  {
+   "id": "fischer-kowalski-haberl-2007",
+   "text": "Fischer-Kowalski, Marina, and Helmut Haberl, eds. 2007. <i>Socioecological Transitions and Global Change: Trajectories of Social Metabolism and Land Use</i>. Cheltenham, UK: Edward Elgar."
+  },
+  {
+   "id": "malm-2016",
+   "text": "Malm, Andreas. 2016. <i>Fossil Capital: The Rise of Steam Power and the Roots of Global Warming</i>. London: Verso."
+  }
+ ]
+}

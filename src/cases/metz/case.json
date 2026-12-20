@@ -1,0 +1,497 @@
+{
+ "case": {
+  "id": "metz",
+  "name": "Metz",
+  "place": "Metz, Steuben County, Indiana",
+  "as_of": "2026-12-20",
+  "profile": "Metz case profile, Session 0 (approved 2026-12-20)",
+  "status_values": [
+   "documented",
+   "reported",
+   "inferred",
+   "unknown"
+  ]
+ },
+ "facts": {
+  "survey_date": {
+   "label": "Village surveyed",
+   "value": "22 August 1854",
+   "status": "reported",
+   "source": "Richland Township history, 1880 atlas p. 13",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "surveyor": {
+   "label": "Surveyor and proprietors",
+   "value": "Erastus Farnham, for Justus Barron and Jared Graves",
+   "status": "reported",
+   "source": "Richland Township history, 1880 atlas p. 13",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "plats": {
+   "label": "Plats on the 1880 map",
+   "value": 4,
+   "unit": "plats",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33: Original Town, Goodale's, Ferrier's and Barcalow's additions",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "lots": {
+   "label": "Lots platted",
+   "value": 78,
+   "unit": "lots",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33 (24 + 18 + 20 + 16)",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "addition_dates": {
+   "label": "Dates of the three additions",
+   "value": null,
+   "status": "unknown",
+   "source": "not found; County Recorder",
+   "date": "",
+   "refs": []
+  },
+  "township_line": {
+   "label": "Main Street",
+   "value": "the line between York and Richland townships",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33 ('Township Line')",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "post_office": {
+   "label": "Post office",
+   "value": "in the store on the southwest corner",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33 ('Store & P.O.')",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "postmaster_1885": {
+   "label": "Postmaster, 1885",
+   "value": "Samuel D. Porter",
+   "status": "reported",
+   "source": "Town history of Metz, transcribed from the 1885 county history",
+   "date": "1885",
+   "refs": [
+    "ingenweb"
+   ]
+  },
+  "hotel": {
+   "label": "Hotel",
+   "value": "on lot 9, the northwest corner",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "hotel_1885": {
+   "label": "Hotel keeper, 1885",
+   "value": "Caleb Rakestraw",
+   "status": "reported",
+   "source": "Town history of Metz, transcribed from the 1885 county history",
+   "date": "1885",
+   "refs": [
+    "ingenweb"
+   ]
+  },
+  "church_members": {
+   "label": "Disciples membership",
+   "value": 150,
+   "approx": true,
+   "unit": "members",
+   "status": "reported",
+   "source": "York Township history, 1880 atlas p. 11",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "church_founded": {
+   "label": "Disciples congregation organized",
+   "value": "1842",
+   "status": "reported",
+   "source": "York Township history, 1880 atlas p. 11",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "school_1880": {
+   "label": "School",
+   "value": "'a good school'",
+   "status": "reported",
+   "source": "Richland Township history, 1880 atlas p. 13",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "population_1880": {
+   "label": "People",
+   "value": 200,
+   "approx": true,
+   "unit": "people",
+   "status": "reported",
+   "source": "Richland Township history, 1880 atlas p. 13 ('about two hundred')",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "angola_distance": {
+   "label": "Nearest railroad",
+   "value": 9,
+   "unit": "mi",
+   "status": "reported",
+   "source": "Indiana State Gazetteer 1880-81, as quoted in the Ferrier mills report",
+   "date": "1880",
+   "refs": [
+    "mills2026"
+   ]
+  },
+  "sawmill": {
+   "label": "Steam saw mill",
+   "value": "W. Ferrier Steam Saw Mill",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "sawmill_operator": {
+   "label": "Saw mill listed under",
+   "value": "William Ferrier (1880-81); William Reeks (1882-83)",
+   "status": "documented",
+   "source": "Indiana State Gazetteers 1880-81 and 1882-83, as quoted in the Ferrier mills report",
+   "date": "1880 to 1882",
+   "refs": [
+    "mills2026"
+   ]
+  },
+  "sawmill_hp": {
+   "label": "Saw mill engine",
+   "value": 20,
+   "approx": true,
+   "unit": "hp",
+   "status": "inferred",
+   "source": "Ferrier mills report (likely 20, range 10 to 30)",
+   "date": "1880",
+   "refs": [
+    "mills2026"
+   ]
+  },
+  "sawmill_output": {
+   "label": "Saw mill output",
+   "value": 3000,
+   "approx": true,
+   "unit": "board feet per day",
+   "status": "inferred",
+   "source": "Ferrier mills report, calibrated to two documented county mills",
+   "date": "1880",
+   "refs": [
+    "mills2026"
+   ]
+  },
+  "sawmill_size": {
+   "label": "Saw mill shed",
+   "value": "26 x 64",
+   "unit": "ft",
+   "status": "inferred",
+   "source": "Ferrier mills report",
+   "date": "1880",
+   "refs": [
+    "mills2026"
+   ]
+  },
+  "steam_township": {
+   "label": "First steam saw mill in York Township",
+   "value": "1846",
+   "status": "reported",
+   "source": "York Township history, 1880 atlas p. 11 (George Peters, Sec. 4)",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "house_symbols": {
+   "label": "Houses drawn on the plat in this view",
+   "value": 4,
+   "unit": "houses",
+   "status": "documented",
+   "source": "Metz plat, 1880 atlas p. 33 (A. Gaskill, Emma E. Fast, T. F. Wood and T. P. Dean tracts; Mable Hand and the other one-acre tracts lie north of this view)",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "dwellings": {
+   "label": "Houses on the town lots",
+   "value": null,
+   "status": "unknown",
+   "source": "not found: the plat draws no buildings on lots",
+   "date": "",
+   "refs": []
+  },
+  "businesses_1885": {
+   "label": "Businesses listed",
+   "value": 14,
+   "unit": "listings",
+   "status": "reported",
+   "source": "Town history of Metz, transcribed from the 1885 county history",
+   "date": "1885",
+   "refs": [
+    "ingenweb"
+   ]
+  },
+  "grist_mill": {
+   "label": "Grist mill",
+   "value": "at the Fish Creek crossing, about 0.95 mi east",
+   "status": "documented",
+   "source": "Richland Township map, 1880 atlas p. 23",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "ub_church": {
+   "label": "United Brethren church",
+   "value": "on the hill half a mile east",
+   "status": "documented",
+   "source": "Richland Township map, 1880 atlas p. 23; county church history p. 7",
+   "date": "1880",
+   "refs": [
+    "beers1880"
+   ]
+  },
+  "plat_fit": {
+   "label": "Plat fit to today's roads",
+   "value": 13,
+   "unit": "ft RMSE",
+   "status": "documented",
+   "source": "Session 1 refit of seven street crossings to Census TIGER 2024 (metz-georef.md)",
+   "date": "2026",
+   "refs": [
+    "tiger2024"
+   ]
+  },
+  "school_consolidated": {
+   "label": "York and Richland schools consolidated at Metz",
+   "value": "1919",
+   "status": "reported",
+   "source": "Wikipedia, Metz, Indiana, citing Morley 1955 and Anspaugh 1997 (leads only)",
+   "date": "1919",
+   "refs": [
+    "wiki-metz"
+   ]
+  },
+  "school_grades": {
+   "label": "Grades taught",
+   "value": "kindergarten through grade twelve",
+   "status": "reported",
+   "source": "Wikipedia, Metz, Indiana (leads only)",
+   "date": "1919 to 1959",
+   "refs": [
+    "wiki-metz"
+   ]
+  },
+  "school_closed": {
+   "label": "School closed",
+   "value": "1959",
+   "status": "reported",
+   "source": "Wikipedia, Metz, Indiana (leads only)",
+   "date": "1959",
+   "refs": [
+    "wiki-metz"
+   ]
+  },
+  "school_split": {
+   "label": "Where Metz students went in 1959",
+   "value": "Angola and Hamilton",
+   "status": "reported",
+   "source": "Spencer Ferrier, personal communication, 2026-12-20",
+   "date": "1959",
+   "refs": [
+    "sf2026"
+   ]
+  },
+  "school_today": {
+   "label": "The building today",
+   "value": "a recycling business, after freight and logistics for medical equipment by the 1990s",
+   "status": "reported",
+   "source": "Spencer Ferrier, personal communication, 2026-12-20; Apple Maps label",
+   "date": "2026",
+   "refs": [
+    "sf2026"
+   ]
+  },
+  "school_footprint": {
+   "label": "Footprint",
+   "value": "100 x 67",
+   "approx": true,
+   "unit": "ft",
+   "status": "inferred",
+   "source": "measured on the roof, Google Earth, 26 Oct 2015 (plus or minus 10 ft)",
+   "date": "2015",
+   "refs": [
+    "ge2015"
+   ]
+  },
+  "school_people": {
+   "label": "Students and staff in front",
+   "value": 150,
+   "approx": true,
+   "unit": "people",
+   "status": "documented",
+   "source": "postcard no. 3591, counted",
+   "date": "about 1920",
+   "refs": [
+    "postcard3591"
+   ]
+  }
+ },
+ "references": {
+  "beers1880": {
+   "cite": "J. H. Beers & Co. 1880",
+   "sort": "beers 1880",
+   "text": "J. H. Beers & Co. 1880. Atlas of Steuben County, Indiana. Chicago: J. H. Beers & Co. Internet Archive, historicalatlassteu00beer."
+  },
+  "ingenweb": {
+   "cite": "Gleason n.d.",
+   "sort": "gleason nd",
+   "text": "Gleason, Mindee, transcriber. n.d. \"Town History of Metz.\" Steuben County INGenWeb. From History of Steuben County, Indiana (Chicago: Inter-State Publishing, 1885)."
+  },
+  "mills2026": {
+   "cite": "Ferrier 2026",
+   "sort": "ferrier 2026",
+   "text": "Ferrier, Spencer. 2026. \"The Ferrier Mills at Metz.\" Research report, October 4. Quoting the Indiana State Gazetteer and Business Directory, 1880-81 and 1882-83, and the History of Steuben County (1885)."
+  },
+  "usgs3dep": {
+   "cite": "USGS 2017",
+   "sort": "usgs 2017",
+   "text": "U.S. Geological Survey. 2017. 3D Elevation Program 1-meter DEM, IN_Indiana_Statewide_LiDAR_2017_B17. Accessed December 20, 2026."
+  },
+  "tiger2024": {
+   "cite": "US Census Bureau 2024",
+   "sort": "us census bureau 2024",
+   "text": "US Census Bureau. 2024. TIGER/Line Shapefiles: Steuben County, Indiana, roads. Accessed December 20, 2026."
+  },
+  "wiki-metz": {
+   "cite": "Wikipedia 2026",
+   "sort": "wikipedia 2026",
+   "text": "Wikipedia. 2026. \"Metz, Indiana.\" Accessed December 20, 2026. Citing Morley 1955, Anspaugh 1997 and Jim Forte Postal History; used for leads only."
+  },
+  "sf2026": {
+   "cite": "S. Ferrier, pers. comm., 2026",
+   "sort": "ferrier pers comm 2026",
+   "text": "Ferrier, Spencer. 2026. Personal communication, December 20."
+  },
+  "ge2015": {
+   "cite": "Google Earth 2015",
+   "sort": "google earth 2015",
+   "text": "Google Earth. 2015. Historical imagery of Metz, Indiana, October 26. Viewed December 20, 2026."
+  },
+  "postcard3591": {
+   "cite": "Postcard no. 3591, ca. 1920",
+   "sort": "postcard 3591",
+   "text": "\"Consolidated Schools, Metz, Ind.\" Real-photo postcard no. 3591. Undated, about 1920. Private collection of Spencer Ferrier."
+  }
+ },
+ "velocity": {
+  "businesses": [
+   [
+    1849,
+    0,
+    0
+   ],
+   [
+    1854,
+    5,
+    5
+   ],
+   [
+    1885,
+    14,
+    14
+   ],
+   [
+    1936,
+    13,
+    13
+   ],
+   [
+    1985,
+    3,
+    3
+   ],
+   [
+    2026,
+    0,
+    0
+   ]
+  ],
+  "institutions": [
+   [
+    1849,
+    1,
+    2
+   ],
+   [
+    1854,
+    1,
+    2
+   ],
+   [
+    1865,
+    4,
+    4
+   ],
+   [
+    1885,
+    5,
+    5
+   ],
+   [
+    1936,
+    3,
+    4
+   ],
+   [
+    1985,
+    1,
+    2
+   ],
+   [
+    2026,
+    2,
+    2
+   ]
+  ],
+  "note": "From the case profile, Velocity line table. 1985 stands for the 1970s to about 1990 photograph; 2026 for today."
+ },
+ "links": {
+  "mills": {
+   "slug": "c1f5d907-96a7-4f89-a6f0-fe774b8fbc10",
+   "url": "https://claude.ai/artifact/QxALGuGymtwVnquAwqQnKH"
+  }
+ }
+}

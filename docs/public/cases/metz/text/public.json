@@ -1,0 +1,665 @@
+{
+ "frameC": {
+  "eyebrow": "Metz Interactive · Rendering C · 1880 · the crossroads, true scale",
+  "title": "Metz at its height, 1880",
+  "deck": "A village of {population_1880} on a township line, with a hotel, a store and post office, a church, a school and a steam saw mill. The plat records lots and institutions; it does not draw the houses on the lots.",
+  "moment": "Rendering C of 6 · 1880 · case profile as of {as_of}",
+  "labels": {
+   "plat": {
+    "title": "Four plats",
+    "body": "{lots} on {plats}. The Original Town was surveyed {survey_date} by {surveyor}. Dates of the three additions: {addition_dates}. Houses on the lots: {dwellings}; the plat draws {house_symbols} on the tracts around them."
+   },
+   "corner": {
+    "title": "The corner",
+    "body": "Hotel {hotel}; post office {post_office}. In 1885 {postmaster_1885} kept the post office and {hotel_1885} the hotel."
+   },
+   "church": {
+    "title": "Disciples church",
+    "body": "Congregation organized {church_founded}; {church_members} in 1880. Today’s Metz Christian Church stands on the same lots."
+   },
+   "school": {
+    "title": "School",
+    "body": "North of Washington St: {school_1880}, says the township history."
+   },
+   "sawmill": {
+    "title": "Steam on a village lot",
+    "body": "{sawmill}, listed under {sawmill_operator}. Probably {sawmill_hp} of steam, sawing {sawmill_output}. Steam had reached the township in {steam_township}."
+   }
+  },
+  "places": {
+   "york": "York Twp",
+   "richland": "Richland Twp",
+   "main": "Main St · Township Line",
+   "washington": "Washington St",
+   "water": "Water St",
+   "mill": "Mill St",
+   "centre": "Centre St",
+   "original": "Original Town",
+   "goodale": "Goodale’s Add.",
+   "ferrier": "Ferrier’s Add.",
+   "barcalow": "Barcalow’s Add.",
+   "angola": "← Angola, {angola_distance}: county seat, railroad",
+   "east": "UB church ½ mi · grist mill 0.95 mi →"
+  },
+  "interpretation": {
+   "tag": "Interpretation · Sociospatial · Pr1",
+   "props": [
+    "Pr1"
+   ],
+   "body": "In 1880 the crossroads is property and institutions laid on a survey line: {lots} on both sides of the township line, a post office in a corner store, a church, a school, and a mill set on a village lot. The map that made the town records who owned it and what the state placed there, not where its {population_1880} lived."
+  },
+  "plinth": {
+   "name": "Rendering C · 1880",
+   "scale": "1:400 · true scale"
+  },
+  "schematicNote": "Ground: USGS 3DEP LiDAR, 2017, true scale with no vertical exaggeration; later grading changed it in places. Streets, lots and tract lines: the 1880 Beers plat fitted to today’s roads ({plat_fit}). Building positions are the plat’s symbols (dark squares); their sizes and forms are schematic, drawn as probable, except the saw mill’s {sawmill_size} shed from the mills report. Roads past the plat follow the 1880 township maps."
+ },
+ "schoolCutaway": {
+  "eyebrow": "Metz Interactive · Showcase cutaway · Rendering D, 1936 to 1958",
+  "title": "Metz Consolidated School",
+  "deck": "In {school_consolidated} the York and Richland Township schools were gathered into one school at Metz, {school_grades}. It closed in {school_closed}, and its students went to {school_split}. The building still stands, and today it is {school_today}.",
+  "caption": "Cutaway from the front corner seen on the postcard, with the roof and most of the long wall removed. Dashed ink marks the wall taken away for the cutaway. The scale is in feet, and heights are scaled from the postcard, which has no ruler.",
+  "statusDoc": "documented",
+  "statusProb": "probable",
+  "legendDoc": "Documented",
+  "legendProb": "Probable",
+  "keyTitle": "Key",
+  "tiles": [
+   {
+    "k": "Consolidated",
+    "v": "{school_consolidated}"
+   },
+   {
+    "k": "Closed",
+    "v": "{school_closed}"
+   },
+   {
+    "k": "Footprint",
+    "v": "{school_footprint}"
+   },
+   {
+    "k": "On the postcard",
+    "v": "{school_people}"
+   }
+  ],
+  "key": [
+   {
+    "n": 1,
+    "prob": false,
+    "t": "Curved Mission-style parapets with stone shields, on the front and the long side"
+   },
+   {
+    "n": 2,
+    "prob": false,
+    "t": "Taller central entrance block, with a door at grade, a name panel, and three windows above"
+   },
+   {
+    "n": 3,
+    "prob": false,
+    "t": "Tall classroom windows in a band of five, with white sash"
+   },
+   {
+    "n": 4,
+    "prob": false,
+    "t": "White stone belt course and coping, with a flat roof hidden behind the parapets"
+   },
+   {
+    "n": 5,
+    "prob": false,
+    "t": "Graded bare ground and a new concrete walk, so the school was new when photographed"
+   },
+   {
+    "n": 6,
+    "prob": true,
+    "t": "Footprint {school_footprint}, measured on today’s roof. Whether all of it dates from 1919 is not found."
+   },
+   {
+    "n": 7,
+    "prob": true,
+    "t": "Main floor raised half a story over a lower floor, with the windowsills above the heads of the people in front"
+   },
+   {
+    "n": 8,
+    "prob": true,
+    "t": "Classrooms on each side of a corridor from the entrance, with desks in rows. The floor plan is not found."
+   },
+   {
+    "n": 9,
+    "prob": true,
+    "t": "Heating plant in the lower floor, probably a coal-fired boiler. Not found."
+   },
+   {
+    "n": 10,
+    "prob": true,
+    "t": "The basketball gym stood beside the school but is not drawn. Its date is not found."
+   }
+  ],
+  "legendCut": "Cut away"
+ },
+ "town": {
+  "title": "Metz, Indiana: A Crossroads in Time",
+  "eyebrow": "Metz, Indiana · A crossroads at true scale",
+  "deck": "One small crossroads village in Steuben County, Indiana, drawn on its real ground at six moments, from before the village to today.",
+  "framing": "Metz is a crossroads village in Steuben County, Indiana. This story draws it at six moments, from before the village to today, on the real ground at true scale. Its streets, church, and school are layers left by earlier times, like writing on a page that has been scraped and written over. The village grew while the land office, the post office, the school, and the farm wagon all made the corner a useful place to stop. It lost those jobs as cars, trucks, and tractors let people and goods travel farther, and as schools, mail, and trade gathered in larger towns. Today Metz is a quiet place inside a busy working landscape of large grain farms and highways, where the economic work happens in the fields and in the towns nearby. The readings in this story are the author’s, offered as ideas to test, not settled findings.",
+  "ui": {
+   "year": "Year",
+   "ghost": "Show what's gone",
+   "hint": "Drag to turn · pinch or scroll to zoom · tap a building",
+   "hintShort": "Drag to turn · tap a building",
+   "offMap": "Not placed on the map",
+   "close": "Close",
+   "use": "Use",
+   "built": "Built",
+   "gone": "Gone",
+   "reset": "Reset view",
+   "print": "Print layout",
+   "printBack": "Back to the interactive",
+   "interp": "A reading",
+   "eraOf": "Rendering {n} of 6",
+   "propositions": "Readings",
+   "concepts": "Concepts borrowed",
+   "goneNow": "Gone in {year}",
+   "notStanding": "Not standing in {year}.",
+   "unknownNow": "Whether it stood in {year} is not found.",
+   "scale": "500 ft",
+   "north": "N",
+   "about": "About this story",
+   "cutaway": "Open the school cutaway →",
+   "back": "← Back to the crossroads",
+   "mills": "Open the mills cutaway →",
+   "millsFallback": "Open the Ferrier mills cutaway",
+   "method": "How it was made",
+   "references": "Further reading",
+   "level": "Level",
+   "velocity": "Businesses and institutions at Metz",
+   "vBiz": "Businesses",
+   "vInst": "Institutions",
+   "vNote": "Dots mark years with a count. Dotted spans cross years with no count.",
+   "relief": "Relief ×4",
+   "flat": "Drawn flat",
+   "schematic": "schematic",
+   "lensNames": {
+    "Sociospatial": "People and place",
+    "Sociometabolic": "Energy and land"
+   },
+   "showProps": false
+  },
+  "eras": [
+   {
+    "key": "A",
+    "year": 1849,
+    "button": "1849",
+    "name": "Before the village",
+    "range": "about 1849",
+    "caption": "In the 1840s there was no village yet, only a corner where two township lines met, in land the government sold to settlers in 1835 and 1836. Trade happened off the corner. Henry Letcher kept a store half a mile south from 1841, the Ferrier family kept a farm store half a mile east from 1849, and the Pepper Mill ground grain on Fish Creek about a mile east from 1844.",
+    "lenses": [
+     {
+      "lens": "Sociospatial",
+      "prop": "Pr2",
+      "body": "The corner came before the people. Government surveyors drew the section lines and the land office sold the land, so the shape of the place was set before anyone gathered there."
+     },
+     {
+      "lens": "Sociometabolic",
+      "prop": "Pr3",
+      "body": "The mill went to the water. Before coal and oil, power came from water, wood, and muscle, so a grist mill had to sit where a creek dropped, and grain could travel only a few miles by wagon. That is why mills, stores, and blacksmiths stood every few miles across the countryside."
+     }
+    ]
+   },
+   {
+    "key": "B",
+    "year": 1854,
+    "button": "1854",
+    "name": "The survey",
+    "range": "1854",
+    "caption": "On August 22, 1854, a surveyor laid out twenty-four lots for Justus Barron and Jared Graves, right across the township line. A store, a blacksmith, and a hotel had already come to the corner in 1851, and a second hotel and a wagon shop followed in 1854. Where each one stood is not known, so they are listed below the map.",
+    "lenses": [
+     {
+      "lens": "Sociospatial",
+      "prop": "Pr4",
+      "body": "The survey turned a corner into a town. Lots for sale, a post office from about 1849, and the first shops gathered what had been scattered farm stores into one place."
+     }
+    ]
+   },
+   {
+    "key": "C",
+    "year": 1880,
+    "button": "1880",
+    "name": "Height",
+    "range": "1880",
+    "caption": "By 1880 about two hundred people lived in Metz. There was a hotel, a store and post office at the corner, the Disciples church, a school, and William Ferrier’s steam sawmill south of Mill Street. There was no railroad, so farmers hauled grain nine miles west to Angola to ship it. The old map marks houses on the outlying tracts but not on the town lots, so only those houses are drawn.",
+    "lenses": [
+     {
+      "lens": "Sociospatial",
+      "prop": "Pr1",
+      "body": "In 1880 Metz was at its height. Land sales, the post office, the church, the school, and a day’s wagon ride all pointed to this corner. Each of those would later be reorganized around bigger towns."
+     },
+     {
+      "lens": "Sociometabolic",
+      "prop": "Pr5",
+      "body": "Steam freed the sawmill from the creek. An engine fired with the mill’s own scraps let the owner build on a village lot instead of at a waterfall. Historian Andreas Malm argues that owners chose steam over water less because it was cheaper than because it let them pick the site and control the work."
+     }
+    ]
+   },
+   {
+    "key": "D",
+    "year": 1950,
+    "button": "1950",
+    "name": "School town",
+    "range": "1936 to 1958",
+    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. Most houses in the village were built between 1880 and 1950, so the houses still standing in 1994 are shown here as probable. A 1936 state map shows about thirty-seven buildings, which have not yet been placed on this model.",
+    "lenses": [
+     {
+      "lens": "Sociospatial",
+      "prop": "Pr6",
+      "body": "The school made Metz a center again. Combining the country schools brought children from two townships to Metz every day. The same kind of decision would later send them somewhere else."
+     },
+     {
+      "lens": "Sociometabolic",
+      "prop": "Pr7",
+      "body": "Oil stretched the distances. Buses, cars, and trucks let one school serve two townships, and tractors replaced the horses that had eaten part of every farm’s harvest. The same reach would later make a school in Metz unnecessary."
+     }
+    ]
+   },
+   {
+    "key": "E",
+    "year": 1985,
+    "button": "1985",
+    "name": "After the school",
+    "range": "1970s to about 1990",
+    "caption": "The school closed in 1959, and its students went to Angola and Hamilton. The post office closed in 1959, or possibly 1944. A photograph from the 1970s or 1980s shows a two-story brick store building, a frame store, and a garage at the corner, which have not been placed on the model yet. The houses shown are the ones standing in 1994. By the 1990s the school building was being used for freight storage.",
+    "lenses": [
+     {
+      "lens": "Sociospatial",
+      "prop": "Pr8",
+      "body": "The jobs moved to bigger towns. School went to Angola and Hamilton, and mail and shopping moved to larger places along paved roads. The buildings stayed, but most of what happened in them went elsewhere."
+     },
+     {
+      "lens": "Sociometabolic",
+      "prop": "Pr11",
+      "body": "Fewer farms meant a quieter crossroads. After the Second World War, government farm programs and new machines and chemicals made farms produce more while prices fell. Farmers who did not grow larger often sold out, and fewer farm families meant fewer pupils, shoppers, and church members in Metz."
+     }
+    ]
+   },
+   {
+    "key": "F",
+    "year": 2026,
+    "button": "Today",
+    "name": "Relict crossroads",
+    "range": "today",
+    "caption": "Today a church, a firehouse with a pop machine, the Metz Apartments, and a few dozen houses and outbuildings stand on the 1854 streets, and a small family recycling business rents the 1919 school. Main Street still follows the township line, which now divides two school districts. Turn on “Show what’s gone” to see what used to stand here.",
+    "lenses": [
+     {
+      "lens": "Sociospatial",
+      "prop": "Pr9",
+      "body": "Metz is a relict crossroads, a place whose buildings outlived the reasons they were built. The streets, the church lots, and the old school carry marks from every earlier time, and the place is still changing."
+     },
+     {
+      "lens": "Sociometabolic",
+      "prop": "Pr10",
+      "body": "The work happens around Metz, not in it. Large grain farms on drained fields, the highways to the north, and the nearby towns where grain, goods, and jobs gather all run on fossil fuel. Metz sits inside that working landscape as a place to live and remember."
+     }
+    ]
+   }
+  ],
+  "offMap": {
+   "A": [
+    {
+     "name": "Fayette Barron’s cabin",
+     "note": "Built in 1836 on the later village site. Where on it is not found."
+    }
+   ],
+   "B": [
+    {
+     "name": "Justus Barron’s store, later Oscar Swift’s",
+     "note": "From 1851."
+    },
+    {
+     "name": "Joel Wilson’s blacksmith shop",
+     "note": "From 1851."
+    },
+    {
+     "name": "Dr. E. Pattee’s hotel",
+     "note": "From 1851."
+    },
+    {
+     "name": "Edward Sargeant’s hotel",
+     "note": "From 1854."
+    },
+    {
+     "name": "Nathaniel Petitt’s wagon shop",
+     "note": "From 1854."
+    },
+    {
+     "name": "Post office, with Joseph Bennett as postmaster",
+     "note": "From 1849 or 1850. Its site is not found."
+    }
+   ],
+   "C": [
+    {
+     "name": "Businesses listed in 1885",
+     "note": "Fourteen, with four physicians. They include two dry goods stores, a drugstore, a hardware store, a furniture and undertaking business, a milliner, a hotel, a blacksmith, a wagon shop, a shoemaker, a gunsmith, the post office, a sawmill, and the flour mill at the creek. Their premises are not found."
+    },
+    {
+     "name": "Mount Pleasant Lodge No. 239, IOOF",
+     "note": "Chartered in 1865. Its hall is not found."
+    }
+   ],
+   "D": [
+    {
+     "name": "About thirty-seven building symbols, 1936",
+     "note": "Dwellings, thirteen small stores or businesses, rows of dwellings, a church, and a school or hotel symbol at the corners. They are not yet fitted to the ground."
+    },
+    {
+     "name": "Post office",
+     "note": "Closed in 1959, or perhaps in 1944. Its site is not found."
+    }
+   ],
+   "E": [
+    {
+     "name": "Two-story brick commercial block",
+     "note": "Two joined sections with flat roofs and storefronts. If it stood at the northwest corner, it was gone before 1994. Its site is not found."
+    },
+    {
+     "name": "Two-story frame store",
+     "note": "It stood beside the brick block. Its site is not found."
+    },
+    {
+     "name": "Flat-roofed building with overhead doors",
+     "note": "A garage or service station. Its site is not found."
+    }
+   ],
+   "F": []
+  },
+  "arrows": {
+   "angola": {
+    "chip": "← Angola, 9 mi",
+    "name": "Angola",
+    "use": "County seat, on the railroad by 1880",
+    "note": "The shipping point for Metz in 1880. Doctors and, in 1875, William Ferrier moved there."
+   },
+   "letcher": {
+    "chip": "↓ Letcher's store, about ½ mi",
+    "name": "Henry Letcher's store",
+    "use": "Store",
+    "built": "1841",
+    "note": "The first store near Metz, on a farm south of the later village."
+   },
+   "ferrierstore": {
+    "chip": "Ferrier farm store, ½ mi →",
+    "name": "David Ferrier's farm store",
+    "use": "Store on a farm",
+    "built": "1849",
+    "gone": "William Ferrier retired from trade in 1872",
+    "note": "William Ferrier clerked here for four years and then bought the stock."
+   },
+   "peppermill": {
+    "chip": "Pepper Mill, Fish Creek, 0.95 mi →",
+    "name": "The Pepper Mill",
+    "use": "Grist mill (water)",
+    "built": "1844",
+    "gone": "After about 1856",
+    "note": "Built of hewn logs by Andrew Ferrier, with a bolt turned by hand.",
+    "mills": true
+   },
+   "ubchurch": {
+    "chip": "Mt. Pleasant UB church, ½ mi →",
+    "name": "Mt. Pleasant United Brethren",
+    "use": "Church",
+    "built": "1861, the congregation’s church",
+    "gone": "Standing",
+    "note": "The congregation has kept the same corner from 1880 to today."
+   },
+   "gristmill": {
+    "chip": "Steam grist mill, Fish Creek, 0.95 mi →",
+    "name": "Steam flouring mill at Fish Creek",
+    "use": "Grist and flour mill (steam)",
+    "built": "By 1880",
+    "gone": "Not found, listed in 1885",
+    "note": "At the creek crossing of the township road, on Ferrier land.",
+    "mills": true
+   },
+   "us20": {
+    "chip": "↑ US 20, 1 mi",
+    "name": "US 20",
+    "use": "Federal highway",
+    "built": "By 1936",
+    "note": "Through traffic ran a mile north of the corner."
+   },
+   "tollroad": {
+    "chip": "↗ Toll Road, 1.45 mi",
+    "name": "Indiana Toll Road",
+    "use": "Interstate (I-80/90)",
+    "built": "Not found",
+    "note": "The nearest point is 1.45 miles northeast."
+   }
+  },
+  "buildings": {
+   "M12": {
+    "name": "Disciples (Christian) church",
+    "use": "Church, today the Metz Christian Church",
+    "built": "1864, with the congregation from 1842 or 1843",
+    "gone": "Standing",
+    "note": "On the same lots since the 1880 plat. A corner tower and spire face S 800 E. Whether today’s building is the 1864 one is not found."
+   },
+   "M40": {
+    "name": "Metz Consolidated School",
+    "use": "School from kindergarten through grade twelve, 1919 to 1959, then freight storage, and since 2017 a small family electronics recycling business",
+    "built": "1919",
+    "gone": "Standing, closed as a school in 1959",
+    "note": "Students went to Angola and Hamilton after 1959.",
+    "cutaway": true
+   },
+   "M53": {
+    "name": "School gym",
+    "use": "Basketball gym, part of the school",
+    "built": "Not found",
+    "gone": "Standing",
+    "note": "Home court of the Mohawks."
+   },
+   "M47": {
+    "name": "Metz Volunteer Fire Department",
+    "use": "Firehouse",
+    "built": "Today’s building by 2003",
+    "gone": "Standing",
+    "note": "A smaller building stood on the site in 1994. The pop machine is here."
+   },
+   "M56": {
+    "name": "Two-story brick house",
+    "use": "House",
+    "built": "Not found, standing by 1994",
+    "gone": "Standing",
+    "note": "On the site of the 1880 store and post office. Whether it is that building is not found."
+   },
+   "M48": {
+    "name": "Metz Apartments",
+    "use": "Apartments, reported to be the old hotel",
+    "built": "Not found",
+    "gone": "Standing",
+    "note": "Two stories, frame, with a low hipped roof, on the northeast corner."
+   },
+   "M48w": {
+    "name": "Metz Apartments, east wing",
+    "use": "Part of the apartments",
+    "built": "Not found",
+    "gone": "Standing",
+    "note": ""
+   },
+   "M54": {
+    "name": "Red-roofed building",
+    "use": "Not found",
+    "built": "Between 2019 and 2025",
+    "gone": "Standing",
+    "note": "With a paved lot to Main Street."
+   },
+   "school1880": {
+    "name": "School, 1880",
+    "use": "School",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": "North of Washington Street, about 160 feet from where the 1919 school stands."
+   },
+   "hotel1880": {
+    "name": "Hotel, 1880",
+    "use": "Hotel",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": "On lot 9 at the corner. Caleb Rakestraw kept a hotel at Metz in 1885."
+   },
+   "store1880": {
+    "name": "Store and post office, 1880",
+    "use": "Store and post office",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": "Samuel D. Porter kept the post office in 1885. A brick house stands on the site today."
+   },
+   "sawmill": {
+    "name": "W. Ferrier steam sawmill",
+    "use": "Sawmill (steam)",
+    "built": "By 1880",
+    "gone": "Not found, last listed in 1885",
+    "note": "South of Mill Street, east of Barcalow’s Addition. William Reek ran a sawmill at Metz in 1885, but whether it was this one is not found.",
+    "mills": true
+   },
+   "gaskill_h": {
+    "name": "A. Gaskill house",
+    "use": "House",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": ""
+   },
+   "fast_h": {
+    "name": "Emma E. Fast house",
+    "use": "House",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": ""
+   },
+   "wood_h": {
+    "name": "T. F. Wood house",
+    "use": "House and physician's office",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": "Theodore F. Wood practiced medicine at Metz from 1863."
+   },
+   "dean_h": {
+    "name": "T. P. Dean house",
+    "use": "House",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": ""
+   },
+   "osm_house": {
+    "name": "House",
+    "use": "House"
+   },
+   "osm_garage": {
+    "name": "Garage or outbuilding",
+    "use": "Garage or outbuilding"
+   },
+   "osm_building": {
+    "name": "Building",
+    "use": "Not found"
+   }
+  },
+  "builtRules": {
+   "seen94": "Not found, standing by 1994",
+   "after94": "After 1994, year not found",
+   "unknown": "Not found, standing today",
+   "gone": "Standing"
+  },
+  "layers": {
+   "main": "Main St · Township Line",
+   "ns": "S 800 E",
+   "washington": "Washington St",
+   "water": "Water St",
+   "centre": "Centre St",
+   "mill": "Mill St",
+   "original": "Original Town",
+   "goodale": "Goodale's Add.",
+   "ferrier": "Ferrier's Add.",
+   "barcalow": "Barcalow's Add.",
+   "york": "York Twp",
+   "richland": "Richland Twp"
+  },
+  "layersToday": {
+   "main": "E Metz Rd",
+   "ns": "S 800 E",
+   "washington": "E County Road 193 S",
+   "mill": "E 207 S",
+   "centre": "S 800 E"
+  },
+  "printNote": "One moment per page, seen from the same spot each time, so the village can be compared in place.",
+  "references": [
+   "brenner-ghosh-2025",
+   "brenner-katsikis-2020",
+   "cochrane-1958",
+   "fischer-kowalski-haberl-2007",
+   "friedmann-mcmichael-1989",
+   "gottdiener-1985",
+   "malm-2016",
+   "pred-1984"
+  ],
+  "method": [
+   "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and stretched four times taller in the three-mile view so the hills show.",
+   "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings before 1994 sit where the 1880 map marks them, and their shapes are a best guess unless a photograph shows them.",
+   "Today’s buildings are mapped outlines, dated by comparing them with aerial photographs from 1994 to 2025. Solid buildings are confirmed for that year and pale ones are probable. Houses standing in 1994 are shown as probable from 1950, since most were built between 1880 and 1950, and a building with no likely date appears only once a record shows it. With “Show what’s gone” on, faint buildings are ones that are gone.",
+   "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so highways with no known opening date appear only today. The proposed 1880 railroad is a rough sketch.",
+   "The line under the slider counts businesses and public institutions in the years a source lists them. The dotted parts cross years with no count.",
+   "The drawing style and the 3D engine come from the author’s earlier series on data centers, Where the Cloud Lands."
+  ],
+  "levels": [
+   {
+    "key": "place",
+    "button": "Village",
+    "note": "The village at true scale, about a third of a mile across."
+   },
+   {
+    "key": "hinterland",
+    "button": "Countryside",
+    "note": "About three miles square around Metz, with hills stretched four times taller so they show. Fish Creek, the mill crossing, the farm stores, the country schools, and the highways show where Metz drew its people from and where traffic later passed it by."
+   },
+   {
+    "key": "county",
+    "button": "County",
+    "note": "Steuben County, drawn flat. Angola is the county seat and the railroad town, and Metz sits near the eastern edge. This view shows where the jobs went."
+   }
+  ],
+  "sites": {
+   "metz": {
+    "name": "Metz",
+    "note": "Choose Crossroads to see the village at true scale."
+   },
+   "schoolYork": {
+    "name": "School District No. 1, York Township",
+    "use": "District schoolhouse",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": "The district schools around Metz were consolidated into the Metz school in 1919."
+   },
+   "schoolRichland": {
+    "name": "School District No. 1, Richland Township",
+    "use": "District schoolhouse",
+    "built": "By 1880",
+    "gone": "Not found",
+    "note": "The district schools around Metz were consolidated into the Metz school in 1919."
+   },
+   "town_Angola": {
+    "name": "Angola",
+    "use": "County seat",
+    "note": "The railroad came through Angola, not Metz."
+   },
+   "town_Metz": {
+    "name": "Metz",
+    "note": "Choose Crossroads to see the village at true scale."
+   },
+   "proposed": {
+    "name": "Proposed railroad, 1880",
+    "note": "The 1880 county map draws a proposed Chicago and Canada Southern line along the county’s south edge. Its position here is schematic, and whether it was built is not found."
+   },
+   "rail": {
+    "name": "Railroad",
+    "note": "The 1880 line through Angola, Pleasant Lake, and Fremont is drawn on today’s track."
+   }
+  }
+ }
+}

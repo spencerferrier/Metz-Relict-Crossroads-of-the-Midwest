@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>globalThis.__STF_VERSION='public'</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metz Interactive</title>
+<meta name="claude:search" content="Metz Indiana crossroads interactive: a true-scale 3D model of the village on LiDAR terrain at six moments from 1849 to today, with a year slider, ghosts of lost buildings and building cards. Academic version, sociospatial reading.">
+<link rel="stylesheet" href="./town.css">
+</head>
+<body>
+<div id="app">
+  <header id="head">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+  </header>
+  <div id="stage">
+    <canvas id="c"></canvas>
+    <div id="labels"></div>
+    <div id="hint"></div>
+    <button id="reset" class="ghostbtn" type="button"></button>
+    <div id="compass" aria-hidden="true"><svg viewBox="0 0 30 30" width="30" height="30"><circle cx="15" cy="15" r="13.5" fill="rgba(255,255,255,.85)" stroke="#2a2a2c" stroke-width="1"/><path id="needle" d="M15 4 L19 16 L15 14 L11 16 Z" fill="#2a2a2c"/></svg><span id="compassN"></span></div>
+    <div id="yearbig"></div>
+  </div>
+  <section id="controls">
+    <div id="levels"></div>
+    <p id="levelnote"></p>
+    <div id="eras" role="tablist"></div>
+    <div id="sliderrow">
+      <label for="year" id="yearlab"></label>
+      <div id="track"><input id="year" type="range" min="1835" max="2026" step="1" value="1880"><div id="ticks"></div></div>
+      <output id="yearout" for="year"></output>
+    </div>
+    <div id="velowrap"><div id="velohead"></div><svg id="velo" preserveAspectRatio="none"></svg><div id="velonote"></div></div>
+    <label id="ghostrow"><input id="ghost" type="checkbox"><span id="ghostlab"></span></label>
+  </section>
+  <section id="panel">
+    <div class="eranum" id="eranum"></div>
+    <h2 id="eraname"></h2>
+    <p id="caption"></p>
+    <div id="lenses"></div>
+    <div id="offmap"></div>
+    <details id="about"><summary id="aboutsum"></summary><p id="framing"></p><h4 id="refshead"></h4><div id="refs"></div></details>
+    <details id="methodbox"><summary id="methodsum"></summary><div id="method"></div></details>
+    <p class="credit" id="credit"></p>
+  </section>
+</div>
+<div id="card" hidden>
+  <button id="cardclose" type="button" aria-label="Close">×</button>
+  <h3 id="cardname"></h3>
+  <dl id="cardfields"></dl>
+  <p id="cardnote"></p>
+  <p id="cardnow"></p>
+  <a id="cardlink" href="./school.html" hidden></a>
+  <button id="cardmills" type="button" hidden></button>
+</div>
+<div id="embedwrap" hidden><div id="embedbar"><span id="embedtitle"></span><button id="embedclose" type="button" aria-label="Close">×</button></div><div id="embedbox"></div></div>
+<div id="print"></div>
+<script type="module" src="./town.js"></script>
+</body>
+</html>
