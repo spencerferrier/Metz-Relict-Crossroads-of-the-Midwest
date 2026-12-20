@@ -148,7 +148,7 @@ def obb(ring):
     for i in range(len(pts)):
         d = pts[(i + 1) % len(pts)] - pts[i]
         a = math.atan2(d[1], d[0])
-        c, s = math.cos(-a), math.sin(-a)
+        c, s = math.cos(a), math.sin(a)
         r = pts @ np.array([[c, s], [-s, c]]).T
         w, l = np.ptp(r[:, 0]), np.ptp(r[:, 1])
         if best is None or w * l < best[0]:
@@ -182,6 +182,14 @@ for i, b in enumerate(osm):
     else:
         spans = [[2025, NOW, "solid"]]; h, roof = None, None
     if i == 9: spans = [[1919, 1994, "probable"], [1994, NOW, "solid"]]   # reported to be the old hotel
+    # forms read from Street View (Spencer's walk through Metz, 2023 and 2024 images; heights schematic)
+    SV = {9: ("hip", 30),       # Metz Apartments: two tall frame stories under a flared hipped roof
+          10: ("flat", 14),     # one-story orange brick storefront with a parapet, attached to the apartments
+          12: ("flat", 17),     # weathered board building with a flat false front, east of a frame house on the south side of Main
+          52: ("gambrel", 24),  # two-story gambrel-roofed house at the corner of Main and 193 S
+          35: ("gable", 20),    # one-and-a-half-story house with a metal roof
+          2: ("gable", 22)}     # firehouse: two-bay pole building with an older gabled bay on its north side
+    if i in SV: roof, h = SV[i]
     if h is None:
         h = {"2": 24, "1": 14}.get(lv, {"garage": 11, "shed": 9, "house": 20, "church": 0}.get(tag, 14))
     if roof is None:

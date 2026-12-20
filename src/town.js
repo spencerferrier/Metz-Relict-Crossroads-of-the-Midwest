@@ -156,6 +156,25 @@ async function main() {
     gm.translate(0, 0, -l / 2);
     return gm;
   };
+  // gambrel: steep lower slopes, shallow upper slopes, extruded like the gable
+  const gambrelGeom = (w, l, eave, ridge) => {
+    const k = eave + (ridge - eave) * 0.68;
+    const shape = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, eave], [w * 0.3, k], [0, ridge], [-w * 0.3, k], [-w / 2, eave]].map(([a, b]) => new THREE.Vector2(a, b)));
+    const gm = new THREE.ExtrudeGeometry(shape, { depth: l, bevelEnabled: false });
+    gm.translate(0, 0, -l / 2);
+    return gm;
+  };
+  // hip: walls to the eave, four roof planes meeting on a short ridge along local z
+  const hipGeoms = (w, l, eave, ridge) => {
+    const walls = new THREE.BoxGeometry(w, eave, l); walls.translate(0, eave / 2, 0);
+    const r = Math.max(0, l / 2 - w / 2), x = w / 2, z = l / 2;
+    const v = [-x, eave, -z, x, eave, -z, x, eave, z, -x, eave, z, 0, ridge, -r, 0, ridge, r];
+    const idx = [0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 3, 3, 5, 4, 3, 4, 0];
+    const roofG = new THREE.BufferGeometry();
+    roofG.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+    roofG.setIndex(idx); roofG.computeVertexNormals();
+    return [walls, roofG];
+  };
   const buildings = geo.buildings.map((b) => {
     const grp = new THREE.Group();
     const parts = [];
@@ -188,12 +207,17 @@ async function main() {
         const church = b.roof === 'church';
         const long = Math.max(w, l), short = Math.min(w, l);
         const eave = church ? 18 * FT : Math.max(8 * FT, h - 8 * FT), ridge = church ? 34 * FT : h;
-        const gm = gableGeom(short, long, eave, ridge);
-        // ridge along the long side: gableGeom's ridge runs along local z
+        const hip = b.roof === 'hip';
+        const eaveH = hip ? h : eave, ridgeH = hip ? h + 7 * FT : ridge;
+        const gms = hip ? hipGeoms(short, long, eaveH, ridgeH) : [(b.roof === 'gambrel' ? gambrelGeom : gableGeom)(short, long, eaveH, ridgeH)];
+        // ridge along the long side: the roof's ridge runs along local z
         const ridgeAng = w >= l ? ang : ang + Math.PI / 2;   // direction of the long side, CCW from east (x east, z south)
-        gm.rotateY(ridgeAng - Math.PI / 2 + Math.PI);  // local z -> long direction
-        gm.translate(c[0], base, c[1]);
-        parts.push(gm); top = base + ridge;
+        for (const gm of gms) {
+          gm.rotateY(ridgeAng - Math.PI / 2 + Math.PI);  // local z -> long direction
+          gm.translate(c[0], base, c[1]);
+          parts.push(gm);
+        }
+        top = base + ridgeH;
         if (church) {
           // corner tower and spire at the southeast front corner (Street View, 2023); heights schematic
           const tw = 12 * FT, th = 42 * FT, sp = 26 * FT;
@@ -653,6 +677,7 @@ async function main() {
   $('embedclose').addEventListener('click', () => { $('embedwrap').hidden = true; });
   if (q.get('level')) setLevel(q.get('level'));
   if (q.get('card')) openCard({ bid: q.get('card') });
+  if (q.get('zoom')) { const f = +q.get('zoom'); const tx = +(q.get('tx') || 0), tz = +(q.get('tz') || 0); controls.target.x += tx; controls.target.z += tz; camera.position.x += tx; camera.position.z += tz; camera.position.lerp(controls.target, 1 - 1 / f); controls.update(); }
   requestAnimationFrame(tick);
   if (printView) {
     await document.fonts.ready;

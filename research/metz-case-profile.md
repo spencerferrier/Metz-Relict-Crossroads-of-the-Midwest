@@ -497,6 +497,27 @@ Sociometabolic note: Part 3 fits cars and trucks here, but nothing local was fou
 
 Sociometabolic note (card approved by Spencer, 2026-12-20; still an interpretation card, numbered as a proposition): the school building did not fall empty. It turned over and was repurposed for freight and logistics (medical equipment) by the 1990s and then a recycling business, and became a node in material flows that pass through Metz without serving it: freight for medical equipment, then scrap and recycling (Sociometabolic, M D; throughput). It fits Part 3 only if the card stays on the building's reuse and does not call the village an exhaustion ecology or a sacrifice zone. The 2017 newspaper report dates the recycling use and shows its reach: discarded electronics come from the county and from Edgerton, Ohio, and leave as scrap metal and sorted waste for a regional district. It also shows a function moving down the settlement hierarchy, from Angola to the crossroads, because the old school offered space. The start and end of the freight use are not found.
 
+## Street View walk (Spencer, 2026-12-20)
+
+Spencer walked the village in Google Street View (images of May 2023 and Oct 2024): east to west along Main (E 200 S) to the corner, then north from the firehouse on S 800 E to the corner, then the west side, then north from the corner to the church and E County Road 193 S. Readings below are matched to today's building outlines on the aerial; positions in local feet E and N of the corner.
+
+| Item | Value | Status | Source |
+|---|---|---|---|
+| Address grid | house numbers read as county-road units (100 to a mile, about 52.8 ft each): 8100 E Metz Rd sits about 528 ft east of S 800 E, where the school stands | inferred, checked against the school and firehouse | SV; OSM |
+| Metz Apartments (M48) | two tall frame stories under a hipped roof with flared eaves; a one-story orange brick storefront with a parapet (8012) joins its east side; pop machine at the front | documented (form) | SV |
+| Brick house (M56) | two-story red brick, gable roof, chimney, boarded windows; SW corner; a red metal two-bay garage on its west side | documented (form) | SV |
+| SE corner lot (M61) | empty, with old concrete walks along Main and a block retaining wall; trailers parked | documented | SV |
+| False-front building (M58) | weathered board building with a flat false front, beside a white two-story front-gable house, south side of Main | documented (form); use not found | SV |
+| Slab and stone wall (M60) | concrete slab with a low stone wall west of the lane through Ferrier's Addition, south side of Main | documented; building not found | SV |
+| North side of Main, east | two-story side-gable house with green metal roof and enclosed porch (8050), white two-story front-gable house, and the gambrel-roofed house (M59) at E County Road 193 S | documented (form) | SV |
+| School and gym from the south | the brick school with a metal-sided gym in front, brick wainscot and a large overhead door; trucks and a semi tractor on the drive | documented (form) | SV |
+| Firehouse (M47) | a two-bay white pole building joined to an older, smaller gabled bay; radio tower behind | documented (form) | SV |
+| S 800 E south of the corner | two-story frame houses on both sides, one abandoned with attached sheds on the west side; E 207 S (Mill St) joins from the east; a gray gambrel barn east along E 207 S | documented (form) | SV |
+| S 800 E north of the corner | the church (tower and spire, fieldstone base) on the west; a tan metal garage, a one-story white house and a two-story white house with green metal roof on the east, at E County Road 193 S | documented (form) | SV |
+| Common house form | two-story frame houses, front-gable or side-gable, with porches and metal roofs; most fit Spencer's report that the houses date from 1880 to 1950 | inferred | SV; SF2026 |
+
+The model's forms follow these readings (hipped roof on the apartments, flat storefront and false front, gambrel at 193 S, gabled firehouse). Heights stay schematic.
+
 ## Velocity line: what can be drawn now
 
 Velocity is net change per decade in the counts above. Only a few points are firm enough to plot:
