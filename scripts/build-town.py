@@ -10,7 +10,7 @@
 #   unknown  may or may not stand: no record either way (drawn as a dashed wireframe)
 # After its last span a feature with "gone": true is drawn only when "show what's gone" is on.
 #
-# Run from metz-interactive: python3 -I scripts/build-town.py ../data/metz-dem-1.5ft-in-east-spcs.tif <osm-buildings-local.json>
+# Run from metz-interactive: python3 -I scripts/build-town.py ../data/metz-dem-1.5ft-in-east-spcs.tif data/osm/osm-buildings-local.json data/osm/osm-roads-local.json
 import json, sys, math
 import numpy as np, rasterio
 from scipy.ndimage import gaussian_filter, map_coordinates
@@ -59,7 +59,8 @@ layer("survey_tl", "survey", [[P(xW + 10, 0), P(xE - 10, 0)]], [[1835, P54, "sol
 layer("survey_sl", "survey", [[P(0, N0 - HALF_FT + 10), P(0, N0 + HALF_FT - 10)]], [[1835, P54, "solid"]])
 
 # streets. Survivors run to today; the rest are traced to 1880 and not found after.
-STAY = lambda a: [[a, NOW, "solid"]]
+STAY = lambda a: [[a, ROADS, "solid"]]   # the platted street, drawn at full width until today's roads take over
+ROADS = 1919   # from the 1919 school on, streets are drawn on today's road lines (OSM), at traveled width
 FATE = lambda a: [[a, a + 1, "solid"], [a + 1, 1994, "unknown"]]
 layer("main", "street", [rect(60, 1586, 1450, 1626)], STAY(P54), label="main")
 layer("ns_north", "street", [rect(483, TOP - 40, 521, 1586)], STAY(P54), label="ns")
@@ -69,6 +70,34 @@ layer("water", "street", [rect(779, 1393, 818, 1586)], STAY(P54), label="water")
 layer("centre", "street", [rect(482, 1626, 513, 2120)], STAY(P80), label="centre")
 layer("mill", "street", [rect(513, 1820, 852, 1843)], STAY(P80), label="mill")
 layer("ferrier_lane", "street", [rect(683, 1626, 691, 1820)], STAY(P80))
+# today's roads (OpenStreetMap centerlines in local ft), drawn at a traveled width as quads per segment.
+# The plat gave street rights of way about 66 ft wide; the roads run inside them, so buildings set near the
+# lot line no longer sit "in" the street.
+WID = {"Metz Road": 22, "South 800 E": 20, "East 207 South": 16}   # unnamed lanes 12
+def road_quads(pts, wft):
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy)
+        if L < 1: continue
+        ux, uy = dx / L, dy / L; nx, ny = -uy * wft / 2, ux * wft / 2; e = wft / 2
+        a0, a1 = (x0 - ux * e, y0 - uy * e), (x1 + ux * e, y1 + uy * e)
+        out.append([P(a0[0] - nx, a0[1] - ny), P(a0[0] + nx, a0[1] + ny), P(a1[0] + nx, a1[1] + ny), P(a1[0] - nx, a1[1] - ny), P(a0[0] - nx, a0[1] - ny)])   # same winding as the plat rects
+    return out
+def clip_pts(pts):
+    # densify long segments that cross the plate edge so the road reaches it
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) // 40))
+        for k in range(n): 
+            x, y = x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n
+            if inside(x, y, -20): out.append((x, y))
+    if pts and inside(*pts[-1], -20): out.append(tuple(pts[-1]))
+    return out
+for k, r in enumerate(json.load(open(sys.argv[3]))):
+    pts = clip_pts(r["pts"])
+    if len(pts) < 2: continue
+    layer(f"road_{k}", "street", road_quads(pts, WID.get(r["name"], 12)), [[ROADS, NOW, "solid"]])
+
 # alleys and lanes: traced on the plat, gone today
 layer("orig_alley", "alley", [rect(355, 1485, 779, 1493), rect(650, 1393, 655, 1586)], FATE(P54), gone=True)
 layer("goodale_alleys", "alley", [rect(524, 1125, 737, 1156), rect(620, 1062, 627, 1352), rect(524, 1252, 737, 1262)], FATE(P80), gone=True)

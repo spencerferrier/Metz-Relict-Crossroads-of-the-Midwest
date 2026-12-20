@@ -279,8 +279,10 @@ async function main() {
   const LBL = geo.labels;
   const streetLabel = (key, layerId, cls) => {
     const L = layerById[layerId];
-    addLabel(T.layers[key], at3(LBL[key]), cls, (y) => stateAt(L.spans, y) === 'solid' && !(T.layersToday[key] && y >= 1994));
-    if (T.layersToday[key]) addLabel(T.layersToday[key], at3(LBL[key]), cls, (y) => y >= 1994 && stateAt(L.spans, y) === 'solid');
+    // the street keeps its name after today's road lines replace the platted width
+    const on = (y) => y >= L.spans[0][0] && (!L.gone || stateAt(L.spans, y) === 'solid');
+    addLabel(T.layers[key], at3(LBL[key]), cls, (y) => on(y) && !(T.layersToday[key] && y >= 1994));
+    if (T.layersToday[key]) addLabel(T.layersToday[key], at3(LBL[key]), cls, (y) => y >= 1994 && on(y));
   };
   streetLabel('main', 'main', 'st'); streetLabel('ns', 'ns_north', 'st'); streetLabel('washington', 'washington_e', 'st');
   streetLabel('mill', 'mill', 'st');
