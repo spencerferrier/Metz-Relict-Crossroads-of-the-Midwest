@@ -706,27 +706,30 @@ async function main() {
   // ---------- velocity strip: counts by year, under the slider ----------
   function drawVelocity() {
     const V = data.velocity, svg = $('velo');
-    const W0 = 1000, H0 = 46, x = (yr) => (yr - 1835) / (NOWY - 1835) * W0;
-    const yB = (n) => H0 - 6 - n / 15 * (H0 - 14);
-    const series = (pts, cls) => {
+    const pts = V.combined || V.businesses;
+    const top = Math.max(...pts.map((p) => p[2]));
+    const draw = () => {
+      const W0 = Math.max(200, Math.round(svg.getBoundingClientRect().width || 1000)), H0 = 52;
+      const x = (yr) => 4 + (yr - 1835) / (NOWY - 1835) * (W0 - 8);
+      const y = (n) => H0 - 5 - n / top * (H0 - 12);
       let out = '';
       for (let i = 1; i < pts.length; i++) {
         const [a, b] = [pts[i - 1], pts[i]];
-        const gap = b[0] - a[0] > 30;
-        out += `<line x1="${x(a[0])}" y1="${yB((a[1] + a[2]) / 2)}" x2="${x(b[0])}" y2="${yB((b[1] + b[2]) / 2)}" class="${cls}${gap ? ' gap' : ''}"/>`;
+        out += `<line x1="${x(a[0])}" y1="${y((a[1] + a[2]) / 2)}" x2="${x(b[0])}" y2="${y((b[1] + b[2]) / 2)}" class="vb${b[0] - a[0] > 30 ? ' gap' : ''}"/>`;
       }
-      for (const [yr, lo, hi] of pts) out += lo === hi ? `<circle cx="${x(yr)}" cy="${yB(lo)}" r="3.2" class="${cls} dot"/>` : `<line x1="${x(yr)}" y1="${yB(lo)}" x2="${x(yr)}" y2="${yB(hi)}" class="${cls} bar"/>`;
-      return out;
+      for (const [yr, lo, hi] of pts) out += lo === hi ? `<circle cx="${x(yr)}" cy="${y(lo)}" r="3" class="vb dot"/>` : `<line x1="${x(yr)}" y1="${y(lo)}" x2="${x(yr)}" y2="${y(hi)}" class="vb bar"/><circle cx="${x(yr)}" cy="${y((lo + hi) / 2)}" r="3" class="vb dot"/>`;
+      svg.setAttribute('viewBox', `0 0 ${W0} ${H0}`);
+      svg.innerHTML = out;
     };
-    svg.setAttribute('viewBox', `0 0 ${W0} ${H0}`);
-    svg.innerHTML = series(V.businesses, 'vb') + series(V.institutions, 'vi');
-    $('velohead').innerHTML = `${esc(U.velocity)} <span class="k vb">${esc(U.vBiz)}</span> <span class="k vi">${esc(U.vInst)}</span>`;
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    $('velohead').textContent = U.velocity;
     $('velonote').textContent = U.vNote;
     const fit = () => {
       const wr = $('velowrap').getBoundingClientRect(), tr = slider.getBoundingClientRect();
       if (!wr.width) return;
       $('velowrap').style.paddingLeft = Math.max(0, tr.left - wr.left + 8) + 'px';
       $('velowrap').style.paddingRight = Math.max(0, wr.right - tr.right + 8) + 'px';
+      draw();
     };
     $('velowrap').style.padding = '0'; fit();
     window.addEventListener('resize', fit);
