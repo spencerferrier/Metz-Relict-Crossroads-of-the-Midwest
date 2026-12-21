@@ -589,6 +589,17 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 | Brick block of the oblique photo | probably M62 and M63, the two-part block on the SE corner | inferred | HA1960; oblique photo | 1970s to about 1990 |
 | Rendering D year | moved from 1950 to 1951 to match the aerial | method | | |
 
+## Leads and reports, 2026-12-21
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Metz Apartments building | was Hunter Grocery and Department Store, on the NE corner of E Metz Rd and S 800 E | reported (Spencer) | Spencer, 2026-12-21; also a Google AI overview citing local history posts (lead) | dates not found |
+| Fred's Store | remembered for bread and small items in the 1940s and 1950s; site not found | reported (anecdotal, via AI overview; lead only) | Google AI overview, screenshot by Spencer | 1940s to 1950s |
+| Store ledger | "Metz, Indiana store ledger 1875-1878: and various other clippings and entries dated later" (compiled 2007, publisher not identified); holding library not found | documented (catalog record) | library catalog screenshot by Spencer | 1875 to 1878 |
+| State Road 1 | northern segment set along the Butler to Hamilton corridor to meet US 20 east of Angola in the late 1920s and 1930; once ran north of US 20 to SR 120 before that part went to the county | reported (lead) | Google AI overview citing Wikipedia | late 1920s to 1930 |
+| I-69 north of Fort Wayne | extension to Michigan approved Jan 21, 1958; Fort Wayne bypass opened Oct 23, 1962; to DeKalb CR 11A Nov 5, 1963; through Steuben County in the mid to late 1960s (exact opening not found) | reported (lead) | Google AI overview citing Wikipedia and AARoads | 1958 to late 1960s |
+| Conflict 29 (hotel site) | the NE corner building is now reported as Hunter's store; the plat Hotel stays on the NW corner, and whether the NE building was ever a hotel is not settled | flagged | | |
+
 ## Gaps
 
 Not found, and where to look:
