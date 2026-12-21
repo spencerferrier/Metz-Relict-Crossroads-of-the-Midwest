@@ -10,8 +10,8 @@ Created by Spencer Ferrier · Built with Claude Code
 
 ## Two versions
 
-- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): for readers who want the theory and the numbered ideas behind the story.
-- **[Public](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)** (`docs/public/`): the same story in everyday language.
+- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): the story with the theory and numbered ideas behind it.
+- **[Public](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)** (`docs/public/`): the same story for a general reader.
 
 Both show the same model. Only the words change, and they are kept in their own files (`src/text/<version>.json` and `src/cases/metz/text/<version>.json`), not in the code that draws the scene.
 
