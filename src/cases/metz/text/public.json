@@ -422,8 +422,8 @@
     "chip": "↑ US 20, 1 mi",
     "name": "US 20",
     "use": "Federal highway",
-    "built": "By 1936",
-    "note": "Through traffic ran a mile north of the corner."
+    "built": "1917 as State Road 25, US 20 from 1926",
+    "note": "Through traffic ran a mile north of the corner. It became a state road in 1917 and US 20 in 1926."
    },
    "tollroad": {
     "chip": "↗ Toll Road, 1.45 mi",
@@ -647,7 +647,7 @@
    "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and stretched four times taller in the three-mile view so the hills show.",
    "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings in 1880 sit where that map marks them, and their shapes are a best guess unless a photograph shows them.",
    "Today’s buildings are mapped outlines, dated by comparing them with aerial photographs from 1951, the 1960s, and 1994 to 2025. The 1960s view has no year, so it is placed at 1960. Solid buildings are confirmed for that year and pale ones are probable. Trees hide most houses in the 1951 photograph, so a house standing in 1994 is shown as probable from 1951 unless an earlier roof can be seen. Buildings that are gone today, such as the stores on the southeast corner, are traced from the 1960s view and appear only in the years a photograph shows them. With “Show what’s gone” on, faint buildings are ones that are gone.",
-   "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so highways with no known opening date appear only today. The proposed 1880 railroad is a rough sketch.",
+   "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so US 20 appears from 1917, when it became a state road, the old US 27 through Angola from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 faintly from 1964 and fully from 1967, when it was finished through the county. State roads with no known date appear only today. The proposed 1880 railroad is a rough sketch.",
    "The line under the slider counts businesses and public institutions in the years a source lists them. The dotted parts cross years with no count.",
    "The drawing style and the 3D engine come from the author’s earlier series on data centers, Where the Cloud Lands."
   ],

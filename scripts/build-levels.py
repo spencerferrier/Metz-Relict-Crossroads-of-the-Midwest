@@ -1,3 +1,4 @@
+import re
 # Build the two plate levels that pull back from the crossroads (Session 3):
 #   hinterland: 5 km square around Metz on the 1 m LiDAR (USGS 3DEP 2017), sampled at 20 m
 #   county: Steuben County, drawn flat (no relief at this scale)
@@ -55,10 +56,24 @@ def road_class(r):
     if m == 'S1200': return 'state'
     return 'local'
 
+def road_spans(cls, name):
+    """Years each road class or named road appears (sources in the case profile, 'Road dates')."""
+    n = name or ''
+    if cls == 'us20': return [[1917, NOW, 'solid']]          # State Road 25 from 1917, signed US 20 in 1926
+    if cls == 'toll': return [[1956, NOW, 'solid']]          # opened South Bend to the Ohio line Aug 16, 1956
+    if cls == 'interstate': return [[1964, 1967, 'probable'], [1967, NOW, 'solid']]  # built in stages north of Auburn after Nov 1963; Angola to Michigan opened Nov 1967
+    if cls == 'state':
+        if re.search(r'Maumee St', n): return [[1917, NOW, 'solid']]                      # US 20 through Angola
+        if re.search(r'Old US Hwy 27|State Rd 127|State Rd 427|Wayne St', n): return [[1918, NOW, 'solid']]  # old US 27: state road 1918, US 27 1926 to 1967
+        if re.search(r'State Rd 120|Toledo St', n): return [[1937, NOW, 'solid']]        # SR 120 from 1937
+        if re.search(r'(^|\s)State Rd 1$', n): return [[1930, NOW, 'solid']]             # SR 1 north segment, late 1920s to 1930 (reported)
+        return [[2026, NOW, 'solid']]                                                    # other state roads: dates not found
+    return None
+
 ROAD_SPANS = {
-    'us20': [[1936, NOW, 'solid']],            # US 20 on the Sec. 30/31 line by 1936 (1936 highway survey map)
+    'us20': [[1917, NOW, 'solid']],            # State Road 25 from 1917, signed US 20 in 1926
     'toll': [[1956, NOW, 'solid']],            # opened Aug 16, 1956, South Bend to the Ohio line (reported)
-    'interstate': [[2026, NOW, 'solid']],      # I-69 opening dates not found: drawn today only
+    'interstate': [[1964, 1967, 'probable'], [1967, NOW, 'solid']],  # I-69, Angola to Michigan opened Nov 1967
     'state': [[2026, NOW, 'solid']],           # numbered state roads: dates not found
     'local': [[1880, NOW, 'solid']],           # the 1880 township maps draw the section-line roads
 }
@@ -82,7 +97,7 @@ lines = []
 for g, r in roads:
     if not g.intersects(frame): continue
     c = road_class(r)
-    for l in clip(g): lines.append({"cls": c, "pts": l, "spans": ROAD_SPANS[c], "name": r['FULLNAME'] or ''})
+    for l in clip(g): lines.append({"cls": c, "pts": l, "spans": road_spans(c, r["FULLNAME"]) or ROAD_SPANS[c], "name": r['FULLNAME'] or ''})
 for g, r in lwater:
     if not g.intersects(frame): continue
     for l in clip(g): lines.append({"cls": "stream", "pts": l, "spans": [[1835, NOW, 'solid']], "name": r['FULLNAME'] or ''})
@@ -128,7 +143,7 @@ for nm, ls in cands:
     labels.append({"text": full(nm), "at": at, "cls": "water"})
 us20 = [l for l in lines if l["cls"] == "us20"]
 if us20:
-    L = max(us20, key=len)["pts"]; labels.append({"text": "US 20", "at": L[len(L) // 3], "cls": "road", "spans": ROAD_SPANS['us20']})
+    L = max(us20, key=len)["pts"]; labels.append({"text": "US 20", "at": L[len(L) // 3], "cls": "road", "spans": [[1926, NOW, "solid"]]})
 toll = [l for l in lines if l["cls"] == "toll"]
 if toll:
     L = max(toll, key=len)["pts"]; labels.append({"text": "Toll Road", "at": L[len(L) // 2], "cls": "road", "spans": ROAD_SPANS['toll']})
@@ -151,7 +166,7 @@ lines = []
 for g, r in roads:
     c = road_class(r)
     if c == 'local': continue
-    for l in clip(g): lines.append({"cls": c, "pts": l, "spans": ROAD_SPANS[c], "name": r['FULLNAME'] or ''})
+    for l in clip(g): lines.append({"cls": c, "pts": l, "spans": road_spans(c, r["FULLNAME"]) or ROAD_SPANS[c], "name": r['FULLNAME'] or ''})
 for g, r in lwater:
     if r['MTFCC'] != 'H3010': continue
     for l in clip(g): lines.append({"cls": "stream", "pts": l, "spans": [[1835, NOW, 'solid']], "name": r['FULLNAME'] or ''})

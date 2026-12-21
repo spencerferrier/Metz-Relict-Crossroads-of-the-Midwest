@@ -417,8 +417,8 @@
     "chip": "↑ US 20, 1 mi",
     "name": "US 20",
     "use": "Federal highway",
-    "built": "By 1936",
-    "note": "Through traffic ran a mile north of the corner."
+    "built": "1917 as State Road 25, US 20 from 1926",
+    "note": "Through traffic ran a mile north of the corner. The road was State Road 25 from 1917 and was signed US 20 in 1926."
    },
    "tollroad": {
     "chip": "↗ Toll Road, 1.45 mi",
@@ -642,7 +642,7 @@
    "The ground is the 2017 USGS lidar survey, at true scale with no vertical exaggeration at the crossroads and with relief exaggerated four times on the hinterland plate. The county plate is drawn flat.",
    "Streets, lots, and tracts follow the 1880 county atlas plat, fitted to today’s roads within about thirteen feet. Building positions in 1880 are the plat’s symbols, and their sizes and forms are schematic unless a photograph or postcard shows them.",
    "Today’s building outlines are mapped footprints, dated by reading them against aerial photographs from 1951, the 1960s, and 1994 to 2025. The 1960s view gives no year and is placed at 1960. A building drawn solid stands on a record of that year and a pale one is probable. Most houses sit under trees in the 1951 photograph, so a house standing in 1994 is drawn as probable from 1951 unless an earlier roof shows. Buildings that are gone today, such as the stores on the southeast corner, are traced from the 1960s view and appear only in the years a photograph shows them. With “Show what’s gone” on, a faint building is one that is gone.",
-   "Roads, streams, lakes, township lines, and rail lines on the hinterland and county plates are from the 2024 Census maps. A road or railroad appears from the first year a record shows it, so highways with no opening date found appear only today. The proposed southern railroad of 1880 is schematic.",
+   "Roads, streams, lakes, township lines, and rail lines on the hinterland and county plates are from the 2024 Census maps. A road or railroad appears from the first year a record shows it, so US 20 appears from 1917, when it became State Road 25, old US 27 from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 pale from 1964 and solid from 1967, when it was finished through the county. State roads with no date found appear only today. The proposed southern railroad of 1880 is schematic.",
    "Counts on the velocity strip come from the case profile. They count different things in different years, so the dotted spans between them are not a measured rate.",
    "The drawing conventions and the three-dimensional engine are borrowed from the author’s earlier series on data centers, Where the Cloud Lands, which serves here as a reference and not as the frame."
   ],

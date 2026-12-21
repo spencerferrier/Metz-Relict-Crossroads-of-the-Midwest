@@ -641,6 +641,18 @@ Source key H1885: *History of Steuben County, Indiana* (Chicago: Inter-State Pub
 
 **For the captions (not yet on screen):** S. D. Porter's drainage tile works (1885) is the first local evidence of the farmland drainage behind the throughput reading; the forest passage is first-hand evidence for the exhaustion reading on the land. Merchants and doctors who started at Metz moved to Angola, Hamilton, Edon and Toledo.
 
+## Road dates (added 2026-12-21)
+
+| Road | Value | Status | Source | Date |
+|---|---|---|---|---|
+| US 20 (a mile north of Metz; Maumee St in Angola) | State Road 25 from Michigan City to the Ohio line, 1917 to 1926; signed US 20 in 1926; on the 1936 highway map | reported | Wikipedia, "U.S. Route 20 in Indiana" (read 2026-12-21); 1936 map | 1917, 1926 |
+| Old US 27 (SR 427 south of Angola, Wayne St, SR 127 north) | Auburn to Angola signed Old SR 46 in 1918; north of Fort Wayne Old SR 13 from 1924; an original US 27 of 1926; replaced as through route by I-69 in Nov 1967, then SR 427 and SR 127 | reported | Wikipedia, "U.S. Route 27 in Indiana" | 1918 to 1967 |
+| State Road 120 | introduced 1937 on Vistula Road (built 1922) | reported | Wikipedia, "Indiana State Road 120," citing the *Angola Herald*, Aug 27, 1937 | 1937 |
+| State Road 1 (Hamilton to US 20 east of Angola) | northern segment set in the late 1920s and 1930; once ended at SR 120 west of the Ohio line (date not given) | reported (lead; Wikipedia gives no Steuben date) | Google AI overview; Wikipedia, "Indiana State Road 1" | about 1930 |
+| Indiana Toll Road | see Leads, 2026-12-21: opened Aug 16, 1956 | reported | AI overview | 1956 |
+| I-69 in Steuben County | first Indiana section opened Oct 23, 1962 (Fort Wayne); north to DeKalb CR 11A Nov 5, 1963 (lead); the last incomplete section, Angola to the Michigan line, opened Nov 1967. Sections between Auburn and Angola opened between those dates (exact dates not found) | reported | Wikipedia, "U.S. Route 27 in Indiana" and "Interstate 69 in Indiana"; AI overview | 1962 to 1967 |
+| Drawn on the plates | US 20 from 1917 (labelled from 1926); old US 27 from 1918; SR 120 from 1937; SR 1 from 1930; toll road from 1956; I-69 pale 1964 to 1967, solid from 1967; other state roads today only | method | | |
+
 ## Gaps
 
 Not found, and where to look:

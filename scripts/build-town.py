@@ -262,7 +262,7 @@ arrows = [
     {"id": "ubchurch", "dir": [1, 0], "spans": [[1861, NOW, "solid"]]},
     {"id": "peppermill", "dir": [1, 0], "spans": [[1844, 1857, "solid"]]},
     {"id": "gristmill", "dir": [1, 0], "spans": [[1880, 1886, "solid"]]},
-    {"id": "us20", "dir": [0, 1], "spans": [[1936, NOW, "solid"]]},
+    {"id": "us20", "dir": [0, 1], "spans": [[1926, NOW, "solid"]]},
     {"id": "tollroad", "dir": [0.6, 1], "spans": [[1956, NOW, "solid"]]},
 ]
 
