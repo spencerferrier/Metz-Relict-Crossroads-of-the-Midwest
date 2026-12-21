@@ -323,7 +323,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 | School consolidation | York and Richland township schools consolidated into Metz; kindergarten to grade 12 | school | reported | WIKI | 1919 |
 | US 20 | runs on the Sec. 30/31 line, 1 mi north (5,288 ft at S 800 E) | highway | documented | MAP1936; TIGER | by 1936 |
 | Former State Road 1 | TIGER names the road north from US 20 at the 800 E line "Old State Rd 1"; SR 1 today ends at US 20 about 3.5 mi further west | road | documented (names); dates not found | TIGER | not found |
-| Post office | discontinued 1944 (Blevins and Helbock) or 1959 (Forte) | year | reported | plan Part 8; WIKI | 1944 or 1959 |
+| Post office | closed July 31, 1943; 1944 (Blevins and Helbock) is probably the recorded discontinuance; 1959 (Forte) not supported | year | reported | MCC1993; plan Part 8; WIKI | 1943 |
 
 ### 3. What did distance allow?
 
@@ -342,7 +342,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 |---|---|---|---|---|---|
 | School functions move in | district schools gathered into the Metz school | pattern | reported | WIKI | 1919 |
 | District schoolhouses round Metz | 4 symbols within about a mile on the later atlas (Secs. 29, 31, 5, 8); dates of closing not found | symbols | documented | AT16 | year of atlas not found |
-| Mail moves out | see post office row | | reported | | 1944 or 1959 |
+| Mail moves out | to Angola Rural Route 4 | | reported | MCC1993 | 1943 |
 
 ### 5. What does the place mean?
 
@@ -386,10 +386,10 @@ Reading (Sociometabolic, L W C; throughput ecology): the drains named for 1880 l
 
 | Fact | Value | Unit | Status | Source | Date |
 |---|---|---|---|---|---|
-| Metz school closes | after 40 years; enrollment fell | school | reported | WIKI | 1959 |
+| Metz school closes | high school 1957, elementary 1959; enrollment fell | school | reported | SF2026; MCC1993 (1957); WIKI (1959) | 1957, 1959 |
 | Where Metz students went | split between Angola and Hamilton; students could also go to Edon, Ohio | | reported | SF2026 | 1959 |
 | Where the split fell | along the township line, Main St: the York side to Angola, the Richland side to Hamilton | | inferred (from today's district line and the townships; not yet found in a 1959 record) | UNSD; TIGER | 1959 |
-| Post office | closed 1959 (Forte) unless it closed in 1944 | | reported | WIKI | 1959 |
+| Post office | closed July 31, 1943 (see the church history section) | | reported | MCC1993 | 1943 |
 | Indiana Toll Road (I-80/90) | nearest point 7,640 ft (1.45 mi) northeast of the corner, at its US 20 crossing | road | documented (alignment); opening year not found in the sources checked | TIGER | today |
 | I-69 in Steuben County | opening dates not found | | unknown | | |
 
@@ -418,7 +418,7 @@ Reading (Sociometabolic, L W C; throughput ecology): the drains named for 1880 l
 | Measure | Count | Status | Source |
 |---|---|---|---|
 | Businesses | not found | unknown | |
-| Institutions | school lost (1959); post office lost (1944 or 1959); church remains | reported | WIKI |
+| Institutions | high school lost (1957), elementary school lost (1959); post office already lost (1943); church remains | reported | WIKI |
 | Buildings | not found (1960s and 1970s aerials and the 1970 Rockford plat book not gathered) | unknown | |
 | Plats | not found | unknown | |
 | People | not found | unknown | |
@@ -547,7 +547,7 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 
 | # | Conflict | Outcome | Basis |
 |---|---|---|---|
-| 1 | Post office opened 1849 or 1850; closed 1944 or 1959 | **Flagged.** Both pairs stand on secondary sources. Opening: 1849 (Forte, via WIKI) against 1850 (H1885). A gap between appointment and operation could explain it, but that is a guess. Closing: 1944 (Blevins and Helbock) against 1959 (Forte) | NARA M841 appointment registers and M1126 site reports settle both |
+| 1 | Post office opened 1849 or 1850; closed 1944 or 1959 | **Resolved (reported).** Opened May 10, 1849 (Joseph Bennett's commission) and closed July 31, 1943, by the newspaper report reprinted in MCC1993. See the church history section. |
 | 2 | Where Metz students went in 1959 | **Resolved (reported):** split between Angola and Hamilton, with Edon, Ohio also open (SF2026). Today's district line runs down Main St, so the split most likely followed the township line (York to Angola, Richland to Hamilton; inferred). Still open: a 1959 record of the split, and whether Edon took students by transfer | SF2026; UNSD; State Archives reorganization records; newspapers |
 | 3 | The UB church (1861) and why the plat does not draw it | **Resolved in part, site confirmed.** The UB church stood "on the hill one-half mile east of Metz" (B80-UB), drawn on B80-R at E 2,746, N -549, with a church and cemetery there in 1936; a church still stands on the site today, at the SE corner of E Metz Rd and S 850 E, 73 ft from the 1880 symbol (Spencer's pin, 2026-12-20). Spencer gives its name today as Mt. Pleasant United Brethren, the same "Mount Pleasant class" named in 1880. Not found: whether the building is the original, and whether the cemetery is the "Mount Pleasant Cemetery" listed among Metz cemeteries (probable, inferred from the shared name). Still open: whether Ferrier's 1861 "UB church at Metz" is this church or the 1861 "Bethel" of the Patterson class; and whether the 1936 church symbol at the NE corner of the village (conflict 28) was a second church | B80-UB; B80-R; MAP1936; LIDAR; SF2026 |
 | 4 | Which business closed when; highway or county roads | **Flagged.** New context: US 20 1 mi north by 1936; former SR 1 ran north from US 20 at the 800 E line; the Toll Road passes 1.45 mi northeast at its nearest. No closing dates found | TIGER; MAP1936 |
@@ -707,7 +707,7 @@ Source key MCC1993: *Metz Christian Church, Metz, Indiana* (150th anniversary hi
 - Conflict 15 (half-mile-east cluster): the church history puts an 1853 schoolhouse half a mile east, across the road from the Pettit farm, and the Pettits at the northwest corner of the first crossroad east. The 1880 building symbol there may be that schoolhouse rather than the Ferrier farm store (inferred, unproven).
 - Conflict 18 (church founding): January 1843 by the church's own centennial account, against 1842 in the 1880 atlas. On screen the congregation now dates from January 1843.
 - Conflict 29 (hotel site): in 1902 the Metz hotel stood at the west end of the north side of East Main, the northeast corner, where the apartments (Hunter Grocery) stand today. This supports Spencer's report. Whether the hotel moved after 1880 or the plat placed its symbol loosely is not found.
-- New conflict 30 (school closing): 1957 (MCC1993) or 1959 (Wikipedia, citing the Morley atlas and Anspaugh). On screen 1959 stays, with the 1957 date noted on the school card.
+- Conflict 30 (school closing): **resolved (reported).** Spencer (2026-12-21): the high school ended in 1957 and the elementary school in 1959. This reconciles the church history (1957) and Wikipedia (1959). On screen both dates now appear.
 - Model note: the church is drawn with today's outline and corner tower in every year. The tower dates from 1901 and the rear addition from 1956, so the 1880 rendering overstates the church.
 
 ## Gaps

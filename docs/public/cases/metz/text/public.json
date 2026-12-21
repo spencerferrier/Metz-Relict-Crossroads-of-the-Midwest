@@ -266,7 +266,7 @@
     "button": "1985",
     "name": "After the school",
     "range": "1970s to about 1990",
-    "caption": "The school closed in 1959, and its students went to Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
+    "caption": "The high school closed in 1957 and the grade school in 1959, and the students went to Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -447,10 +447,10 @@
    },
    "M40": {
     "name": "Metz Consolidated School",
-    "use": "School from kindergarten through grade twelve, 1919 to 1959, then freight storage, and since 2017 a small family electronics recycling business",
+    "use": "School from kindergarten through grade twelve, 1919 to 1957, and the elementary grades to 1959, then freight storage, and since 2017 a small family electronics recycling business",
     "built": "1919",
-    "gone": "Standing, closed as a school in 1959",
-    "note": "Students went to Angola and Hamilton after it closed. The church’s 1993 history says it closed in 1957, while other sources say 1959.",
+    "gone": "Standing. The high school closed in 1957 and the grade school in 1959",
+    "note": "Students went to Angola and Hamilton after each closing.",
     "cutaway": true
    },
    "M53": {
