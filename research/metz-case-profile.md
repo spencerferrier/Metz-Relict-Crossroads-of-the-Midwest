@@ -600,6 +600,46 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 | I-69 north of Fort Wayne | extension to Michigan approved Jan 21, 1958; Fort Wayne bypass opened Oct 23, 1962; to DeKalb CR 11A Nov 5, 1963; through Steuben County in the mid to late 1960s (exact opening not found) | reported (lead) | Google AI overview citing Wikipedia and AARoads | 1958 to late 1960s |
 | Conflict 29 (hotel site) | the NE corner building is now reported as Hunter's store; the plat Hotel stays on the NW corner, and whether the NE building was ever a hotel is not settled | flagged | | |
 
+## History of Steuben County, 1885 (added 2026-12-21)
+
+Source key H1885: *History of Steuben County, Indiana* (Chicago: Inter-State Publishing Co., 1885), archive.org item historyofsteuben00inte, read in full text (890 PDF pages; printed page = PDF page minus 8 in these chapters). York Township is chapter XVI (printed pp. 594 to 601 for the history), Richland Township chapter XXIII (pp. 851 to 854). This is the book the INGenWeb transcription came from; lines below are checked against it.
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Village plat | covers parts of Secs. 5 and 6 (Richland) and 31 and 32 (York) | reported | H1885 p. 599 | 1885 |
+| First settler | Fayette Barron, fall 1836 (summer 1836 in the York chapter), on York land; he entered 160 a in Sec. 32 "on which is now located a part of the village"; died Apr 9, 1840 | reported | H1885 pp. 595, 599, 603 | 1836 to 1840 |
+| South part of the village | on the Richland farm of George Brooks, who bought it after 1837 and died there Oct 6, 1853 | reported | H1885 PDF p. 783 (Brooks biography) | to 1853 |
+| Letcher's store | half a mile south of Metz, 1841 | reported | H1885 p. 599 | 1841 |
+| Pepper Mill | the same book names two builders: Andrew Ferrier (York chapter, p. 598) and David Ferrier (Metz section, p. 599). The Metz section adds that it was log, about 20 ft square, with one set of stones and hand bolting, one mile east of Metz, run "twelve years or more," and that the steam flouring mill of Shaffer & Shenhour stands near its site in 1885 | reported; builder conflicting within the source | H1885 pp. 598, 599 | 1844 to about 1856 |
+| First goods | Justus Barron, 1851, about three years, sold to Oscar Swift; James Shepard succeeded Wm. Swift in trade. Justus Barron lives in Toledo by 1885 | reported | H1885 pp. 599, 600, 603 | 1851 to 1885 |
+| First hotel | Dr. E. Pattee, 1851, "on the present hotel site" (the 1885 hotel's site) | reported | H1885 p. 599 | 1851 |
+| Second hotel | Edward Sargeant, 1854, "on the site now occupied by the residence of Dr. Wood" | reported | H1885 p. 599 | 1854 |
+| Hotel keeper | Caleb Rakestraw came in 1858, settled near Metz, farms "and also keeps a hotel" | reported | H1885 PDF p. 455 (O. F. Rakestraw biography) | 1858 to 1885 |
+| Post office | established 1850, named Metz at the request of Adam Simon, who secured the mail route from Toledo to Lagrange Centre; first postmaster Joseph Bennett; S. D. Porter commissioned Apr 1882 | reported | H1885 p. 599; PDF p. 626 | 1850 to 1882 |
+| Plats | "The plat of the York side of Metz was made in 1855, Jerry Graves, E. L. & J. Barron proprietors. The plat of the Richland side was made a little later by W. W. Ferrier." (W. W. Ferrier was born in 1855, so the Richland plat is probably his father William's; inferred) | reported | H1885 pp. 599 to 600 | 1855 and later |
+| Wagon shop, smithy | Nathaniel Petitt, wagon shop, 1854; Joel Wilson, smithy, 1851 | reported | H1885 p. 599 | 1851, 1854 |
+| IOOF | Mt. Pleasant Lodge No. 239, instituted May 15, 1865; 30 members in 1885 | reported | H1885 p. 600 | 1865, 1885 |
+| Business firms, 1885 | 16 firms (the INGenWeb list omits William Austin and Alonzo Williams, blacksmiths) and 4 physicians | reported | H1885 p. 600 | 1885 |
+| William Ferrier's store | kept a store at Metz for twenty-two years; moved to Angola 1875; the whole family are United Brethren | reported | H1885 PDF pp. 454, 685 | 1849 to 1872 |
+| W. W. Ferrier | born at Metz July 18, 1855; by 1885 a partner in Ferrier & Rakestraw, Angola newspaper publishers, with O. F. Rakestraw, the Metz hotel keeper's son | reported | H1885 PDF pp. 454 to 455 | 1855, 1885 |
+| Other merchants | Dr. C. W. Goodale, merchant 1874 to 1878 and from 1880, partner Abraham Stevens from Oct 1881, sold to Jeff Warner spring 1885; D. P. Rummel, general merchandise 1874 to about 1883, sold to Norris & Co.; J. W. Thomas, in business at Metz six years, moved 1872 to Edon, Ohio (store and a steam saw and grist mill), later merchant and postmaster at Hamilton | reported | H1885 PDF pp. 434, 636, 860 | 1866 to 1885 |
+| Tile and brick | S. D. Porter, hardware with his brother James Feb 1882 to Feb 1884, then "since the spring of 1885 ... the manufacture of drainage tile and brick" | reported | H1885 PDF p. 626 | 1885 |
+| United Brethren at Metz | the Cameron, Porter and Ferrier families are members; built 1861 with William Ferrier's help | reported | H1885 PDF pp. 430, 626, 676, 685 | 1861 to 1885 |
+| Canada Southern Railroad | "surveyed and graded through the southern part of the township, but will probably never be built" | reported | H1885 p. 851 | 1885 |
+| Township population | York 857 (1870), 1,099 (1880); Richland 653 (1870), 664 (1880) | documented (census, as printed) | H1885 pp. 600, 852 | 1870, 1880 |
+| Farm output, 1880 | York: wheat 1,543 a, 26,231 bu; corn 1,253 a, 39,736 bu; oats 16,559 bu; hay 1,285 t. Richland: wheat 1,477 a, 31,755 bu; corn 1,032 a, 38,348 bu; oats 21,053 bu; hay 922 t | documented (census, as printed) | H1885 pp. 600, 852 | 1880 |
+| Forest | land "originally covered by a dense growth of timber ... This forest wealth has been almost destroyed by the necessary ravages of improvement, and the reckless waste of people who thought the supply exhaustless" | reported | H1885 p. 594 | 1885 |
+
+**Conflicts updated by H1885**
+- 1 (post office opening): 1850 in H1885; 1849 only in later secondary sources. Favour 1850 (medium-high).
+- 6 (plat date): surveyed Aug 22, 1854 (1880 atlas); York side platted 1855 (H1885); Richland side later. Probably surveyed 1854 and recorded 1855. Still to confirm at the Recorder.
+- 8 (Pepper Mill builder): stays open, since H1885 itself gives Andrew in one chapter and David in another.
+- 10 (Canada Southern): resolved. Graded through southern Richland, not built.
+- 29 (hotel site): the hotel stood on one site from 1851 to 1885, which fits the plat's NW corner; the NE corner building is reported as Hunter Grocery and Department Store.
+- 9 (sawmill): unchanged; H1885 lists William Reek(s), saw-mill, 1885.
+
+**For the captions (not yet on screen):** S. D. Porter's drainage tile works (1885) is the first local evidence of the farmland drainage behind the throughput reading; the forest passage is first-hand evidence for the exhaustion reading on the land. Merchants and doctors who started at Metz moved to Angola, Hamilton, Edon and Toledo.
+
 ## Gaps
 
 Not found, and where to look:
