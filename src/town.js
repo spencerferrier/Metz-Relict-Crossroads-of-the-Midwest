@@ -198,7 +198,14 @@ async function main() {
       base = minUnder(ring);
       const h = b.h * FT;
       const { c, w, l, ang } = b.obb;   // w along ang (counterclockwise from east), l across
-      if (b.roof === 'flat') {
+      if (b.roof === 'tower') {
+        // the 1901 steeple and entry at the church's southeast corner (church history, 1993); heights schematic
+        const tw = 12 * FT, th = 42 * FT, sp = 26 * FT, [tx, tz] = c;
+        const eg = new THREE.BoxGeometry(Math.max(w, l), 14 * FT, Math.min(w, l)); eg.translate(tx, base + 7 * FT, tz);
+        const tg = new THREE.BoxGeometry(tw, th, tw); tg.translate(tx, base + th / 2, tz);
+        const sg = new THREE.ConeGeometry(tw * 0.62, sp, 4); sg.rotateY(Math.PI / 4); sg.translate(tx, base + th + sp / 2, tz);
+        parts.push(eg, tg, sg); top = base + th + sp;
+      } else if (b.roof === 'flat') {
         const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
         const gm = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
         gm.rotateX(-Math.PI / 2); gm.translate(0, base, 0);
@@ -218,16 +225,6 @@ async function main() {
           parts.push(gm);
         }
         top = base + ridgeH;
-        if (church) {
-          // corner tower and spire at the southeast front corner (Street View, 2023); heights schematic
-          const tw = 12 * FT, th = 42 * FT, sp = 26 * FT;
-          let best = ring[0], bs = -Infinity;
-          for (const p of ring) { const s = p[0] + p[1]; if (s > bs) { bs = s; best = p; } }
-          const tx = best[0] + (c[0] - best[0]) * 0.12, tz = best[1] + (c[1] - best[1]) * 0.12;
-          const tg = new THREE.BoxGeometry(tw, th, tw); tg.translate(tx, base + th / 2, tz);
-          const sg = new THREE.ConeGeometry(tw * 0.62, sp, 4); sg.rotateY(Math.PI / 4); sg.translate(tx, base + th + sp / 2, tz);
-          parts.push(tg, sg); top = base + th + sp;
-        }
       }
     }
     const meshes = parts.map((gm) => {

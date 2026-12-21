@@ -191,6 +191,7 @@ def obb(ring):
             centre = np.array([ctr[0] * cc - ctr[1] * ss, ctr[0] * ss + ctr[1] * cc])
             best = (w * l, w, l, a, centre)
     return best[1:]
+def rect(E0, E1, N0, N1): return [P(E0, N0), P(E1, N0), P(E1, N1), P(E0, N1), P(E0, N0)]
 kept = 0
 for i, b in enumerate(osm):
     Ec, Nc = b["c"]
@@ -199,6 +200,22 @@ for i, b in enumerate(osm):
     w, l, ang, c = obb(b["ring"])          # w along ang (local ft, counterclockwise from east)
     ring = [P(E, N) for E, N in b["ring"]]
     key = NAMED.get(i)
+    if i == 1:   # the Christian church, split by the church history (1993): body 1864, steeple and entry 1901, 20 x 50 ft north addition 1956
+        Es = [E for E, N in b["ring"]]; Ns = [N for E, N in b["ring"]]
+        e0, e1, ntop = min(Es), max(Es), max(Ns)
+        nmain = min(N for N in Ns if N > min(Ns) + 5)   # south wall of the main block; the lowest N is the entry projection
+        nadd = ntop - 20
+        sp = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1951, "probable"], [1951, NOW, "solid"]]
+        body = rect(e0, e1, nmain, nadd)
+        bld("M12", "M12", sp, ring=body, h=0, roof="church", gone=False,
+            extra={"obb": {"c": P((e0 + e1) / 2, (nmain + nadd) / 2), "w": round((e1 - e0) * FT, 2), "l": round((nadd - nmain) * FT, 2), "ang": 0.0}, "seen94": True, "osm": b["id"]})
+        tw0, tw1, tn0 = e1 - 20, e1, min(Ns)
+        bld("M12t", "M12t", [[1901, 1951, "probable"], [1951, NOW, "solid"]], ring=rect(tw0, tw1, tn0, nmain), h=0, roof="tower", gone=False,
+            extra={"obb": {"c": P((tw0 + tw1) / 2, (tn0 + nmain) / 2), "w": round((tw1 - tw0) * FT, 2), "l": round((nmain - tn0) * FT, 2), "ang": 0.0}})
+        bld("M12a", "M12a", [[1956, NOW, "solid"]], ring=rect(e0, e1, nadd, ntop), h=16, roof="gable", gone=False,
+            extra={"obb": {"c": P((e0 + e1) / 2, (nadd + ntop) / 2), "w": round((e1 - e0) * FT, 2), "l": round((ntop - nadd) * FT, 2), "ang": 0.0}})
+        kept += 1
+        continue
     if i == 58:   # the 1919 school: two stories with parapets
         spans = [[1919, 1951, "probable"], [1951, NOW, "solid"]]; h, roof = 30, "flat"
     elif i == 59:  # the gym: part of the school (reported); date not found

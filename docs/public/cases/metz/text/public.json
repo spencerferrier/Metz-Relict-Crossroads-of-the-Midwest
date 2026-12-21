@@ -443,7 +443,7 @@
     "use": "Church, today the Metz Christian Church",
     "built": "1864, with the congregation from January 1843",
     "gone": "Standing",
-    "note": "On the same lots since 1880. Built in 1864 with its door in the middle of the east end. In 1901 the door moved to the southeast corner under a new steeple, and a stained glass window filled the old doorway. Classrooms were added at the back in 1956, and the stone terraces in front were built in 1959. The model shows today’s outline and tower in every year."
+    "note": "On the same lots since 1880. Built in 1864 with its door in the middle of the east end. In 1901 the door moved to the southeast corner under a new steeple, and a stained glass window filled the old doorway. Classrooms were added at the back in 1956, and the stone terraces in front were built in 1959. Caleb Rakestraw gave the lot, the highest ground in the village. The model shows the 1864 church alone until 1901, then adds the steeple, then the 1956 addition. The bell tower on the east end before 1901 is not shown, since no one knows what it looked like."
    },
    "M40": {
     "name": "Metz Consolidated School",
@@ -605,6 +605,20 @@
     "built": "Not known, standing in the 1960s",
     "gone": "Not known, gone today",
     "note": "West of S 800 E, traced from a 1960s aerial photograph. What happened to it after that is not known."
+   },
+   "M12t": {
+    "name": "Church steeple and entry",
+    "use": "Belfry and entrance",
+    "built": "1901",
+    "gone": "Standing",
+    "note": "Added in 1901, when the door and bell moved from the middle of the east end to the southeast corner. Repaired in 1984. Its height is drawn as an estimate."
+   },
+   "M12a": {
+    "name": "Church addition",
+    "use": "Classrooms, study, kitchen, and baptistry",
+    "built": "1956",
+    "gone": "Standing",
+    "note": "A 20 by 50 foot addition on the north side, paid for partly by crops the church members raised on rented farms. The inside of the church was turned to face north at the same time."
    }
   },
   "builtRules": {

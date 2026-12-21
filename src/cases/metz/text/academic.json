@@ -438,7 +438,7 @@
     "use": "Church, today the Metz Christian Church",
     "built": "1864, with the congregation from January 1843",
     "gone": "Standing",
-    "note": "On the same lots since the 1880 plat. Built in 1864 with its entrance in the middle of the east end. In 1901 the entrance moved to the southeast corner under a new steeple and foyer, and a stained glass window filled the old doorway. A rear addition with classrooms came in 1956, when the sanctuary was turned to face north, and the flagstone terraces in front date from 1959. The model draws today’s outline and tower in every year."
+    "note": "On the same lots since the 1880 plat. Built in 1864 with its entrance in the middle of the east end. In 1901 the entrance moved to the southeast corner under a new steeple and foyer, and a stained glass window filled the old doorway. A rear addition with classrooms came in 1956, when the sanctuary was turned to face north, and the flagstone terraces in front date from 1959. Caleb Rakestraw gave the lot, 100 by 75 feet and the highest ground in the village. The model draws the 1864 body alone until 1901, then the steeple and entry, then the 1956 addition. The east-end belfry before 1901 is not drawn, since its form is not found."
    },
    "M40": {
     "name": "Metz Consolidated School",
@@ -600,6 +600,20 @@
     "built": "Not found, standing in the 1960s",
     "gone": "Not found, not standing today",
     "note": "West of S 800 E, traced from a 1960s aerial view. Its fate after that view is not found."
+   },
+   "M12t": {
+    "name": "Steeple and entry, Metz Christian Church",
+    "use": "Belfry and entrance",
+    "built": "1901",
+    "gone": "Standing",
+    "note": "Built in the 1901 remodeling, when the entrance and belfry moved from the middle of the east end to the southeast corner. Repaired in 1984. Its height is drawn schematically."
+   },
+   "M12a": {
+    "name": "Addition, Metz Christian Church",
+    "use": "Classrooms, study, kitchen, and baptistry",
+    "built": "1956",
+    "gone": "Standing",
+    "note": "A 20 by 50 foot addition on the north side, paid for in part by the congregation’s rented-farm program. The sanctuary was turned to face north at the same time. Its roof form is drawn schematically."
    }
   },
   "builtRules": {
