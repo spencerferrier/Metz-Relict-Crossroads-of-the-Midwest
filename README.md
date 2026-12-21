@@ -1,8 +1,8 @@
 # Metz: Relict Crossroads of the Midwest
 
-An interactive on Metz, Steuben County, Indiana. One crossroads village is drawn on its real ground, at true scale on the 2017 USGS lidar, at six moments from before the village (about 1849) to today. A year slider raises and removes buildings by their dates, and the view steps out from the village to the surrounding countryside and the county.
+An interactive about Metz, a crossroads village in Steuben County, Indiana. It draws the village on its real ground, at true scale, at six moments from before the village (about 1849) to today. A year slider adds and removes buildings by their dates, and you can step back from the village to the countryside around it and to the county.
 
-The reading treats Metz as a palimpsest: a relict crossroads whose built form outlived the relations that produced it, now set in an operational landscape of intensive agriculture and logistics corridors within a planetary regime of fossil energy. It joins the sociospatial perspective with sociometabolic perspectives.
+Metz was once a busy small town with stores, mills, a post office, churches and a school. Most of that is gone. What is left, the streets, the church, the school building and some old houses, are layers from earlier times, like writing on a page that has been scraped and written over. Today Metz is a quiet place inside a busy working landscape of big farms and highways, run on oil and gas.
 
 Created by Spencer Ferrier · Built with Claude Code
 
@@ -10,10 +10,10 @@ Created by Spencer Ferrier · Built with Claude Code
 
 ## Two versions
 
-- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): the full reading, with numbered propositions.
-- **[Public](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)** (`docs/public/`): the same model with plain-language wording.
+- **[Academic](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/)** (`docs/`): for readers who want the theory and the numbered ideas behind the story.
+- **[Public](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/)** (`docs/public/`): the same story in everyday language.
 
-Only the wording differs. Each version's text lives in its own files, `src/text/<version>.json` and `src/cases/metz/text/<version>.json`, never in the scene code.
+Both show the same model. Only the words change, and they are kept in their own files (`src/text/<version>.json` and `src/cases/metz/text/<version>.json`), not in the code that draws the scene.
 
 ## Build
 
@@ -24,20 +24,25 @@ npm run build:public   # public version into dist/town-public/
 npm run pages          # both, copied into docs/ for GitHub Pages
 ```
 
-GitHub Pages deploys the `docs/` folder of `main` to https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/. The address is case-sensitive.
+GitHub Pages serves the `docs/` folder of `main` at https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/. The address is case-sensitive.
 
 ## Data
 
-`src/cases/metz/geo/` holds the prepared data: the village plate (`town.json`), the hinterland plate (`hinterland.json`) and the county plate (`county.json`). The scripts that made them, `scripts/build-town.py` and `scripts/build-levels.py`, read the USGS 3DEP 1 m elevation model and the 2024 Census TIGER files, which are not kept in the repository because of their size.
+`src/cases/metz/geo/` holds the map data: the village (`town.json`), the countryside (`hinterland.json`) and the county (`county.json`). The scripts that made them, `scripts/build-town.py` and `scripts/build-levels.py`, use the USGS elevation model and the 2024 Census map files. Those are too large to keep here.
 
 ## Plan
 
-`notes/build-plan.md` is the project's plan: the framework, the eras, the renderings and the decisions taken.
+`notes/build-plan.md` is the working plan: the approach, the time periods, the six views and the decisions made along the way.
 
 ## Research
 
-`research/` holds the research files behind the drawing: the case profile (`metz-case-profile.md`, every fact with its value, status, source and date), the buildings table (`metz-buildings.csv`, one row per building or site, with the renderings it appears in), the georeferencing notes and plat overlay (`metz-georef.md`, `metz-georef-plat-overlay.png`), and the earlier report on the Ferrier mills (`ferrier-mills-report.md`). The sources for the facts are here.
+`research/` holds the research behind the drawing:
+
+- `metz-case-profile.md`: every fact, with where it came from and how sure it is.
+- `metz-buildings.csv`: one row for each building or site, with the views it appears in.
+- `metz-georef.md` and `metz-georef-plat-overlay.png`: how the 1880 town map was lined up with today's roads.
+- `ferrier-mills-report.md`: the earlier report on the Ferrier mills.
 
 ## Credits
 
-The 3D engine and drawing conventions are borrowed from the author's earlier series, Where the Cloud Lands.
+The 3D engine and drawing style come from Spencer's earlier series, Where the Cloud Lands.
