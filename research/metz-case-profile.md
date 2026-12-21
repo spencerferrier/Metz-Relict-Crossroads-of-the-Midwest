@@ -653,6 +653,21 @@ Source key H1885: *History of Steuben County, Indiana* (Chicago: Inter-State Pub
 | I-69 in Steuben County | first Indiana section opened Oct 23, 1962 (Fort Wayne); north to DeKalb CR 11A Nov 5, 1963 (lead); the last incomplete section, Angola to the Michigan line, opened Nov 1967. Sections between Auburn and Angola opened between those dates (exact dates not found) | reported | Wikipedia, "U.S. Route 27 in Indiana" and "Interstate 69 in Indiana"; AI overview | 1962 to 1967 |
 | Drawn on the plates | US 20 from 1917 (labelled from 1926); old US 27 from 1918; SR 120 from 1937; SR 1 from 1930; toll road from 1956; I-69 pale 1964 to 1967, solid from 1967; other state roads today only | method | | |
 
+## 2023 drone video (added 2026-12-21)
+
+Source key DV2023: "Metz Indiana 07-05-2023," a 2 min 35 s drone video (DJI Mini 3, 1280 x 720, file dated July 6, 2023) linked from the Metz Christian Church "About Metz" page (metzchristianchurch.org/about_metz). Read as frames every 5 seconds and full frames at 20, 30, 55, 65, 85, 90, 100, 120 and 135 s.
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Flight | launches from a cemetery edged with silvery trees east of the village, passes a white frame church on the township road with a cemetery beside it, crosses fields and a farmstead with silos and a white hoop barn, enters Metz from the east past the school and gym, circles the Christian church and the crossroads, follows S 800 E south past the firehouse, and returns to the cemetery | documented (video) | DV2023 | July 5, 2023 |
+| Mt. Pleasant United Brethren church | white frame church facing the township road, with a cemetery on the lot beside it; probably the cemetery the drone launched from | documented (form); inferred (identity, from the flight path half a mile east of Metz) | DV2023 | 2023 |
+| School and gym | two large buildings with pale metal roofs on the rise east of the loop road; scrap, vehicles, trailers and sheds spread around them (the recycler) | documented | DV2023 | 2023 |
+| Metz Christian Church | white frame church with a tall square front tower and spire at one corner, a gable nave, and a lower rear wing; paved lot beside it | documented | DV2023 | 2023 |
+| Metz Apartments | white two-story frame building with a hipped roof just north of Main on S 800 E | documented | DV2023 | 2023 |
+| Firehouse | large white gable-roofed building west of S 800 E at the south end of the village, with a large paved lot on its south side | documented | DV2023 | 2023 |
+| Village | about three dozen houses with garages and outbuildings along S 800 E, Main and the loop road; open lots at the corners; corn and soybean fields up to the village edge on all sides | documented | DV2023 | 2023 |
+| Use for the model | confirms that today's drawn buildings stood in July 2023 and their forms; no building in the model is contradicted | method | | |
+
 ## Gaps
 
 Not found, and where to look:
