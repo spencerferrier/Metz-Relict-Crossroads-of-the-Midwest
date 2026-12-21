@@ -241,7 +241,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were consolidated into a two-story brick school on the rise north of the village, with kindergarten through grade twelve and a basketball gym for the Mohawks. In 1936 the roads through Metz were school bus and mail routes, and US 20 ran a mile north. The 1951 aerial photograph shows the school, the church, a two-part block of stores on the southeast corner, and a row of buildings on the northeast corner. Most houses sit under trees at that scale, so a house standing in 1994 is drawn as probable unless its roof shows in 1951 or in a view from the 1960s. The 1936 map’s thirty-seven building symbols are not yet fitted to the ground.",
+    "caption": "In 1919 the York and Richland Township schools were consolidated into a two-story brick school on the rise north of the village, with kindergarten through grade twelve and a basketball gym for the Mohawks. In 1936 the roads through Metz were school bus and mail routes, and US 20 ran a mile north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, a through route with no exit for Metz. The 1951 aerial photograph shows the school, the church, a two-part block of stores on the southeast corner, and a row of buildings on the northeast corner. Most houses sit under trees at that scale, so a house standing in 1994 is drawn as probable unless its roof shows in 1951 or in a view from the 1960s. The 1936 map’s thirty-seven building symbols are not yet fitted to the ground.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -424,8 +424,8 @@
     "chip": "↗ Toll Road, 1.45 mi",
     "name": "Indiana Toll Road",
     "use": "Interstate (I-80/90)",
-    "built": "Not found",
-    "note": "The nearest point is 1.45 miles northeast."
+    "built": "1956",
+    "note": "The nearest point is 1.45 miles northeast. It opened from South Bend to the Ohio line on August 16, 1956, and was finished across the state on November 15, 1956."
    }
   },
   "buildings": {

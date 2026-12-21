@@ -57,7 +57,7 @@ def road_class(r):
 
 ROAD_SPANS = {
     'us20': [[1936, NOW, 'solid']],            # US 20 on the Sec. 30/31 line by 1936 (1936 highway survey map)
-    'toll': [[2026, NOW, 'solid']],            # opening year not found: drawn today only
+    'toll': [[1956, NOW, 'solid']],            # opened Aug 16, 1956, South Bend to the Ohio line (reported)
     'interstate': [[2026, NOW, 'solid']],      # I-69 opening dates not found: drawn today only
     'state': [[2026, NOW, 'solid']],           # numbered state roads: dates not found
     'local': [[1880, NOW, 'solid']],           # the 1880 township maps draw the section-line roads

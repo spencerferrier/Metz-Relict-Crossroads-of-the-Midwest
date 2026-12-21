@@ -246,7 +246,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. An aerial photograph from 1951 shows the school, the church, a two-part block of stores on the southeast corner, and a row of buildings on the northeast corner. Most houses are hidden by trees in that photograph, so a house still standing in 1994 is shown as probable unless its roof can be seen in 1951 or in a view from the 1960s. A 1936 state map shows about thirty-seven buildings, which have not yet been placed on this model.",
+    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. An aerial photograph from 1951 shows the school, the church, a two-part block of stores on the southeast corner, and a row of buildings on the northeast corner. Most houses are hidden by trees in that photograph, so a house still standing in 1994 is shown as probable unless its roof can be seen in 1951 or in a view from the 1960s. A 1936 state map shows about thirty-seven buildings, which have not yet been placed on this model.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -429,8 +429,8 @@
     "chip": "↗ Toll Road, 1.45 mi",
     "name": "Indiana Toll Road",
     "use": "Interstate (I-80/90)",
-    "built": "Not found",
-    "note": "The nearest point is 1.45 miles northeast."
+    "built": "1956",
+    "note": "The nearest point is 1.45 miles northeast. It opened from South Bend to the Ohio line on August 16, 1956, and was finished across the state that November."
    }
   },
   "buildings": {
