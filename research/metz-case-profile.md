@@ -668,6 +668,48 @@ Source key DV2023: "Metz Indiana 07-05-2023," a 2 min 35 s drone video (DJI Mini
 | Village | about three dozen houses with garages and outbuildings along S 800 E, Main and the loop road; open lots at the corners; corn and soybean fields up to the village edge on all sides | documented | DV2023 | 2023 |
 | Use for the model | confirms that today's drawn buildings stood in July 2023 and their forms; no building in the model is contradicted | method | | |
 
+## Metz Christian Church history, 1993
+
+Source key MCC1993: *Metz Christian Church, Metz, Indiana* (150th anniversary history, August 1, 1993, compiled by Lelah Gilbert), PDF "Metz History Book" on metzchristianchurch.org/about_metz, read 2026-12-21. 163 scanned pages with an OCR text layer. Its chapter 1 repeats the account given at the 1943 centennial. Pages 136 to 138 reprint newspaper clippings. All facts below are reported unless noted.
+
+| Fact | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Congregation organized | January 1843, ten members from Bedford, Ohio, in DeWitt C. Goodale's home in York Township (the Dewey and Marcia Powers home in 1992) | reported | MCC1993 p. 17 (1943 centennial account) | 1943, 1993 |
+| Founding members | Alanson C. and Betsy Gray, James and Maria Rich, Henry and Juliet Letcher, Burdette B. and Mary Ann Goodale, DeWitt C. Goodale, Emily Benjamin, Otis Gould | reported | MCC1993 p. 17 | 1943 |
+| Early meeting places | homes; the Powers and Hathaway Corners schoolhouses (York); the Cameron School south of Metz (Richland); George Letcher's carpenter shop on "Shop Hill just south of the village" | reported | MCC1993 p. 17 | 1943 |
+| 1853 schoolhouse | "one half mile east of Metz across the road from the farm owned by Nathaniel Pettit" | reported | MCC1993 p. 17 | 1943 |
+| Pettit farm | Nat and Vina Pettit "lived east of Metz to the first cross road (NW corner)" | reported | MCC1993 p. 28 | 1993 |
+| Church building | erected 1864, dedicated by L. L. Carpenter; entrance at the center of the east end | reported | MCC1993 p. 22 | 1993 |
+| 1901 remodeling | entrance moved to the southeast corner with a foyer in a new steeple addition; stained glass window (gift of Sarah Rummel) in the old doorway; new furniture | reported | MCC1993 pp. 22, 26 | 1993 |
+| 1956 addition | classrooms, study, kitchen, rest rooms, baptistry; sanctuary turned to face north; paid off by the "God's Acre" farm program on rented farms | reported | MCC1993 pp. 21, 25, 26 | 1993 |
+| Terraces | two-level flagstone wall built summer 1959 (Butler Construction, 134 tons of Indiana flagstone, $3,959) | reported | MCC1993 p. 23 | 1993 |
+| Steeple repair | 1984 | reported | MCC1993 p. 22 | 1993 |
+| Withdrawal from the Disciples | congregational vote August 4, 1968 (82 to 0) to remove the church from the Disciples of Christ Year Book; filed with the county recorder August 20, 1968 | reported | MCC1993 p. 18 | 1968 |
+| Parsonages | 1920s to 1931 the southwest corner of the crossroads; 1931 a house "just west of the schoolhouse on the north side of the street" with several acres; then the Allman house in the southeast part of Metz; from April 1951 the Dunham house diagonally across the highway from the church | reported | MCC1993 pp. 24, 25, 139 | 1993 |
+| Post office opened | May 10, 1849, Joseph Bennett postmaster; named Metz at the request of Adam Simon, who secured a mail route from Toledo to LaGrange | reported | MCC1993 p. 138 (newspaper clipping) | 1943 |
+| Postmasters | Joseph Bennett 1849; Justus Barron Nov 11, 1853; Nat Pettit Aug 4, 1857; James Sheppard May 31, 1866; J. W. Thomas Mar 19, 1869; W. K. Brandeberry Feb 8, 1872; George D. Brown Jan 14, 1874; Nat Pettit Aug 10, 1874; Samuel D. Porter Apr 18, 1882; E. Wood Aug 1, 1885; Alonzo Powers Jan 1, 1887; S. J. Stowe July 18, 1889; John Williams June 1, 1893; Lewis Carey July 20, 1893; B. B. Goodale June 1, 1896; Ford Goodale (date not legible); John Ogle May 24, 1917; J. L. Robinett May 25, 1920 to July 31, 1943 | reported | MCC1993 pp. 136, 138 | 1943 |
+| Post office closed | July 31, 1943 (a Saturday evening), after 94 years, when J. L. Robinett resigned and no substitute could be found; patrons took boxes on Angola R.R. 4 | reported | MCC1993 pp. 136, 138 | 1943 |
+| Post office site | "in the same building with the drug store on the south side of Main street for the past 48 years" (from about 1895) | reported | MCC1993 p. 138 | 1943 |
+| Main Street, 1902 | "80 years ago" column, May 19, 1982 (handwritten "1902"). South side of East Main, east to west: Lon Williams blacksmith; Clyde Dally barbershop with a light stock of groceries; Martin Burch harness shop; B. B. Goodale's temperance drug store; Ed Hand meat market; "the Ferrier block... this old emporium of trade," used by Waller & Somerlott as a warehouse, its east room a barber shop (George Sutton); H. C. Allman hardware, with Nathaniel Pettit fixing clocks in the same building; further west, John S. S. Lawrence's photographer's "tabernacle." North side: the Metz hotel (Marvin Gaskill); next east, Waller & Somerlott's "mammoth general store"; next, J. C. Gilbert's agricultural store. Also: Howard Austin blacksmith, a saw mill of Stanley and Fred Fast, Stephen A. Douglas shoe repair, "a good doctor," Ethel Warner millinery, "two preachers, two churches and two school houses." | reported | MCC1993 p. 138 | 1902 |
+| Business count, 1902 | 17 businesses (counting the doctor and the clock mender, not the warehouse); institutions 5 (post office, two churches, two schoolhouses) | inferred count from a reported list | MCC1993 p. 138 | 1902 |
+| Implement store | Judson Gilbert "owned and operated an implement store in Metz"; he built a house "just east of the business buildings on the north side of the street" | reported | MCC1993 p. 29 | 1993 |
+| Corner grocery | "lighted horseshoe pitching courts back of the corner grocery store" (a 1930s memory) | reported | MCC1993 p. 66 | 1993 |
+| K of P lodge | photograph of the Metz Knights of Pythias lodge, 1894, taken in the street | reported | MCC1993 p. 137 | 1894 |
+| School | VBS from 1946 in the "York-Richland Consolidated School building"; peak 169 in 1949; "The school at Metz closed in 1957 and York township students went to Angola, IN and Richland township students went to Hamilton, IN"; photographs of VBS at the Metz School building in 1947 and the early 1950s | reported | MCC1993 pp. 49, 153 | 1993 |
+| Mt. Pleasant United Brethren | one of four churches holding the joint York-Richland VBS from 1946 | reported | MCC1993 p. 49 | 1946 |
+| Train | Clair Dally met the train each Friday at "the depot at Ellis, IN, some 5 miles from the Metz Church" | reported; Ellis's location not found | MCC1993 p. 28 | 1993 |
+| Clark Powers log house | built 1843, sawn into lumber by Fast Brothers in 1902 | reported | MCC1993 p. 138 | 1902 |
+| Directions, 1983 | "Take U.S. 20 east of Angola to County Highway 800 E., then south one mile" | reported | MCC1993 p. 138 | 1983 |
+
+**Conflicts updated by MCC1993:**
+- Conflict 1 (post office): opened May 10, 1849 (commission date) and closed July 31, 1943. The 1959 date is not supported. The 1944 date of the Blevins and Helbock list is probably the official discontinuance recorded after the July 1943 closing (inferred). Rendering D (1951) and later no longer show a post office.
+- Conflict 7 (first post office site): still not found. From about 1895 the office was in the drugstore building on the south side of Main.
+- Conflict 15 (half-mile-east cluster): the church history puts an 1853 schoolhouse half a mile east, across the road from the Pettit farm, and the Pettits at the northwest corner of the first crossroad east. The 1880 building symbol there may be that schoolhouse rather than the Ferrier farm store (inferred, unproven).
+- Conflict 18 (church founding): January 1843 by the church's own centennial account, against 1842 in the 1880 atlas. On screen the congregation now dates from January 1843.
+- Conflict 29 (hotel site): in 1902 the Metz hotel stood at the west end of the north side of East Main, the northeast corner, where the apartments (Hunter Grocery) stand today. This supports Spencer's report. Whether the hotel moved after 1880 or the plat placed its symbol loosely is not found.
+- New conflict 30 (school closing): 1957 (MCC1993) or 1959 (Wikipedia, citing the Morley atlas and Anspaugh). On screen 1959 stays, with the 1957 date noted on the school card.
+- Model note: the church is drawn with today's outline and corner tower in every year. The tower dates from 1901 and the rear addition from 1956, so the 1880 rendering overstates the church.
+
 ## Gaps
 
 Not found, and where to look:

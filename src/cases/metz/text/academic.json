@@ -211,7 +211,7 @@
      {
       "lens": "Sociospatial",
       "prop": "Pr4",
-      "body": "The plat turned a corner into property. Lots on both sides of the township line, a post office from 1849 or 1850, and the first trade at the crossing made a center out of what had been scattered farm stores (Gottdiener 1985)."
+      "body": "The plat turned a corner into property. Lots on both sides of the township line, a post office from 1849, and the first trade at the crossing made a center out of what had been scattered farm stores (Gottdiener 1985)."
      }
     ]
    },
@@ -261,7 +261,7 @@
     "button": "1985",
     "name": "After the school",
     "range": "1970s to about 1990",
-    "caption": "The school closed in 1959, and its students were split between Angola and Hamilton. The post office closed in 1959, or perhaps in 1944. A photograph from the 1970s to about 1990 shows a two-story brick commercial block in two joined sections, a frame store, and a garage. The block is probably the two-part building on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage are not yet placed. By the 1990s the school building had turned over to freight and logistics.",
+    "caption": "The school closed in 1959, and its students were split between Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s to about 1990 shows a two-story brick commercial block in two joined sections, a frame store, and a garage. The block is probably the two-part building on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage are not yet placed. By the 1990s the school building had turned over to freight and logistics.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -326,7 +326,7 @@
     },
     {
      "name": "Post office, with Joseph Bennett as postmaster",
-     "note": "From 1849 or 1850. Its site is not found."
+     "note": "Opened May 10, 1849. Its first site is not found."
     }
    ],
    "C": [
@@ -341,12 +341,16 @@
    ],
    "D": [
     {
+     "name": "Main Street, 1902",
+     "note": "A newspaper walk down East Main Street names seventeen businesses. On the south side, from east to west, were a blacksmith, a barber who kept a few groceries, a harness shop, a drugstore, a meat market, the old Ferrier block used as a store warehouse with a barber in its east room, a hardware store where a clock mender also worked, and a photographer. On the north side were the Metz hotel and, east of it, a large general store and an agricultural implement store. A second blacksmith, a sawmill, a shoe repair shop, a doctor, and a milliner are also named, with two churches and two schoolhouses. Their exact lots are not found."
+    },
+    {
      "name": "About thirty-seven building symbols, 1936",
      "note": "Dwellings, thirteen small stores or businesses, rows of dwellings, a church, and a school or hotel symbol at the corners. They are not yet fitted to the ground."
     },
     {
      "name": "Post office",
-     "note": "Closed in 1959, or perhaps in 1944. Its site is not found."
+     "note": "Closed July 31, 1943, when the postmaster of more than twenty years resigned and no one replaced him. For about the last forty-eight years it had shared a building with the drugstore on the south side of Main Street."
     }
    ],
    "E": [
@@ -432,16 +436,16 @@
    "M12": {
     "name": "Disciples (Christian) church",
     "use": "Church, today the Metz Christian Church",
-    "built": "1864, with the congregation from 1842 or 1843",
+    "built": "1864, with the congregation from January 1843",
     "gone": "Standing",
-    "note": "On the same lots since the 1880 plat. A corner tower and spire face S 800 E. Whether today’s building is the 1864 one is not found."
+    "note": "On the same lots since the 1880 plat. Built in 1864 with its entrance in the middle of the east end. In 1901 the entrance moved to the southeast corner under a new steeple and foyer, and a stained glass window filled the old doorway. A rear addition with classrooms came in 1956, when the sanctuary was turned to face north, and the flagstone terraces in front date from 1959. The model draws today’s outline and tower in every year."
    },
    "M40": {
     "name": "Metz Consolidated School",
     "use": "School from kindergarten through grade twelve, 1919 to 1959, then freight storage, and since 2017 a small family electronics recycling business",
     "built": "1919",
     "gone": "Standing, closed as a school in 1959",
-    "note": "Students went to Angola and Hamilton after 1959.",
+    "note": "Students went to Angola and Hamilton after the school closed. The church’s 1993 history gives 1957 for the closing, against 1959 elsewhere.",
     "cutaway": true
    },
    "M53": {
@@ -498,7 +502,7 @@
     "use": "Hotel",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "On lot 9 at the northwest corner. Dr. E. Pattee opened the village’s first hotel in 1851, and the hotel of 1885 stood on the same site, so this is probably that site. Caleb Rakestraw, who came in 1858, kept the only hotel listed in 1880-81 and 1884-85. A second hotel, Edward Sargeant’s of 1854, stood where Dr. T. F. Wood later lived. The building on the northeast corner is reported to have been Hunter Grocery and Department Store."
+    "note": "On lot 9 at the northwest corner. Dr. E. Pattee opened the village’s first hotel in 1851, and the hotel of 1885 stood on the same site, so this is probably that site. Caleb Rakestraw, who came in 1858, kept the only hotel listed in 1880-81 and 1884-85. A second hotel, Edward Sargeant’s of 1854, stood where Dr. T. F. Wood later lived. The building on the northeast corner is reported to have been Hunter Grocery and Department Store. In 1902 a newspaper walk down Main Street put the Metz hotel, kept by Marvin Gaskill, at the west end of the north side of East Main, which is the northeast corner. Either the hotel moved after 1880 or the plat placed its symbol loosely. Which is not found."
    },
    "store1880": {
     "name": "Store and post office, 1880",

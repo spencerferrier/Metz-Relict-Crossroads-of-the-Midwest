@@ -266,7 +266,7 @@
     "button": "1985",
     "name": "After the school",
     "range": "1970s to about 1990",
-    "caption": "The school closed in 1959, and its students went to Angola and Hamilton. The post office closed in 1959, or possibly 1944. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
+    "caption": "The school closed in 1959, and its students went to Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -331,7 +331,7 @@
     },
     {
      "name": "Post office, with Joseph Bennett as postmaster",
-     "note": "From 1849 or 1850. Its site is not found."
+     "note": "Opened May 10, 1849. Where it first stood is not known."
     }
    ],
    "C": [
@@ -346,12 +346,16 @@
    ],
    "D": [
     {
+     "name": "Main Street in 1902",
+     "note": "A newspaper walk down East Main Street names seventeen businesses. On the south side, from east to west, were a blacksmith, a barber who sold a few groceries, a harness shop, a drugstore, a meat market, the old Ferrier store building, a hardware store, and a photographer. On the north side were the Metz hotel and, east of it, a big general store and a farm implement store. The town also had a second blacksmith, a sawmill, a shoe repair shop, a doctor, a hat maker, two churches, and two schoolhouses. Which lot each stood on is not known."
+    },
+    {
      "name": "About thirty-seven building symbols, 1936",
      "note": "Dwellings, thirteen small stores or businesses, rows of dwellings, a church, and a school or hotel symbol at the corners. They are not yet fitted to the ground."
     },
     {
      "name": "Post office",
-     "note": "Closed in 1959, or perhaps in 1944. Its site is not found."
+     "note": "Closed July 31, 1943, when the postmaster resigned and no one took his place. For its last forty-eight years or so it was in the same building as the drugstore on the south side of Main Street."
     }
    ],
    "E": [
@@ -437,16 +441,16 @@
    "M12": {
     "name": "Disciples (Christian) church",
     "use": "Church, today the Metz Christian Church",
-    "built": "1864, with the congregation from 1842 or 1843",
+    "built": "1864, with the congregation from January 1843",
     "gone": "Standing",
-    "note": "On the same lots since the 1880 plat. A corner tower and spire face S 800 E. Whether today’s building is the 1864 one is not found."
+    "note": "On the same lots since 1880. Built in 1864 with its door in the middle of the east end. In 1901 the door moved to the southeast corner under a new steeple, and a stained glass window filled the old doorway. Classrooms were added at the back in 1956, and the stone terraces in front were built in 1959. The model shows today’s outline and tower in every year."
    },
    "M40": {
     "name": "Metz Consolidated School",
     "use": "School from kindergarten through grade twelve, 1919 to 1959, then freight storage, and since 2017 a small family electronics recycling business",
     "built": "1919",
     "gone": "Standing, closed as a school in 1959",
-    "note": "Students went to Angola and Hamilton after 1959.",
+    "note": "Students went to Angola and Hamilton after it closed. The church’s 1993 history says it closed in 1957, while other sources say 1959.",
     "cutaway": true
    },
    "M53": {
@@ -503,7 +507,7 @@
     "use": "Hotel",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "On lot 9 at the northwest corner. Dr. E. Pattee opened the first hotel in 1851, and the hotel of 1885 stood on the same spot, so this is probably it. Caleb Rakestraw, who came in 1858, ran it in the 1880s. A second hotel, opened by Edward Sargeant in 1854, stood where Dr. T. F. Wood later lived. The building on the northeast corner is remembered as Hunter Grocery and Department Store."
+    "note": "On lot 9 at the northwest corner. Dr. E. Pattee opened the first hotel in 1851, and the hotel of 1885 stood on the same spot, so this is probably it. Caleb Rakestraw, who came in 1858, ran it in the 1880s. A second hotel, opened by Edward Sargeant in 1854, stood where Dr. T. F. Wood later lived. The building on the northeast corner is remembered as Hunter Grocery and Department Store. In 1902 a newspaper described the Metz hotel, run by Marvin Gaskill, at the west end of the north side of East Main Street, which is the northeast corner. Either the hotel moved after 1880 or the 1880 map placed it loosely. Which one is not known."
    },
    "store1880": {
     "name": "Store and post office, 1880",

@@ -127,13 +127,11 @@
   },
   "church_founded": {
    "label": "Disciples congregation organized",
-   "value": "1842",
+   "value": "January 1843",
    "status": "reported",
-   "source": "York Township history, 1880 atlas p. 11",
-   "date": "1880",
-   "refs": [
-    "beers1880"
-   ]
+   "source": "Metz Christian Church history (1993), from its 1943 centennial account; the 1880 atlas gives 1842",
+   "date": "1993",
+   "refs": []
   },
   "school_1880": {
    "label": "School",
@@ -439,6 +437,11 @@
     23
    ],
    [
+    1902,
+    17,
+    17
+   ],
+   [
     1936,
     13,
     13
@@ -476,6 +479,11 @@
     5
    ],
    [
+    1902,
+    5,
+    5
+   ],
+   [
     1936,
     3,
     4
@@ -491,7 +499,7 @@
     2
    ]
   ],
-  "note": "From the case profile, Velocity line table. 1880 and 1884 are the state gazetteer counts of trades (1880-81, 1884-85). 1985 stands for the 1970s to about 1990 photograph; 2026 for today."
+  "note": "From the case profile, Velocity line table. 1880 and 1884 are the state gazetteer counts of trades (1880-81, 1884-85). 1985 stands for the 1970s to about 1990 photograph; 2026 for today. 1902 is the newspaper walk down East Main Street reprinted in the church history (1993): seventeen businesses, and a post office, two churches and two schoolhouses."
  },
  "links": {
   "mills": {
