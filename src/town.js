@@ -446,6 +446,8 @@ async function main() {
   function builtFor(b) {
     const R = T.builtRules;
     if (b.osm != null && !T.buildings[b.id]?.built) {
+      if (b.map38) return R.map38;
+      if (b.map60) return b.seen51 ? R.map60by51 : R.map60;
       if (b.seen51) return R.seen51;
       if (b.seen60) return R.seen60;
       if (b.seen94) return R.seen94;

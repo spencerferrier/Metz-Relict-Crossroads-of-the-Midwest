@@ -584,10 +584,27 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 |---|---|---|---|---|
 | 1951 aerial | about 2.4 ft per pixel, fitted to today's roads within about 1 ft at three junctions; most houses sit under trees and cannot be read one by one | documented | AE1951 (Spencer's screenshots) | 1951 |
 | Roofs on today's outlines, 1951 | the church, the school and a building on the gym's site, the apartments and storefront, the white house at 8050, OSM 5, 11, 12, 14 and 49 | documented (reading at the limit of the image) | AE1951 | 1951 |
-| Roofs on today's outlines, 1960s | OSM 3, 4, 13, 15, 16, 19 and 20 as well | documented | HA1960 (year not given, placed at 1960) | 1960s |
+| Roofs on today's outlines, 1960s | OSM 3, 4, 13, 15, 16, 19 and 20 as well | documented | HA1960 (year not given; placed at 1960 then, at 1962 since 2026-12-22) | 1960s |
 | Lost buildings traced | M62 and M63 (two-part block on the SE corner, 1951 to before Apr 1994), M64 (NE row, 1951 to before 1994), M65 (light-roofed building east of the lane, 1960s to after 1994), M66 and M67 (houses west of S 800 E, 1960s; M66's lot is open in 1951) | documented (positions +/-5 ft) | AE1951; HA1960; GE 1994 | 1951 to 1994 |
 | Brick block of the oblique photo | probably M62 and M63, the two-part block on the SE corner | inferred | HA1960; oblique photo | 1970s to about 1990 |
 | Rendering D year | moved from 1950 to 1951 to match the aerial | method | | |
+
+## Federal survey maps, 1938 and 1960 to 1961 (added 2026-12-22)
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| 1938 sheet | USGS Metz, Ind., 1:24,000; "Surveyed in 1938"; published 1940 | documented | US38 (margin) | 1938 |
+| 1960 to 1961 sheet | USGS Edon, 1:24,000; "aerial photographs taken 1960 and planetable surveys 1938. Field checked 1961"; it covers the Metz area; dwellings solid, other buildings open | documented | US60 (margin) | 1960 to 1961 |
+| Fit to today's roads | ten control points each: 17 ft rms for 1938, 11 ft rms for 1960 | documented | this project | 2026-12-22 |
+| Symbols in the plate area | 44 in 1938 and 50 in 1960; 24 and 31 of them match today's numbered outlines | documented (count); inferred (matches) | US38; US60 | 1938; 1961 |
+| Buildings in both surveys | drawn as standing in 1951, about fifty with the school and church | inferred for 1951 | US38; US60 | 1951 |
+| School and gym | one L-shaped symbol with a pennant in 1938, its south arm on the gym, so the gym stood by 1938; two open squares with no school pennant in 1960 to 1961, after the 1959 closing | documented | US38; US60 | 1938; 1961 |
+| Houses lost by 1951 | M84, M86 and M95 | documented (1938 symbol; open ground in 1951) | US38; AE1951 | 1938 to 1951 |
+| Buildings lost after 1961 | twelve houses or shops and two outbuildings, probably gone (M60, M83, M85, M88 to M92, M94, M96 to M100) | documented to 1961; inferred after | US38; US60; GE 1994; OSM | after 1961 |
+| M60, the slab on Main | a building stood here in 1938 and 1960 | documented | US38; US60 | 1938 to 1961 |
+| 1960s aerial view | later than the 1961 field check, because it shows two houses (M66, M67) that the 1960 photos and 1961 check do not; now placed at 1962 | inferred | HA1960; US60 | after 1961 |
+
+Limits: a square is a symbol, not a footprint, and is pushed back from the road. The 1938 sheet does not separate shops from houses. A building in neither survey is left out of the 1951 rendering, though small outbuildings may have been omitted by the mapmakers. The older rule that drew every house standing in 1994 as probable from 1951 is retired.
 
 ## Leads and reports, 2026-12-21
 

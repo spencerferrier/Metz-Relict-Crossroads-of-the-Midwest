@@ -159,11 +159,11 @@ HALF_PI = math.pi / 2
 FORMS = {"house": [22, 30, 12, 20], "hotel": [32, 44, 22, 31], "store": [24, 48, 20, 28],
          "school": [26, 36, 12, 21], "sawmill": [26, 64, 10, 16]}
 bld("M14", "school1880", [[1880, 1881, "solid"], [1881, 1919, "probable"]], at=pp(*SYM["M14"]), form=FORMS["school"], turn=HALF_PI)
-bld("M15", "hotel1880", [[1880, 1886, "solid"], [1886, 1950, "probable"]], at=pp(*SYM["M15"]), form=FORMS["hotel"])
-bld("M16", "store1880", [[1880, 1886, "solid"], [1886, 1950, "probable"]], at=pp(*SYM["M16"]), form=FORMS["store"], turn=HALF_PI)
+bld("M15", "hotel1880", [[1880, 1886, "solid"], [1886, 1938, "probable"]], at=pp(*SYM["M15"]), form=FORMS["hotel"])
+bld("M16", "store1880", [[1880, 1886, "solid"], [1886, 1938, "probable"]], at=pp(*SYM["M16"]), form=FORMS["store"], turn=HALF_PI)
 bld("M17", "sawmill", [[1880, 1886, "solid"]], at=pp(*SYM["M17"]), form=FORMS["sawmill"], turn=HALF_PI, extra={"stack": 40})
 for k in ["gaskill_h", "fast_h", "wood_h", "dean_h"]:
-    bld(k, k, [[1880, 1881, "solid"], [1881, 1950, "probable"]], at=pp(*SYM[k]), form=FORMS["house"])
+    bld(k, k, [[1880, 1881, "solid"], [1881, 1938, "probable"]], at=pp(*SYM[k]), form=FORMS["house"])
 
 # today's outlines (OpenStreetMap). Read against the April 1994 aerial: seen = a building stands on the
 # outline in 1994; new = no building there in 1994; the rest could not be read (outside the 1994 view or unclear).
@@ -173,8 +173,15 @@ NEW94 = {34}   # no building on the outline in 1994; built date not found
 # Read against the 1951 aerial (about 2.4 ft per pixel): a roof shows on the outline. Most houses sit under trees
 # at that scale, so an outline missing here is unclear, not absent.
 SEEN51 = {5, 9, 10, 11, 12, 14, 49, 50}
-# Read against Spencer's 1960s view of the core (about 0.9 ft per pixel, year not given, taken as 1960).
+# Read against Spencer's 1960s view of the core (about 0.9 ft per pixel, year not given). It shows two houses (M66, M67)
+# that neither the 1960 air photos nor the 1961 field check behind the second USGS sheet show, so it is taken as 1962.
+V60 = 1962
 SEEN60 = {3, 4, 13, 15, 16, 19, 20}
+# The two USGS 1:24,000 sheets, fitted by ten road junctions and road edges each: Metz, surveyed 1938 (17 ft rms), and
+# Edon, air photos 1960 and field check 1961 (11 ft rms). Building squares are symbols pushed back from the road casings,
+# so each was matched to today's outline by side of road and order. A building on both sheets stood in 1951.
+MAP38 = {4, 6, 7, 9, 11, 15, 16, 18, 19, 20, 21, 25, 26, 30, 35, 49, 50, 51, 52, 54, 55, 56, 57, 61}
+MAP60 = {3, 5, 14, 24, 38, 41, 45}   # on the 1960 sheet and not on the 1938 one
 NAMED = {1: "M12", 2: "M47", 7: "M56", 9: "M48", 10: "M48w", 40: "M54", 58: "M40", 59: "M53"}
 def obb(ring):
     pts = np.array(ring[:-1] if ring[0] == ring[-1] else ring, float)
@@ -205,7 +212,7 @@ for i, b in enumerate(osm):
         e0, e1, ntop = min(Es), max(Es), max(Ns)
         nmain = min(N for N in Ns if N > min(Ns) + 5)   # south wall of the main block; the lowest N is the entry projection
         nadd = ntop - 20
-        sp = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1951, "probable"], [1951, NOW, "solid"]]
+        sp = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1938, "probable"], [1938, NOW, "solid"]]
         body = rect(e0, e1, nmain, nadd)
         bld("M12", "M12", sp, ring=body, h=0, roof="church", gone=False,
             extra={"obb": {"c": P((e0 + e1) / 2, (nmain + nadd) / 2), "w": round((e1 - e0) * FT, 2), "l": round((nadd - nmain) * FT, 2), "ang": 0.0}, "seen94": True, "osm": b["id"]})
@@ -217,26 +224,30 @@ for i, b in enumerate(osm):
         kept += 1
         continue
     if i == 58:   # the 1919 school: two stories with parapets
-        spans = [[1919, 1951, "probable"], [1951, NOW, "solid"]]; h, roof = 30, "flat"
-    elif i == 59:  # the gym: part of the school (reported); date not found
-        spans = [[1919, 1951, "probable"], [1951, NOW, "solid"]]; h, roof = 26, "flat"
+        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 30, "flat"
+    elif i == 59:  # the gym: part of the school (reported); the south arm of the L-shaped school on the 1938 sheet
+        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 26, "flat"
     elif i == 1:   # the Christian church: building 1864 (reported); on the 1880 plat; today's form
-        spans = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1951, "probable"], [1951, NOW, "solid"]]; h, roof = None, "church"
+        spans = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = None, "church"
     elif i == 2:   # firehouse: today's building from the 2003 view
         spans = [[2003, NOW, "solid"]]; h, roof = 20, "flat"
     elif i == 40:
         spans = [[2020, NOW, "solid"]]; h, roof = 18, "gable"
     elif i in NEW94:
         spans = [[2025, NOW, "solid"]]; h, roof = 14, "gable"
+    elif i in MAP38:
+        spans = [[1938, NOW, "solid"]]; h, roof = None, None
     elif i in SEEN51:
         spans = [[1951, NOW, "solid"]]; h, roof = None, None
-    elif i in SEEN60:
+    elif i in MAP60:
         spans = [[1951, 1960, "probable"], [1960, NOW, "solid"]]; h, roof = None, None
-    elif i in SEEN94:
-        spans = [[1951, 1994, "probable"], [1994, NOW, "solid"]]; h, roof = None, None
+    elif i in SEEN60:
+        spans = [[V60, NOW, "solid"]]; h, roof = None, None
+    elif i in SEEN94:   # on neither sheet: not drawn in 1951
+        spans = [[V60, 1994, "probable"], [1994, NOW, "solid"]]; h, roof = None, None
     else:
         spans = [[2025, NOW, "solid"]]; h, roof = None, None
-    if i == 9: spans = [[1919, 1951, "probable"], [1951, NOW, "solid"]]   # reported to be the old hotel; a roof in 1951
+    if i == 9: spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]   # reported to be the old store or hotel; on the 1938 sheet
     # forms read from Street View (Spencer's walk through Metz, 2023 and 2024 images; heights schematic)
     SV = {9: ("hip", 30),       # Metz Apartments: two tall frame stories under a flared hipped roof
           10: ("flat", 14),     # one-story orange brick storefront with a parapet, attached to the apartments
@@ -253,23 +264,48 @@ for i, b in enumerate(osm):
     text = key or ("osm_" + ("house" if tag in ("house", "apartments") else "garage" if tag in ("garage", "shed") else "building"))
     bld(key or f"osm{i}", text, spans, ring=ring, h=h, roof=roof, gone=False,
         extra={"obb": {"c": P(*c), "w": round(w * FT, 2), "l": round(l * FT, 2), "ang": round(ang, 4)},
-               "seen94": i in SEEN94, "seen51": i in SEEN51, "seen60": i in SEEN60, "osm": b["id"]})
+               "seen94": i in SEEN94, "seen51": i in SEEN51, "seen60": i in SEEN60, "map38": i in MAP38, "map60": i in MAP60, "osm": b["id"]})
     kept += 1
 
 # Lost buildings traced from the 1960s view (local ft, E and N of the corner), checked against 1951 and 1994.
 def rect(E0, E1, N0, N1): return [P(E0, N0), P(E1, N0), P(E1, N1), P(E0, N1), P(E0, N0)]
 LOST = [  # id, ring, height, roof, spans
-    ("M62", rect(30, 62, -95, -14), 26, "flat", [[1951, 1994, "solid"]]),    # SE corner block, west section: a mass in 1951, clear in the 1960s, gone by Apr 1994
-    ("M63", rect(62, 95, -95, -14), 26, "flat", [[1951, 1994, "solid"]]),   # SE corner block, east section
+    ("M62", rect(30, 62, -95, -14), 26, "flat", [[1938, 1994, "solid"]]),    # on both sheets; SE corner block, west section: a mass in 1951, clear in the 1960s, gone by Apr 1994
+    ("M63", rect(62, 95, -95, -14), 26, "flat", [[1938, 1994, "solid"]]),   # SE corner block, east section
     ("M64", rect(98, 131, 50, 98), 16, "flat", [[1951, 1994, "solid"]]),     # NE row, east of the storefront: a roof in 1951 and the 1960s, gone by 1994
-    ("M65", rect(206, 272, -251, -205), 18, "flat", [[1960, 1995, "solid"]]),  # light-roofed building east of the lane: 1960s; a roof on the site in 1994; not standing today
-    ("M66", rect(-57, -24, -355, -332), 20, "gable", [[1960, 1970, "solid"]]), # house west of S 800 E: open ground in 1951, a house in the 1960s, not standing today
-    ("M67", rect(-73, -40, -446, -420), 20, "gable", [[1960, 1970, "solid"]]), # house west of S 800 E: 1960s only, not standing today
+    ("M65", rect(206, 272, -251, -205), 18, "flat", [[V60, 1995, "solid"]]),  # light-roofed building east of the lane: 1960s; a roof on the site in 1994; not standing today
+    ("M66", rect(-57, -24, -355, -332), 20, "gable", [[V60, 1970, "solid"]]), # house west of S 800 E: open ground in 1951, a house in the 1960s, not standing today
+    ("M67", rect(-73, -40, -446, -420), 20, "gable", [[V60, 1970, "solid"]]), # house west of S 800 E: 1960s only, not standing today
 ]
 for k, ring, h, roof, spans in LOST:
     xs = [p[0] for p in ring[:-1]]; zs = [p[1] for p in ring[:-1]]
     bld(k, k, spans, ring=ring, h=h, roof=roof,
         extra={"obb": {"c": [round(sum(xs) / 4, 2), round(sum(zs) / 4, 2)], "w": round(max(xs) - min(xs), 2), "l": round(max(zs) - min(zs), 2), "ang": 0.0}})
+
+# Mapped buildings with no outline today, placed from the two sheets (local ft). A symbol gives a position, not a size, so
+# they take the schematic forms used for the 1880 plat symbols. Each position is corrected by the offset of the matched
+# symbols beside it; good to about 25 ft. After the 1961 field check their fate is not found, except where noted.
+OUTB = [24, 34, 9, 16]
+BOTH = [[1938, 1962, "solid"], [1962, 1970, "probable"]]
+GONE51 = [[1938, 1951, "solid"]]                  # on the 1938 sheet; open ground in 1951 and absent in 1960
+ONLY60 = [[1951, 1960, "probable"], [1960, 1962, "solid"], [1962, 1970, "probable"]]
+MAPPED = [  # id, E, N, form, house on a north-south street, spans
+    ("M60", 220, -43, "house", False, BOTH), ("M83", -200, 68, "house", False, BOTH), ("M84", -70, 190, "house", True, GONE51),
+    ("M85", -351, 48, "out", True, BOTH), ("M86", -61, -319, "house", True, GONE51), ("M88", 219, 435, "house", False, BOTH),
+    ("M89", 346, 456, "out", True, BOTH), ("M90", 28, 688, "house", True, BOTH), ("M91", 25, 789, "house", True, BOTH),
+    ("M92", 23, 872, "house", True, BOTH), ("M93", 15, 946, "house", True, [[1938, 1951, "solid"], [1951, 1960, "probable"]]),
+    ("M94", 778, 127, "house", False, BOTH), ("M95", 910, 125, "house", False, GONE51), ("M96", 424, -43, "house", False, BOTH),
+    ("M97", 496, -40, "house", False, BOTH), ("M98", 236, -278, "house", False, BOTH), ("M99", 142, -393, "house", False, BOTH),
+    ("M100", 340, -376, "house", False, BOTH), ("M101", -302, 316, "out", False, ONLY60), ("M102", -458, -146, "out", False, ONLY60),
+    ("M103", 1120, 250, "out", False, ONLY60)]
+FORMS["out"] = OUTB
+for k, Em, Nm, form, _along, spans in MAPPED:
+    ew = Nm in (48, 456)   # these two lie along an east-west street
+    bld(k, k, spans, at=P(Em, Nm), form=FORMS[form], turn=HALF_PI if ew else 0.0)
+# the house southwest of the corner: on both sheets, a roof in 1994, and a red roof today that the outline data misses
+r87 = rect(-235, -211, -148, -108)
+bld("M87", "M87", [[1938, NOW, "solid"]], ring=r87, h=20, roof="gable", gone=False,
+    extra={"obb": {"c": P(-223, -128), "w": round(24 * FT, 2), "l": round(40 * FT, 2), "ang": 0.0}})
 
 # ---------- places off the plate (edge arrows), local ft direction and years ----------
 arrows = [

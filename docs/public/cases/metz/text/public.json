@@ -246,7 +246,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. An aerial photograph from 1951 shows the school, the church, a two-part block of stores on the southeast corner, and a row of buildings on the northeast corner. Most houses are hidden by trees in that photograph, so a house still standing in 1994 is shown as probable unless its roof can be seen in 1951 or in a view from the 1960s. A 1936 state map shows about thirty-seven buildings, which have not yet been placed on this model.",
+    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The nine pale buildings are on only one of the two maps.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -266,7 +266,7 @@
     "button": "1985",
     "name": "After the school",
     "range": "1970s to about 1990",
-    "caption": "The high school closed in 1957 and the grade school in 1959, and the students went to Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which aerial photographs show from 1951 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
+    "caption": "The high school closed in 1957 and the grade school in 1959, and the students went to Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which stood from at least 1938 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -350,8 +350,8 @@
      "note": "A newspaper walk down East Main Street names seventeen businesses. On the south side, from east to west, were a blacksmith, a barber who sold a few groceries, a harness shop, a drugstore, a meat market, the old Ferrier store building, a hardware store, and a photographer. On the north side were the Metz hotel and, east of it, a big general store and a farm implement store. The town also had a second blacksmith, a sawmill, a shoe repair shop, a doctor, a hat maker, two churches, and two schoolhouses. Which lot each stood on is not known."
     },
     {
-     "name": "About thirty-seven building symbols, 1936",
-     "note": "Dwellings, thirteen small stores or businesses, rows of dwellings, a church, and a school or hotel symbol at the corners. They are not yet fitted to the ground."
+     "name": "Shops among the houses, 1936",
+     "note": "A 1936 highway survey marks thirteen small stores or businesses in the village, along with single houses and rows of houses. The 1938 survey places the buildings but does not say which ones were shops."
     },
     {
      "name": "Post office",
@@ -456,9 +456,9 @@
    "M53": {
     "name": "School gym",
     "use": "Basketball gym, part of the school",
-    "built": "Not found",
+    "built": "Not known, standing by 1938",
     "gone": "Standing",
-    "note": "Home court of the Mohawks."
+    "note": "Home court of the Mohawks. It was already joined to the school in 1938."
    },
    "M47": {
     "name": "Metz Volunteer Fire Department",
@@ -470,14 +470,14 @@
    "M56": {
     "name": "Two-story brick house",
     "use": "House",
-    "built": "Not found, standing by 1994",
+    "built": "Not known, standing by 1938",
     "gone": "Standing",
     "note": "On the site of the 1880 store and post office. Whether it is that building is not found."
    },
    "M48": {
     "name": "Metz Apartments",
     "use": "Apartments, once Hunter Grocery and Department Store",
-    "built": "Not found",
+    "built": "Not known, standing by 1938",
     "gone": "Standing",
     "note": "Two stories, frame, with a low hipped roof, on the northeast corner. It was Hunter Grocery and Department Store before it became apartments. Dates not known."
    },
@@ -554,7 +554,8 @@
    },
    "osm_house": {
     "name": "House",
-    "use": "House"
+    "use": "House",
+    "note": ""
    },
    "osm_garage": {
     "name": "Garage or outbuilding",
@@ -567,14 +568,14 @@
    "M62": {
     "name": "Store block, west part",
     "use": "Probably stores",
-    "built": "Not known, standing by 1951",
+    "built": "Not known, standing by 1938",
     "gone": "Gone by April 1994",
     "note": "Half of a two-part block on the southeast corner, traced from a 1960s aerial photograph. It is probably the two-story brick building in a photograph from the 1970s or 1980s. Today the corner is an empty lot with old sidewalks."
    },
    "M63": {
     "name": "Store block, east part",
     "use": "Probably stores",
-    "built": "Not known, standing by 1951",
+    "built": "Not known, standing by 1938",
     "gone": "Gone by April 1994",
     "note": "The east half of the block on the southeast corner, traced from a 1960s aerial photograph."
    },
@@ -595,14 +596,14 @@
    "M66": {
     "name": "House",
     "use": "House",
-    "built": "Between 1951 and the 1960s",
+    "built": "In the 1960s, after 1961",
     "gone": "Not known, gone today",
-    "note": "West of S 800 E. The lot is empty in 1951. What happened to it after the 1960s is not known."
+    "note": "West of S 800 E. An earlier house stood on this lot in 1938 and was gone by 1951. What happened to this one after the 1960s is not known."
    },
    "M67": {
     "name": "House",
     "use": "House",
-    "built": "Not known, standing in the 1960s",
+    "built": "In the 1960s, after 1961",
     "gone": "Not known, gone today",
     "note": "West of S 800 E, traced from a 1960s aerial photograph. What happened to it after that is not known."
    },
@@ -619,6 +620,160 @@
     "built": "1956",
     "gone": "Standing",
     "note": "A 20 by 50 foot addition on the north side, paid for partly by crops the church members raised on rented farms. The inside of the church was turned to face north at the same time."
+   },
+   "M60": {
+    "name": "House or shop",
+    "use": "House or shop",
+    "built": "Not known, standing by 1938",
+    "gone": "Between 1961 and 1994",
+    "note": "Standing in 1938 and in 1960. A concrete slab with a low stone wall marks the spot today. Its size and shape are a best guess."
+   },
+   "M83": {
+    "name": "House or shop",
+    "use": "House or shop",
+    "built": "Not known, standing by 1938",
+    "gone": "Between 1961 and 1994",
+    "note": "Standing in 1938 and in 1960. Its size and shape are a best guess."
+   },
+   "M88": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Between 1961 and 1994",
+    "note": "Standing in 1938 and in 1960. Its size and shape are a best guess."
+   },
+   "M90": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M91": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M92": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M94": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M96": {
+    "name": "House or shop",
+    "use": "House or shop",
+    "built": "Not known, standing by 1938",
+    "gone": "Between 1961 and 1994",
+    "note": "Standing in 1938 and in 1960. Its size and shape are a best guess."
+   },
+   "M97": {
+    "name": "House or shop",
+    "use": "House or shop",
+    "built": "Not known, standing by 1938",
+    "gone": "Between 1961 and 1994",
+    "note": "Standing in 1938 and in 1960. Its size and shape are a best guess."
+   },
+   "M98": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M99": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M100": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M85": {
+    "name": "Barn or outbuilding",
+    "use": "Barn or outbuilding",
+    "built": "Not known, standing by 1938",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1938 and in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M89": {
+    "name": "Barn or outbuilding",
+    "use": "Barn or outbuilding",
+    "built": "Not known, standing by 1938",
+    "gone": "Between 1961 and 1994",
+    "note": "Beside the school. Standing in 1938 and in 1960. Its size and shape are a best guess."
+   },
+   "M101": {
+    "name": "Barn or outbuilding",
+    "use": "Barn or outbuilding",
+    "built": "Probably between 1938 and 1960",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M102": {
+    "name": "Barn or outbuilding",
+    "use": "Barn or outbuilding",
+    "built": "Probably between 1938 and 1960",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M103": {
+    "name": "Barn or outbuilding",
+    "use": "Barn or outbuilding",
+    "built": "Probably between 1938 and 1960",
+    "gone": "Probably gone, year not known",
+    "note": "Standing in 1960, and not among today’s mapped buildings. Its size and shape are a best guess."
+   },
+   "M84": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "By 1951",
+    "note": "South of the church. The lot is open ground in 1951. Its size and shape are a best guess."
+   },
+   "M86": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "By 1951",
+    "note": "The lot is open ground in 1951, and another house stood here in the 1960s. Its size and shape are a best guess."
+   },
+   "M95": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "By 1951",
+    "note": "East of the village on the north side of the road. Its size and shape are a best guess."
+   },
+   "M93": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "By 1960",
+    "note": "The northernmost house in the village in 1938. Its size and shape are a best guess."
+   },
+   "M87": {
+    "name": "House",
+    "use": "House",
+    "built": "Not known, standing by 1938",
+    "gone": "Standing",
+    "note": "Southwest of the corner, set back from the road. It stands near the Gaskill house of 1880. Whether it is the same house is not known."
    }
   },
   "builtRules": {
@@ -627,7 +782,10 @@
    "unknown": "Not found, standing today",
    "gone": "Standing",
    "seen51": "Not known, standing by 1951",
-   "seen60": "Not known, standing in the 1960s"
+   "seen60": "Not known, standing in the 1960s",
+   "map38": "Not known, standing by 1938",
+   "map60": "Probably between 1938 and 1960",
+   "map60by51": "Probably between 1938 and 1951"
   },
   "layers": {
    "main": "Main St · Township Line",
@@ -664,7 +822,7 @@
   "method": [
    "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and stretched four times taller in the three-mile view so the hills show.",
    "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings in 1880 sit where that map marks them, and their shapes are a best guess unless a photograph shows them.",
-   "Today’s buildings are mapped outlines, dated by comparing them with aerial photographs from 1951, the 1960s, and 1994 to 2025. The 1960s view has no year, so it is placed at 1960. Solid buildings are confirmed for that year and pale ones are probable. Trees hide most houses in the 1951 photograph, so a house standing in 1994 is shown as probable from 1951 unless an earlier roof can be seen. Buildings that are gone today, such as the stores on the southeast corner, are traced from the 1960s view and appear only in the years a photograph shows them. With “Show what’s gone” on, faint buildings are ones that are gone.",
+   "Today’s buildings are mapped outlines. They are dated with two government maps, one surveyed in 1938 and one made from 1960 air photographs and checked on the ground in 1961, and with aerial photographs from 1951, the 1960s, and 1994 to 2025. The maps mark each building with a small square, so they show where it stood but not how big it was. A building on both maps is solid in 1951, one only on the later map is pale before 1960, and one on neither map is left out. Buildings that are gone today are placed within about twenty-five feet, and most of their shapes are a best guess. With “Show what’s gone” on, faint buildings are ones that are gone.",
    "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so US 20 appears from 1917, when it became a state road, the old US 27 through Angola from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 faintly from 1964 and fully from 1967, when it was finished through the county. State roads with no known date appear only today. The proposed 1880 railroad is a rough sketch.",
    "The line under the slider counts businesses and public institutions in the years a source lists them. The dotted parts cross years with no count.",
    "The drawing style and the 3D engine come from the author’s earlier series on data centers, Where the Cloud Lands."

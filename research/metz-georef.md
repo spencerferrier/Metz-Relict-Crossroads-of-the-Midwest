@@ -199,6 +199,10 @@ Status words: **survives** (still a road or property line at the plat position, 
 - **Parcels and year built:** the Steuben County parcel viewer is not reachable from here, so today's lot lines come from the LiDAR and TIGER only.
 - **Aerial imagery:** no orthophoto source is reachable from the shell; the aerial checks use the bundled Esri screenshot at about 2 ft per px.
 
+## 6a. The 1938 and 1960 USGS sheets (added 2026-12-22)
+
+Each sheet was read at 600 dpi through its own polyconic, NAD27 coordinates, then fitted to today's roads by a similarity transform on ten points: the crossroads, the two ends of the school loop, the two ends of the lane through Ferrier's Addition, S 800 E at E 207 S, and the four places where Main St and S 800 E leave the plate. Error: 17 ft rms for 1938 (largest 32 ft, at the school loop, which the 1938 sheet draws square) and 11 ft for 1960. Building squares sit back from the road casings by about 30 ft in 1938 and 20 ft in 1960. Lost buildings are placed by the 1960 symbol where there is one, corrected by the offset of matched neighbors, or set to the row's line along the road.
+
 ## 7. Reproduce
 
 `scripts/getdem.py` (DEM mosaic by HTTP range reads from the USGS bucket), `scripts/fit.py` (plat fit and residuals), `scripts/fit2.py` (township maps), `scripts/sites.py` (site coordinates), `scripts/overlay.py` (the overlay image). They expect the source bundle unzipped beside them and the TIGER files from www2.census.gov.
