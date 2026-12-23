@@ -47,3 +47,13 @@ The slider also covers the years between. The best supported is 1951 (two govern
 2. A photograph of each side of the houses along Main Street and S 800 E.
 3. Any photograph of the sawmill, the hotel or the 1902 shops.
 4. The deeds for lot 9 and the corner lots.
+
+## A tool for reading the ground
+
+[CutSheetRX](https://www.senterfarms.com/programs/csrx/) (Senter Farms, version 4.5 when checked on December 23, 2026) draws the USGS bare-earth survey in a browser. Enter `41.6157, -84.8380` in its search box to open it at the Metz corner. Useful here for:
+
+- Low sun and strong shadow, to look for old lane beds, cellar holes and building pads on the empty lots (the southeast corner and the slab on Main first).
+- Watersheds and flow, to see how the village drains to the swale and Fish Creek.
+- Elevation profiles across the old railway grade north of US 20 and the mill crossing at Fish Creek.
+
+It reads the same 2017 survey as this project, so it can suggest a site but cannot date one. Its own page says it is not a survey.
