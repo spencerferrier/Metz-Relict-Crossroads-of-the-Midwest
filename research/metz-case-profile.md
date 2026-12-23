@@ -680,13 +680,23 @@ Source key H1885: *History of Steuben County, Indiana* (Chicago: Inter-State Pub
 | Power | only about nine miles, Elkhart to Bristol, were electrified; the rest ran gas, gas-electric and steam trains | documented | IHS P 0676 | |
 | Route past Metz | an old grade 1.50 miles north of the corner at its nearest, near S 800 E and half a mile north of US 20; straight cuts and fills on the 1938 sheet, a raised bank on the 2017 LiDAR, cut by the Toll Road | documented (grade); inferred (that it is this railway, from its line through Berlien toward Columbia) | US38; LIDAR | 1938; 2017 |
 | Berlien station | photographs of a Berlien station are in the collection; the grade passes the hamlet, 2.5 miles northwest of Metz | documented (station); inferred (position on the grade) | IHS P 0676; US38 | about 1908 to 1916 |
-| A stop at Metz | claimed by a Google AI overview that cites the same collection. The collection guide does not name Metz: it lists LaGrange, Orland, Angola, Berlien, Bristol, Shipshewana, Mongo, Elkhart, Middlebury and Crooked Lake | not confirmed (lead) | Google AI overview, screenshot by Spencer; IHS P 0676 | |
+| A stop at Metz | a rural stop just north of town, and no station in Metz | reported (Spencer, 2026-12-23) | Spencer. A Google AI overview also claims a Metz stop. The IHS P 0676 guide does not name Metz: it lists LaGrange, Orland, Angola, Berlien, Bristol, Shipshewana, Mongo, Elkhart, Middlebury and Crooked Lake | 1915 to 1918 |
 | Concrete arch bridge over the West Branch of Fish Creek, under a mile west of the Ohio line | not checked | lead | Google AI overview | |
 | Orland station building | said to stand on private land along SR 327 | lead | Google AI overview | |
 
-IHS P 0676 is the guide to "St. Joseph Valley Railway Photographs, ca. 1908-1915," Indiana Historical Society, processed by Jessica Fischer, May 2018 (https://indianahistory.org/files/legacy-uploads/st-joseph-valley-railway-photographs.pdf). Box 1, Folder 1 holds the 1908 and 1915 time tables. The 1915 time table would show whether Metz had a stop. The Society's permission is needed to reproduce its photographs.
+IHS P 0676 is the guide to "St. Joseph Valley Railway Photographs, ca. 1908-1915," Indiana Historical Society, processed by Jessica Fischer, May 2018 (https://indianahistory.org/files/legacy-uploads/st-joseph-valley-railway-photographs.pdf). Box 1, Folder 1 holds the 1908 and 1915 time tables. The 1915 time table may name the stop. The Society's permission is needed to reproduce its photographs.
 
 The route is not traced west of Angola.
+
+## Restaurants on US 20 (added 2026-12-23)
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Restaurants along US 20 near Metz | a few at one point, before the Toll Road was built | reported (Spencer, 2026-12-23) | Spencer | before 1956 |
+| Names | "9 Mile" and "the Roundup" | reported (Spencer, 2026-12-23) | Spencer | dates not found |
+| Locations | not found. Two web searches found neither one; the Nine Mile Restaurant that does turn up is on US 27 south of Fort Wayne | unknown | web search, 2026-12-23 | |
+| Nine miles from the Angola square along US 20 | about 0.6 mile east of S 800 E | measured | Census roads 2024 | |
+| Whether the name refers to that distance | possible; the Fort Wayne Nine Mile is named for its distance from the Allen County Courthouse | inferred, not confirmed | web search, 2026-12-23 | |
 
 ## 2023 drone video (added 2026-12-21)
 
