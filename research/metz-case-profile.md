@@ -688,16 +688,6 @@ IHS P 0676 is the guide to "St. Joseph Valley Railway Photographs, ca. 1908-1915
 
 The route is not traced west of Angola.
 
-## Restaurants on US 20 (added 2026-12-23)
-
-| Item | Value | Status | Source | Date |
-|---|---|---|---|---|
-| Restaurants along US 20 near Metz | a few at one point, before the Toll Road was built | reported (Spencer, 2026-12-23) | Spencer | before 1956 |
-| Names | "9 Mile" and "the Roundup" | reported (Spencer, 2026-12-23) | Spencer | dates not found |
-| Locations | not found. Two web searches found neither one; the Nine Mile Restaurant that does turn up is on US 27 south of Fort Wayne | unknown | web search, 2026-12-23 | |
-| Nine miles from the Angola square along US 20 | about 0.6 mile east of S 800 E | measured | Census roads 2024 | |
-| Whether the name refers to that distance | possible; the Fort Wayne Nine Mile is named for its distance from the Allen County Courthouse | inferred, not confirmed | web search, 2026-12-23 | |
-
 ## 2023 drone video (added 2026-12-21)
 
 Source key DV2023: "Metz Indiana 07-05-2023," a 2 min 35 s drone video (DJI Mini 3, 1280 x 720, file dated July 6, 2023) linked from the Metz Christian Church "About Metz" page (metzchristianchurch.org/about_metz). Read as frames every 5 seconds and full frames at 20, 30, 55, 65, 85, 90, 100, 120 and 135 s.

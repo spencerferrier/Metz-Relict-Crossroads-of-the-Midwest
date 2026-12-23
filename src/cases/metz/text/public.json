@@ -246,7 +246,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north, with a few restaurants along it. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The nine pale buildings are on only one of the two maps.",
+    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The nine pale buildings are on only one of the two maps.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -356,10 +356,6 @@
     {
      "name": "Post office",
      "note": "Closed July 31, 1943, when the postmaster resigned and no one took his place. For its last forty-eight years or so it was in the same building as the drugstore on the south side of Main Street."
-    },
-    {
-     "name": "Restaurants on US 20",
-     "note": "A few restaurants served the highway north of Metz before the toll road opened in 1956. Two are remembered by name, the Nine Mile and the Roundup. Where each one stood is not known."
     }
    ],
    "E": [
@@ -431,7 +427,7 @@
     "name": "US 20",
     "use": "Federal highway",
     "built": "1917 as State Road 25, US 20 from 1926",
-    "note": "Through traffic ran a mile north of the corner. It became a state road in 1917 and US 20 in 1926. Before the toll road opened, a few restaurants stood along it, among them the Nine Mile and the Roundup."
+    "note": "Through traffic ran a mile north of the corner. It became a state road in 1917 and US 20 in 1926."
    },
    "tollroad": {
     "chip": "↗ Toll Road, 1.45 mi",
