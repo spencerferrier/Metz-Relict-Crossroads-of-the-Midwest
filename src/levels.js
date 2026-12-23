@@ -23,6 +23,7 @@ const LINE = {
   toll: { color: 0x2a2a2c, width: 3.2 },
   township: { color: 0x2a2a2c, width: 1.1, dashed: true, dash: 1, gap: 1 },
   rail: { color: 0x3a3a3c, width: 2.0, dashed: true, dash: 1, gap: 0.6 },
+  oldgrade: { color: 0x8b5e0e, width: 1.6, dashed: true, dash: 0.5, gap: 0.7 },
   proposed: { color: 0x8b5e0e, width: 2.0, dashed: true, dash: 1.4, gap: 1.2 },
 };
 

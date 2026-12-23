@@ -316,6 +316,7 @@ arrows = [
     {"id": "peppermill", "dir": [1, 0], "spans": [[1844, 1857, "solid"]]},
     {"id": "gristmill", "dir": [1, 0], "spans": [[1880, 1886, "solid"]]},
     {"id": "us20", "dir": [0, 1], "spans": [[1926, NOW, "solid"]]},
+    {"id": "sjv", "dir": [-0.35, 1], "spans": [[1915, 1919, "solid"]]},   # St. Joseph Valley Railway, 1.5 mi north
     {"id": "tollroad", "dir": [0.6, 1], "spans": [[1956, NOW, "solid"]]},
 ]
 

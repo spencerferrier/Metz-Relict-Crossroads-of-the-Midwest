@@ -78,6 +78,20 @@ ROAD_SPANS = {
     'local': [[1880, NOW, 'solid']],           # the 1880 township maps draw the section-line roads
 }
 
+# St. Joseph Valley Railway, LaGrange through Angola to Columbia, Ohio: open to Columbia in 1915, abandoned in 1918
+# (Indiana Historical Society, collection P 0676). The route is traced by hand (about 10 m) from the bank and cuts that
+# show on the 2017 USGS 1 m elevation model, checked against the 1938 to 1942 USGS sheets. UTM 16N meters. West of
+# Angola it is not traced, so it is not drawn there.
+SJV = [(667680, 4612357), (669557, 4611736), (670167, 4611567), (670805, 4611391), (671640, 4611397), (672672, 4611431),
+       (673583, 4611455), (674395, 4611500), (675351, 4611540), (676004, 4611576), (676763, 4611600), (677599, 4611634),
+       (677987, 4611662), (678427, 4611682), (678927, 4611708), (679187, 4611772), (679387, 4611832), (679587, 4611852),
+       (679997, 4611822), (680207, 4611786), (680667, 4611726), (680947, 4611702), (681067, 4611702), (681497, 4611826),
+       (681727, 4611876), (681957, 4611866), (682177, 4611898), (682507, 4611906), (682877, 4611928)]
+SJV_RUN, SJV_TRACE = [[1915, 1919, 'solid']], [[1919, NOW, 'solid']]
+def sjv_lines(clip):
+    g = LineString(SJV)
+    return [{"cls": c, "pts": l, "spans": s, "name": "St. Joseph Valley Railway"} for c, s in (("rail", SJV_RUN), ("oldgrade", SJV_TRACE)) for l in clip(g)]
+
 # ---------------- hinterland ----------------
 src = rasterio.open(DEM)
 b = src.bounds
@@ -104,6 +118,7 @@ for g, r in lwater:
 for g, r in cousub:
     if r['NAME'] not in ('York', 'Richland', 'Otsego', 'Steuben', 'Clear Lake', 'Scott'): continue
     for l in clip(g.boundary): lines.append({"cls": "township", "pts": l, "spans": [[1835, NOW, 'solid']], "name": ''})
+lines += sjv_lines(clip)
 areas = []
 for g, r in awater:
     gi = g.intersection(frame)
@@ -125,6 +140,7 @@ sites = []
 for sid, (E, N), spans, kind in SITES:
     x, y = local_ft_to_utm(E, N)
     sites.append({"id": sid, "at": P(x, y), "spans": spans, "kind": kind})
+sites.append({"id": "sjv", "at": P(680667, 4611726), "spans": [[1915, NOW, "solid"]], "kind": "rail"})
 names = {}
 for l in lines:
     if l["cls"] == "stream" and l["name"] and "Highway" not in l["name"]:
@@ -208,6 +224,10 @@ for name in ('Metz', 'Angola', 'Hamilton', 'Fremont', 'Orland', 'Clear Lake', 'H
     (x, y), lsad = towns[name]
     sp = TOWN_SPANS.get(name, [[1880, NOW, 'solid']])
     sites.append({"id": "town_" + name.replace(' ', ''), "at": P(x, y), "spans": sp, "kind": "seat" if name == 'Angola' else "metz" if name == 'Metz' else "town", "name": name})
+lines += sjv_lines(clip)
+sites.append({"id": "berlien", "at": P(676710, 4611599), "spans": SJV_RUN, "kind": "town", "name": "Berlien"})
+labels.append({"text": "St. Joseph Valley Railway", "at": P(672672, 4611431), "cls": "road", "spans": SJV_RUN})
+labels.append({"text": "Old railway grade", "at": P(672672, 4611431), "cls": "road", "spans": SJV_TRACE})
 for g, r in cousub:
     c = g.representative_point()
     labels.append({"text": r['NAME'], "at": P(c.x, c.y), "cls": "twp"})

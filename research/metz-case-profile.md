@@ -670,6 +670,24 @@ Source key H1885: *History of Steuben County, Indiana* (Chicago: Inter-State Pub
 | I-69 in Steuben County | first Indiana section opened Oct 23, 1962 (Fort Wayne); north to DeKalb CR 11A Nov 5, 1963 (lead); the last incomplete section, Angola to the Michigan line, opened Nov 1967. Sections between Auburn and Angola opened between those dates (exact dates not found) | reported | Wikipedia, "U.S. Route 27 in Indiana" and "Interstate 69 in Indiana"; AI overview | 1962 to 1967 |
 | Drawn on the plates | US 20 from 1917 (labelled from 1926); old US 27 from 1918; SR 120 from 1937; SR 1 from 1930; toll road from 1956; I-69 pale 1964 to 1967, solid from 1967; other state roads today only | method | | |
 
+## St. Joseph Valley Railway (added 2026-12-23)
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Line | LaGrange east through Orland and Angola to Columbia, Williams County, Ohio; passengers and freight; financed by Herbert E. Bucklen of Elkhart | documented (archive's historical sketch) | IHS P 0676 | 1903 to 1918 |
+| Open to Columbia | 1915 | documented | IHS P 0676 | 1915 |
+| Abandoned | 1918, after light use, several wrecks and Bucklen's death in 1916 | documented | IHS P 0676 | 1918 |
+| Power | only about nine miles, Elkhart to Bristol, were electrified; the rest ran gas, gas-electric and steam trains | documented | IHS P 0676 | |
+| Route past Metz | an old grade 1.50 miles north of the corner at its nearest, near S 800 E and half a mile north of US 20; straight cuts and fills on the 1938 sheet, a raised bank on the 2017 LiDAR, cut by the Toll Road | documented (grade); inferred (that it is this railway, from its line through Berlien toward Columbia) | US38; LIDAR | 1938; 2017 |
+| Berlien station | photographs of a Berlien station are in the collection; the grade passes the hamlet, 2.5 miles northwest of Metz | documented (station); inferred (position on the grade) | IHS P 0676; US38 | about 1908 to 1916 |
+| A stop at Metz | claimed by a Google AI overview that cites the same collection. The collection guide does not name Metz: it lists LaGrange, Orland, Angola, Berlien, Bristol, Shipshewana, Mongo, Elkhart, Middlebury and Crooked Lake | not confirmed (lead) | Google AI overview, screenshot by Spencer; IHS P 0676 | |
+| Concrete arch bridge over the West Branch of Fish Creek, under a mile west of the Ohio line | not checked | lead | Google AI overview | |
+| Orland station building | said to stand on private land along SR 327 | lead | Google AI overview | |
+
+IHS P 0676 is the guide to "St. Joseph Valley Railway Photographs, ca. 1908-1915," Indiana Historical Society, processed by Jessica Fischer, May 2018 (https://indianahistory.org/files/legacy-uploads/st-joseph-valley-railway-photographs.pdf). Box 1, Folder 1 holds the 1908 and 1915 time tables. The 1915 time table would show whether Metz had a stop. The Society's permission is needed to reproduce its photographs.
+
+The route is not traced west of Angola.
+
 ## 2023 drone video (added 2026-12-21)
 
 Source key DV2023: "Metz Indiana 07-05-2023," a 2 min 35 s drone video (DJI Mini 3, 1280 x 720, file dated July 6, 2023) linked from the Metz Christian Church "About Metz" page (metzchristianchurch.org/about_metz). Read as frames every 5 seconds and full frames at 20, 30, 55, 65, 85, 90, 100, 120 and 135 s.

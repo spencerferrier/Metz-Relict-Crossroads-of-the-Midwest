@@ -221,7 +221,7 @@
     "button": "1880",
     "name": "Height",
     "range": "1880",
-    "caption": "About two hundred people lived on four plats, with a hotel, a store and post office at the corner, the Disciples church, a school, and William Ferrier’s steam sawmill south of Mill Street. There was no railroad, and Angola, nine miles west, was the shipping point. The plat marks houses on the outlying tracts but not on the town lots, so only those houses are drawn.",
+    "caption": "About two hundred people lived on four plats, with a hotel, a store and post office at the corner, the Disciples church, a school, and William Ferrier’s steam sawmill south of Mill Street. There was no railroad, and Angola, nine miles west, was the shipping point. One finally came in 1915, a mile and a half north of the corner, and it was abandoned in 1918. The plat marks houses on the outlying tracts but not on the town lots, so only those houses are drawn.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -430,6 +430,14 @@
     "use": "Interstate (I-80/90)",
     "built": "1956",
     "note": "The nearest point is 1.45 miles northeast. It opened from South Bend to the Ohio line on August 16, 1956, and was finished across the state on November 15, 1956."
+   },
+   "sjv": {
+    "chip": "↑ St. Joseph Valley Railway, 1½ mi",
+    "name": "St. Joseph Valley Railway",
+    "use": "Railroad for passengers and freight",
+    "built": "Open to Columbia, Ohio, in 1915",
+    "gone": "Abandoned in 1918",
+    "note": "It ran from LaGrange through Orland and Angola to Columbia, Ohio, and passed a mile and a half north of the corner at its nearest. Whether trains stopped for Metz is not found. Its bank and cuts still cross the fields north of US 20, and the toll road now cuts through them."
    }
   },
   "buildings": {
@@ -818,7 +826,7 @@
    "The ground is the 2017 USGS lidar survey, at true scale with no vertical exaggeration at the crossroads and with relief exaggerated four times on the hinterland plate. The county plate is drawn flat.",
    "Streets, lots, and tracts follow the 1880 county atlas plat, fitted to today’s roads within about thirteen feet. Building positions in 1880 are the plat’s symbols, and their sizes and forms are schematic unless a photograph or postcard shows them.",
    "Today’s building outlines are mapped footprints. They are dated by two federal topographic surveys, one made in 1938 and one from 1960 air photographs checked in the field in 1961, and by aerial photographs from 1951, the 1960s, and 1994 to 2025. The surveys mark a building with a square, so they give a place and not a size, and they are fitted to today’s roads within about seventeen feet. A building in both surveys is drawn solid in 1951. One that appears only in the later survey is drawn pale before 1960, and one in neither is left out. Buildings that are gone today are placed within about twenty-five feet and drawn with schematic shapes, except where an aerial photograph shows the roof. With “Show what’s gone” on, a faint building is one that is gone.",
-   "Roads, streams, lakes, township lines, and rail lines on the hinterland and county plates are from the 2024 Census maps. A road or railroad appears from the first year a record shows it, so US 20 appears from 1917, when it became State Road 25, old US 27 from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 pale from 1964 and solid from 1967, when it was finished through the county. State roads with no date found appear only today. The proposed southern railroad of 1880 is schematic.",
+   "Roads, streams, lakes, township lines, and rail lines on the hinterland and county plates are from the 2024 Census maps. A road or railroad appears from the first year a record shows it, so US 20 appears from 1917, when it became State Road 25, old US 27 from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 pale from 1964 and solid from 1967, when it was finished through the county. State roads with no date found appear only today. The proposed southern railroad of 1880 is schematic. The St. Joseph Valley Railway is traced from the bank and cuts that remain on the lidar, from Angola to the Ohio line. It is drawn as a railroad from 1915 to 1918 and as an old grade after that. West of Angola it is not traced.",
    "Counts on the velocity strip come from the case profile. They count different things in different years, so the dotted spans between them are not a measured rate.",
    "The drawing conventions and the three-dimensional engine are borrowed from the author’s earlier series on data centers, Where the Cloud Lands, which serves here as a reference and not as the frame."
   ],
@@ -861,7 +869,7 @@
    "town_Angola": {
     "name": "Angola",
     "use": "County seat",
-    "note": "The railroad came through Angola, not Metz."
+    "note": "The railroad came through Angola, not Metz. A second line ran east from Angola from 1915 to 1918 and passed a mile and a half north of Metz."
    },
    "town_Metz": {
     "name": "Metz",
@@ -874,6 +882,20 @@
    "rail": {
     "name": "Railroad",
     "note": "The 1880 line through Angola, Pleasant Lake, and Fremont is drawn on today’s track."
+   },
+   "sjv": {
+    "name": "St. Joseph Valley Railway grade",
+    "use": "Railroad for passengers and freight",
+    "built": "Open to Columbia, Ohio, in 1915",
+    "gone": "Abandoned in 1918",
+    "note": "It ran from LaGrange through Orland and Angola to Columbia, Ohio, and passed a mile and a half north of the corner at its nearest. Whether trains stopped for Metz is not found. Its bank and cuts still cross the fields north of US 20, and the toll road now cuts through them."
+   },
+   "berlien": {
+    "name": "Berlien",
+    "use": "Railroad station",
+    "built": "By 1915",
+    "gone": "Line abandoned in 1918",
+    "note": "The nearest known station to Metz, on the St. Joseph Valley Railway, about two and a half miles northwest of the corner."
    }
   }
  }
