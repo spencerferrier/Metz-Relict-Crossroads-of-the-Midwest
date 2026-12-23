@@ -200,12 +200,14 @@ async function main() {
       const h = b.h * FT;
       const { c, w, l, ang } = b.obb;   // w along ang (counterclockwise from east), l across
       if (b.roof === 'tower') {
-        // the 1901 steeple and entry at the church's southeast corner (church history, 1993); heights schematic
-        const tw = 12 * FT, th = 42 * FT, sp = 26 * FT, [tx, tz] = c;
-        const eg = new THREE.BoxGeometry(Math.max(w, l), 14 * FT, Math.min(w, l)); eg.translate(tx, base + 7 * FT, tz);
-        const tg = new THREE.BoxGeometry(tw, th, tw); tg.translate(tx, base + th / 2, tz);
-        const sg = new THREE.ConeGeometry(tw * 0.62, sp, 4); sg.rotateY(Math.PI / 4); sg.translate(tx, base + th + sp / 2, tz);
-        parts.push(eg, tg, sg); top = base + th + sp;
+        // the 1901 steeple and entry at the church's southeast corner (church history, 1993). The flat belfry roof is about 47 ft up,
+        // measured in the 2017 lidar; the spire's tip, about 65 ft, is estimated from a street photograph. The tower stands at the east end of the entry.
+        const [ex, ez] = c, L = Math.max(w, l), S = Math.min(w, l), tx = ex + L / 2 - 5 * FT, tz = ez;
+        const box = (bw, y0, y1) => { const q = new THREE.BoxGeometry(bw * FT, (y1 - y0) * FT, bw * FT); q.translate(tx, base + (y0 + y1) / 2 * FT, tz); parts.push(q); };
+        const eg = new THREE.BoxGeometry(L, 14 * FT, S); eg.translate(ex, base + 7 * FT, ez); parts.push(eg);
+        box(10.4, 0, 25); box(11.4, 25, 25.6); box(9.9, 25.6, 35); box(11.6, 35, 35.7); box(9.3, 35.7, 46); box(12.6, 46, 47);
+        const sg = new THREE.ConeGeometry(3.9 * FT, 18 * FT, 8); sg.rotateY(Math.PI / 8); sg.translate(tx, base + 56 * FT, tz); parts.push(sg);
+        top = base + 65 * FT;
       } else if (b.roof === 'flat') {
         const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
         const gm = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
@@ -446,6 +448,7 @@ async function main() {
   const card = $('card');
   function builtFor(b) {
     const R = T.builtRules;
+    if (b.est) return R.est.replace('{y}', b.est);
     if (b.osm != null && !T.buildings[b.id]?.built) {
       if (b.map38) return R.map38;
       if (b.map60) return b.seen51 ? R.map60by51 : R.map60;
@@ -475,6 +478,7 @@ async function main() {
       gone = t.gone ?? (b.osm != null ? T.builtRules.gone : undefined);
       const s = stateAt(b.spans, year);
       if (s === 'unknown') now = U.unknownNow.replace('{year}', year);
+      else if (s === 'probable') now = U.probableNow.replace('{year}', year);
       else if (s === 'after') now = U.notStanding.replace('{year}', year);
       link = !!t.cutaway; mills = !!t.mills;
     }

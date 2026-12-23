@@ -526,6 +526,40 @@ Spencer walked the village in Google Street View (images of May 2023 and Oct 202
 
 The model's forms follow these readings (hipped roof on the apartments, flat storefront and false front, gambrel at 193 S, gabled firehouse). Heights stay schematic.
 
+## Inferred homes and house ages (Spencer, 2026-12-23)
+
+Spencer asked for homes to be placed where there is evidence of lots with homes, dated from the views. All of these are inferred and drawn pale.
+
+- **Rule.** A platted lot carries a pale home if a later survey (US38) marks a building on it. Lots fill outward from the corner, Main Street from about 1856, the additions by 1880. The start years are drawing choices, not findings.
+- **Outlying tracts.** The 1880 plat marks only four houses there, so no other home stands on a tract before the late 1880s.
+- **The 1936 map** (MAP1936, mail and school bus routes) gives a rough count of dwellings by quarter, not true positions. Four homes stand for rows it marks that US38 does not place: three southwest of the corner and one northwest.
+- **Check.** In 1880 the rule gives 32 inferred homes plus the 4 on the plat, 36 for about 200 people, or 5 to 6 people to a home.
+- **The hotel at the apartments' corner** is now drawn pale from 1902, the year of the newspaper walk (MCC1993), not 1919.
+- **Streets** switch from the platted width to today's road lines after the plat years (1886), not in 1919. No date is found; it is a drawing choice.
+
+| House | Seen in the street photographs | Estimated year |
+|---|---|---|
+| osm50 | 8050, two-story with enclosed porch, north side of Main | about 1890 |
+| osm51 | white upright-and-wing with a steep front gable, north side of Main | about 1885 |
+| osm52 | gambrel house at 193 S | about 1910 |
+| osm11 | white front-gable house, south side of Main | about 1890 |
+| osm12 | false-front building | about 1900 |
+| osm35 | one-and-a-half-story house, south side of Main east of the lane | about 1905 |
+| osm16 | two-story house, west side of S 800 E south of the corner | about 1890 |
+| osm18 | white one-and-a-half-story house, SE of Mill St | about 1885 |
+| osm21 | two-story house with a long wing, south end | about 1905 |
+| osm55 | hipped cottage, east side of S 800 E north of the corner | about 1915 |
+| osm56 | two-story front-gable house behind it | about 1890 |
+| osm57 | house with green metal roof north of 193 S | about 1890 |
+| M56 | two-story brick house with cornice returns, SW corner | about 1890 |
+| M87 | fieldstone bungalow SW of the corner | about 1925 |
+
+Each estimate is good to perhaps fifteen years. Houses on US38 with no clear photograph (osm4, 6, 15, 20, 25, 26, 30, 49) are pale from 1910, the middle of 1880 to 1938.
+
+**Correction, M67.** The 1960s roof called M67 is an empty two-story frame house with sheds that still stood in 2023 (SV), and in the 2017 lidar. Today's outline data omits it. It stands on the Emma E. Fast house symbol of the 1880 plat. Whether it is the same house is not found. It weakens one of the two reasons for dating the 1960s view after 1961, since US60 missed this house; M66 still supports it.
+
+**Steeple (M12t).** The 2017 lidar measures the flat belfry roof at about 47 ft. It missed the thin spire. A camera fit to the street photograph puts the tip at 62 to 68 ft, drawn at 65. The earlier note that the steeple measures 48 ft was wrong.
+
 ## Velocity line: what can be drawn now
 
 Velocity is net change per decade in the counts above. Only a few points are firm enough to plot:

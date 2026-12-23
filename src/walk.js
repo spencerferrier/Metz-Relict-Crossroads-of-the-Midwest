@@ -105,6 +105,7 @@ async function main() {
   const cx = town.corner[0], cz = town.corner[1];
   for (const r of walk.roads) {
     const main = /Metz|800/.test(r.name || '');
+    if (!main) T_((y) => y >= 1886 && y < 1919, strip(r.pts, 2.8, .07, mDirt));
     T_((y) => y >= 1919 && !(main && y >= 1994), strip(r.pts, r.w, .07, mGravel)); if (main) T_((y) => y >= 1994, strip(r.pts, r.w, .07, mTar), ...(r.name === 'Metz Road' ? [strip(r.pts, .12, .09, mLine, true)] : []));
   }
   for (const L of town.layers.filter((l) => l.kind === 'street' && !l.id.startsWith('road_'))) {
@@ -149,7 +150,7 @@ async function main() {
   plant(unpack(walk.farTrees), crownGeo([[0, 0, 0, 1]], 0), false, false);
 
   // ---------- buildings ----------
-  const TEX = { plain: ground('#cfc9bd', 3, .08, 3000), white: siding('#f1efe8'), tan: siding('#cdbb9b'), board: upright('#9b8f80', 10), metal: upright('#dcdedd', 16), redbrick: brick('#8f4a3a'), orangebrick: brick('#b5673f') };
+  const TEX = { plain: ground('#cfc9bd', 3, .08, 3000), white: siding('#f1efe8'), tan: siding('#cdbb9b'), board: upright('#9b8f80', 10), metal: upright('#dcdedd', 16), redbrick: brick('#8f4a3a'), stone: brick('#8b7768'), orangebrick: brick('#b5673f') };
   const ROOF = { gray: shingle('#77736e'), red: shingle('#8d3b30'), board: upright('#8c8072', 14) };
   const mats = {}; const matFor = (key, map, ghost) => (mats[key + ghost] ||= new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, vertexColors: key === 'detail', ...(ghost ? { transparent: true, opacity: .42, depthWrite: false } : {}) }));
   const C = { trim: rgb(0xfaf9f4), glass: rgb(0x33424c), door: rgb(0x6b5442), big: rgb(0xc9cbc8), stone: rgb(0x9a958b), stain: rgb(0x8a4a3c), brick: rgb(0x8f4a3a), iron: rgb(0x3b3b3d) };
@@ -157,7 +158,7 @@ async function main() {
   const rot = Math.atan2(town.transform.b, town.transform.a);
   const partsOf = (b) => {
     const R = walk.roofs[b.id]; if (R && !b.old) return { parts: R.parts.map((p) => ({ ...p, ang: R.ang })), base: R.base, fit: R.fit };
-    if (b.at) { const [w, l, e, r] = b.form.map((v) => v * FT); return { parts: [{ c: b.at, ang: rot + (b.turn || 0), w, l, along: 'v', roof: 'gable', eave: e, ridge: r }], fit: b.id === 'M17' ? 'mill' : /^M\d+$/.test(b.id) && +b.id.slice(1) > 60 ? 'symbol' : 'plat' }; }
+    if (b.at) { const [w, l, e, r] = b.form.map((v) => v * FT); return { parts: [{ c: b.at, ang: rot + (b.turn || 0), w, l, along: 'v', roof: 'gable', eave: e, ridge: r }], fit: b.id[0] === 'H' ? (b.text === 'home36' ? 'guess36' : 'guess') : b.id === 'M17' ? 'mill' : /^M\d+$/.test(b.id) && +b.id.slice(1) > 60 ? 'symbol' : 'plat' }; }
     const h = b.h * FT, o = b.obb; return { parts: [{ c: o.c, ang: o.ang, w: o.w, l: o.l, along: o.w >= o.l ? 'u' : 'v', roof: b.roof === 'flat' ? 'flat' : 'gable', eave: b.roof === 'flat' ? h : h - 2.4, ridge: h }], fit: b.old === 'M40' ? 'old' : b.old ? 'oldPlain' : 'traced' };
   };
   // the school wore flat roofs behind parapets on the 1919 postcard; the pitched roof of 2017 is drawn from 1994
@@ -174,12 +175,22 @@ async function main() {
     parts.forEach((p, pi) => {
       const ca = Math.cos(p.ang), sa = Math.sin(p.ang), eU = [ca, -sa], eV = [sa, ca], alongU = p.along !== 'v', A = alongU ? eU : eV, N = alongU ? eV : eU, La = alongU ? p.w : p.l, Lb = alongU ? p.l : p.w, e = p.eave, r = p.ridge;
       const at = (a, n, y) => [p.c[0] + A[0] * a + N[0] * n, y, p.c[1] + A[1] * a + N[1] * n];
-      if (b.roof === 'tower') {   // the 1901 entry and steeple; the top is measured, the steps between are inferred
-        const top = walk.roofs[b.id].top + .9, t = 1.7, col = (y0, y1, s) => { for (const [d, q] of [[A, N], [N, A]]) for (const g of [-1, 1]) { const P = (k, y) => [p.c[0] + d[0] * k * s + q[0] * g * s, y, p.c[1] + d[1] * k * s + q[1] * g * s]; W.quad(P(-1, y0), P(1, y0), P(1, y1), P(-1, y1), [-s, y0], [s, y0], [s, y1], [-s, y1]); } };
-        col(0, top * .62, t); X.box(p.c, A, N, t + .25, t + .25, top * .62, top * .62 + .25, C.trim);
-        const k = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => at(i * (t + .1), j * (t + .1), top * .62 + .25)); for (let i = 0; i < 4; i++) W.tri(k[i], k[(i + 1) % 4], [p.c[0], top, p.c[1]], [0, 0], [2, 0], [1, 4]);
-        X.box([p.c[0] + .02, p.c[1]], [1, 0], [0, 1], t + .06, .5, .3, 2.6, C.door); X.box(p.c, [1, 0], [0, 1], t + .05, .4, top * .4, top * .4 + 1.3, C.glass); X.box(p.c, [1, 0], [0, 1], .4, t + .05, top * .4, top * .4 + 1.3, C.glass);
-        X.box(p.c, A, N, t + .06, t + .06, -1.5, .3, C.stone); return;
+      if (b.roof === 'tower') {   // the 1901 entry and steeple: belfry roof measured, spire estimated from a street photograph
+        const F = (v) => v * FT, bel = walk.roofs[b.id].top - .1, tip = F(65), lo = F(14), tc = [p.c[0] + La / 2 - F(5), p.c[1]], ex = [1, 0], ez = [0, 1];
+        const col = (y0, y1, s) => { for (const [d, q] of [[ex, ez], [ez, ex]]) for (const g of [-1, 1]) { const P = (k, y) => [tc[0] + d[0] * k * s + q[0] * g * s, y, tc[1] + d[1] * k * s + q[1] * g * s]; W.quad(P(-1, y0), P(1, y0), P(1, y1), P(-1, y1), [-s, y0], [s, y0], [s, y1], [-s, y1]); } };
+        // the entry west of the tower, tucked against the south wall
+        for (const s of [-1, 1]) { W.quad(at(-La / 2, s * Lb / 2, 0), at(La / 2, s * Lb / 2, 0), at(La / 2, s * Lb / 2, lo), at(-La / 2, s * Lb / 2, lo), [-La / 2, 0], [La / 2, 0], [La / 2, lo], [-La / 2, lo]); W.quad(at(s * La / 2, -Lb / 2, 0), at(s * La / 2, Lb / 2, 0), at(s * La / 2, Lb / 2, lo), at(s * La / 2, -Lb / 2, lo), [-Lb / 2, 0], [Lb / 2, 0], [Lb / 2, lo], [-Lb / 2, lo]); }
+        X.box(p.c, A, N, La / 2 + .1, Lb / 2 + .1, lo, lo + .2, C.trim);
+        const w1 = F(5.2), w2 = F(4.95), w3 = F(4.65), y1 = bel * .54, y2 = bel * .75;
+        col(0, y1, w1); X.box(tc, ex, ez, F(5.7), F(5.7), y1, y1 + .18, C.trim); col(y1 + .18, y2, w2); X.box(tc, ex, ez, F(5.8), F(5.8), y2, y2 + .2, C.trim); col(y2 + .2, bel - .3, w3); X.box(tc, ex, ez, F(6.3), F(6.3), bel - .3, bel, C.trim);
+        const r0 = F(3.9), k = [...Array(8)].map((_, i) => { const a = (i + .5) * Math.PI / 4; return [tc[0] + Math.cos(a) * r0, bel, tc[1] + Math.sin(a) * r0]; });
+        for (let i = 0; i < 8; i++) W.tri(k[(i + 1) % 8], k[i], [tc[0], tip, tc[1]], [0, 0], [1, 0], [.5, 5]);
+        for (const [y, s, c] of [[y1 + 1.1, w2, C.glass], [y2 + 1.05, w3, C.door]]) { X.box(tc, ex, ez, s + .04, .42, y, y + 1.05, c); X.box(tc, ex, ez, .42, s + .04, y, y + 1.05, c); }   // windows, then belfry louvers
+        const fx = tc[0] + w1, hw = 1.35;   // the front door and its gabled hood
+        X.box([fx, tc[1]], ex, ez, .05, .95, .5, 2.9, C.trim); X.box([fx, tc[1]], ex, ez, .08, .8, .5, 2.7, C.door);
+        for (const s of [-1, 1]) for (const h of [0, .1]) X.quad([fx, 3.1 + h, tc[1] + s * hw], [fx + 1.3, 3.1 + h, tc[1] + s * hw], [fx + 1.3, 4.05 + h, tc[1]], [fx, 4.05 + h, tc[1]], [0, 0], [0, 0], [0, 0], [0, 0], h ? C.stone : C.trim);
+        X.tri([fx + 1.2, 3.1, tc[1] + hw], [fx + 1.2, 3.1, tc[1] - hw], [fx + 1.2, 4.05, tc[1]], [0, 0], [0, 0], [0, 0], C.trim);
+        X.box(p.c, A, N, La / 2 + .05, Lb / 2 + .05, -1.5, .3, C.stone); X.box(tc, ex, ez, w1 + .05, w1 + .05, -1.5, .3, C.stone); return;
       }
       const open = look.shed, y0 = .3, prof = p.roof === 'flat' ? [[-Lb / 2, e], [Lb / 2, e]] : p.roof === 'gambrel' ? [[-Lb / 2, e], [-Lb * .3, e + (r - e) * .68], [0, r], [Lb * .3, e + (r - e) * .68], [Lb / 2, e]] : p.roof === 'hip' ? [[-Lb / 2, e], [Lb / 2, e]] : [[-Lb / 2, e], [0, r], [Lb / 2, e]];
       const par = p.roof === 'flat' && (look.wall || b.roof === 'flat') ? .55 : 0;
@@ -282,10 +293,10 @@ async function main() {
   function hit(x, y, far) { ray.setFromCamera(new THREE.Vector2(x, y), camera); ray.far = far; const h = ray.intersectObjects(picks.filter((m) => m.userData.B.to), false)[0]; return h?.object.userData.B; }
   const wording = (b) => ({ ...(T.buildings[b.text] || {}), ...(T.buildings[b.id] || {}) });
   function openCard(B) {
-    const b = B.b, t = wording(b), R = T.builtRules, seen = b.osm != null && !T.buildings[b.id]?.built ? (b.map38 ? R.map38 : b.map60 ? (b.seen51 ? R.map60by51 : R.map60) : b.seen51 ? R.seen51 : b.seen60 ? R.seen60 : b.seen94 ? R.seen94 : b.spans[0][0] >= 1995 ? R.after94 : R.unknown) : t.built;
+    const b = B.b, t = wording(b), R = T.builtRules, seen = b.est ? R.est.replace('{y}', b.est) : b.osm != null && !T.buildings[b.id]?.built ? (b.map38 ? R.map38 : b.map60 ? (b.seen51 ? R.map60by51 : R.map60) : b.seen51 ? R.seen51 : b.seen60 ? R.seen60 : b.seen94 ? R.seen94 : b.spans[0][0] >= 1995 ? R.after94 : R.unknown) : t.built;
     $('info').hidden = true; $('cname').textContent = t.name;
     $('cfields').innerHTML = [[U.use, t.use], [U.built, seen], [U.gone, t.gone ?? (b.osm != null ? R.gone : null)]].filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-    const known = walk.looks[b.id] && ['measured', 'outline'].includes(B.fit) && !['M54', 'M87'].includes(b.id); $('cbasis').textContent = K.basis[b.roof === 'tower' ? 'tower' : B.fit + (known ? 'Look' : '')] + (B.state === 'probable' ? ' ' + K.basis.probable : ''); $('cnote').textContent = t.note || '';
+    const known = walk.looks[b.id] && ['measured', 'outline'].includes(B.fit) && b.id !== 'M54'; $('cbasis').textContent = K.basis[b.roof === 'tower' ? 'tower' : B.fit + (known ? 'Look' : '')] + (B.state === 'probable' && B.b.id[0] !== 'H' ? ' ' + K.basis.probable : ''); $('cnote').textContent = t.note || '';
     const L = $('clink'); L.hidden = !(t.cutaway || t.mills); L.textContent = t.mills ? U.mills : U.cutaway; L.href = t.mills ? data.links.mills.url : './school.html'; if (t.mills) { L.target = '_blank'; L.rel = 'noopener'; } else L.removeAttribute('target');
     $('card').hidden = false; $('card').scrollTop = 0;
   }

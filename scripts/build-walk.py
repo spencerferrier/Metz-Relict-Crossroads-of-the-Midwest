@@ -163,7 +163,7 @@ LOOKS = {
     'M12': dict(wall='white', church=1), 'M12t': dict(wall='white'), 'M12a': dict(wall='white'),
     'M40': dict(wall='orangebrick', bays=1), 'M53': dict(wall='metal', wainscot=1, bigdoor='s'), 'M47': dict(wall='metal', bigdoor='e'),
     'M48': dict(wall='white'), 'M48w': dict(wall='orangebrick', shop='s'), 'M56': dict(wall='redbrick', chimney=1),
-    'M54': dict(wall='white', roof='red'), 'M87': dict(wall='white', roof='red'), 'osm12': dict(wall='board', shop='n', falsefront='n'),
+    'M54': dict(wall='white', roof='red'), 'M87': dict(wall='stone', roof='red'), 'osm12': dict(wall='board', shop='n', falsefront='n'),
     'osm53': dict(wall='tan', bigdoor='s'), 'M17': dict(wall='board', shed=1, roof='board'), 'M62': dict(wall='redbrick', shop='n'), 'M63': dict(wall='redbrick', shop='n')}
 print('ponds', len(ponds), 'roads', [(r['name'], len(r['pts'])) for r in roads])
 json.dump(dict(looks=LOOKS, ponds=ponds, roads=roads, roofs=roofs, trees=pack(near), farTrees=pack(far), outer=outer, lines=lines), open('src/cases/metz/geo/walk.json', 'w'), separators=(',', ':'))

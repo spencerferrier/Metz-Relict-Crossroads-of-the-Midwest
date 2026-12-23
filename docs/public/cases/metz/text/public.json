@@ -183,7 +183,8 @@
     "Sociometabolic": "Energy and land"
    },
    "showProps": false,
-   "walkLink": "Walk through the village →"
+   "walkLink": "Walk through the village →",
+   "probableNow": "Drawn pale because no map or photograph of {year} shows it."
   },
   "eras": [
    {
@@ -227,7 +228,7 @@
     "button": "1880",
     "name": "Height",
     "range": "1880",
-    "caption": "By 1880 about two hundred people lived in Metz. There was a hotel, a store and post office at the corner, the Disciples church, a school, and William Ferrier’s steam sawmill south of Mill Street. There was no railroad, so farmers hauled grain nine miles west to Angola to ship it. One finally came in 1915, a mile and a half north of town, and it was abandoned in 1918. The old map marks houses on the outlying tracts but not on the town lots, so only those houses are drawn.",
+    "caption": "By 1880 about two hundred people lived in Metz. There was a hotel, a store and post office at the corner, the Disciples church, a school, and William Ferrier’s steam sawmill south of Mill Street. There was no railroad, so farmers hauled grain nine miles west to Angola to ship it. One finally came in 1915, a mile and a half north of town, and it was abandoned in 1918. The old map marks four houses on the outlying tracts and none on the town lots, although most people must have lived there. The pale homes are imagined. Each stands on a lot where a later map shows a building.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -247,7 +248,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The nine pale buildings are on only one of the two maps.",
+    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, with a gym for the Metz Mohawks. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The pale buildings are ones that only one of the two maps shows, or neither.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -541,11 +542,11 @@
     "note": ""
    },
    "fast_h": {
-    "name": "Emma E. Fast house",
-    "use": "House",
+    "name": "Emma E. Fast house site",
+    "use": "House, empty today",
     "built": "By 1880",
-    "gone": "Not found",
-    "note": ""
+    "gone": "Standing in 2023",
+    "note": "The 1880 plat marks the Fast house here. An empty two-story frame house stands on the spot today. Whether it is the same house is not known."
    },
    "wood_h": {
     "name": "T. F. Wood house",
@@ -609,19 +610,12 @@
     "gone": "Not known, gone today",
     "note": "West of S 800 E. An earlier house stood on this lot in 1938 and was gone by 1951. What happened to this one after the 1960s is not known."
    },
-   "M67": {
-    "name": "House",
-    "use": "House",
-    "built": "In the 1960s, after 1961",
-    "gone": "Not known, gone today",
-    "note": "West of S 800 E, traced from a 1960s aerial photograph. What happened to it after that is not known."
-   },
    "M12t": {
     "name": "Church steeple and entry",
     "use": "Belfry and entrance",
     "built": "1901",
     "gone": "Standing",
-    "note": "Added in 1901, when the door and bell moved from the middle of the east end to the southeast corner. Repaired in 1984. Its height is drawn as an estimate."
+    "note": "Added in 1901, when the door and bell moved from the middle of the east end to the southeast corner. Repaired in 1984. The belfry roof is about 47 feet up, measured in 2017. The tip of the spire, at about 65 feet, is estimated from a photograph."
    },
    "M12a": {
     "name": "Church addition",
@@ -782,7 +776,34 @@
     "use": "House",
     "built": "Not known, standing by 1938",
     "gone": "Standing",
-    "note": "Southwest of the corner, set back from the road. It stands near the Gaskill house of 1880. Whether it is the same house is not known."
+    "note": "Southwest of the corner, set back from the road. A one-and-a-half-story fieldstone house with a wide porch. It looks like a house of the 1920s, so it is probably not the Gaskill house of 1880, which stood nearby."
+   },
+   "home": {
+    "name": "Home (imagined)",
+    "use": "House",
+    "built": "Not known",
+    "gone": "Replaced by a later house",
+    "note": "The lot is real, and a later map marks a house on it. This earlier home is imagined, with a simple shape. When it was built and what it looked like are not known."
+   },
+   "home36": {
+    "name": "Home (imagined)",
+    "use": "House",
+    "built": "Not known",
+    "gone": "By 1938",
+    "note": "A 1936 state map of mail and school bus routes marks more homes on this side of the crossroads than the 1938 map places. This one stands for them. Its spot, dates, and shape are imagined."
+   },
+   "fast_s": {
+    "name": "Sheds behind the empty house",
+    "use": "Sheds",
+    "built": "Not known, standing in the 1960s",
+    "gone": "Standing in 2023"
+   },
+   "M104": {
+    "name": "House or shop",
+    "use": "House or shop",
+    "built": "Not known, standing by 1938",
+    "gone": "After 1961, by 1994",
+    "note": "A metal garage stands on the spot today. Its size and shape are a best guess."
    }
   },
   "builtRules": {
@@ -794,7 +815,8 @@
    "seen60": "Not known, standing in the 1960s",
    "map38": "Not known, standing by 1938",
    "map60": "Probably between 1938 and 1960",
-   "map60by51": "Probably between 1938 and 1951"
+   "map60by51": "Probably between 1938 and 1951",
+   "est": "About {y}, judged from its look in recent photographs"
   },
   "layers": {
    "main": "Main St · Township Line",
@@ -831,7 +853,7 @@
   "method": [
    "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and stretched four times taller in the three-mile view so the hills show.",
    "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings in 1880 sit where that map marks them, and their shapes are a best guess unless a photograph shows them.",
-   "Today’s buildings are mapped outlines. They are dated with two government maps, one surveyed in 1938 and one made from 1960 air photographs and checked on the ground in 1961, and with aerial photographs from 1951, the 1960s, and 1994 to 2025. The maps mark each building with a small square, so they show where it stood but not how big it was. A building on both maps is solid in 1951, one only on the later map is pale before 1960, and one on neither map is left out. Buildings that are gone today are placed within about twenty-five feet, and most of their shapes are a best guess. With “Show what’s gone” on, faint buildings are ones that are gone.",
+   "Today’s buildings are mapped outlines. They are dated with two government maps, one surveyed in 1938 and one made from 1960 air photographs and checked on the ground in 1961, and with aerial photographs from 1951, the 1960s, and 1994 to 2025. The maps mark each building with a small square, so they show where it stood but not how big it was. A building on both maps is solid in 1951, one only on the later map is pale before 1960, and one on neither map is left out. Buildings that are gone today are placed within about twenty-five feet, and most of their shapes are a best guess. With “Show what’s gone” on, faint buildings are ones that are gone. Homes before 1938 are imagined. A lot gets a pale home when a later map marks a building on it, and the lots fill outward from the corner between about 1856 and 1880. Fourteen of today’s houses and shops are dated by their look in recent street photographs, a guess good to perhaps fifteen years. Those not seen in a photograph are drawn from 1910. A 1936 map of mail and school bus routes shows about how many homes stood in each quarter of town, but not exactly where. In 1880 this comes to thirty-six homes for about two hundred people.",
    "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so US 20 appears from 1917, when it became a state road, the old US 27 through Angola from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 faintly from 1964 and fully from 1967, when it was finished through the county. State roads with no known date appear only today. The proposed 1880 railroad is a rough sketch. The St. Joseph Valley Railway is traced from the banks and cuts that still show on the ground from Angola to the Ohio line. It is drawn as a railroad from 1915 to 1918 and as an old grade after that. The part west of Angola is not drawn.",
    "The line under the slider counts businesses and public institutions in the years a source lists them. The dotted parts cross years with no count.",
    "The drawing style and the 3D engine come from the author’s earlier series on data centers, Where the Cloud Lands."
@@ -927,7 +949,7 @@
     {
      "year": 1880,
      "name": "Height",
-     "caption": "About two hundred people lived here. The plat fixes the places of a hotel, a store and post office, a church, a school, a steam sawmill, and four houses on the outlying tracts. Their shapes are placeholders, except the church, which still stands. The plat does not mark the houses on the town lots, so the village looks emptier than it was."
+     "caption": "About two hundred people lived here. The plat fixes the places of a hotel, a store and post office, a church, a school, a steam sawmill, and four houses on the outlying tracts. Their shapes are placeholders, except the church, which still stands. The pale homes on the town lots are imagined, because the plat does not mark them. Each stands where a later map marks a building."
     },
     {
      "year": 2026,
@@ -970,20 +992,22 @@
     "measuredLook": "Place, outline, roof, and wall material are documented. Windows and doors are inferred.",
     "outline": "Place and outline are documented. Roof height, windows, doors, and color are inferred.",
     "outlineLook": "Place, outline, and wall material are documented. Roof height, windows, and doors are inferred.",
-    "tower": "Place, outline, and the height of the steeple are documented. Its shape is simplified.",
+    "tower": "Place, outline, and the height of the belfry are documented. The height of the spire is estimated from a photograph.",
     "plat": "The place is documented. Size, height, and look are inferred.",
     "mill": "The place and the use are documented. The open shed, its size, and its stack are inferred.",
     "symbol": "The place is documented to within about 25 feet. Size, height, and look are inferred.",
     "traced": "Place and outline are documented. Height and look are inferred.",
     "old": "Place, outline, brick walls, and flat roof are documented. The height and the spacing of the windows are inferred. When the pitched roof of today was added is not known.",
     "probable": "Whether it stood in this year is inferred.",
-    "oldPlain": "Place and outline are documented. The walls, windows, and height of that time are not known."
+    "oldPlain": "Place and outline are documented. The walls, windows, and height of that time are not known.",
+    "guess": "The lot is documented. The home itself, its date, size, and look are inferred.",
+    "guess36": "That more homes stood in this quarter is documented. The spot, date, size, and look of this one are inferred."
    },
    "method": [
     "The ground, the roofs, and the trees come from an airborne laser survey flown in March and April 2017. About two-thirds of the buildings standing today carry a measured roof, and the others keep an estimated one.",
     "Trees appear only from 1994, the tall ones first, because no earlier record of single trees has been traced. Ponds are drawn from 1994 as well. Streams follow their present lines in every year.",
     "Roads turn from dirt to gravel in 1919 and to pavement in 1994. Those two years are drawing choices, since the dates of the work are not known.",
-    "A pale building is inferred for the year shown, either because only one of two records has it or because the year falls between records."
+    "A pale building is inferred for the year shown, because only one of two records has it, because the year falls between records, or because it is a home placed on a lot where a later map marks a building."
    ],
    "elevation": {
     "url": "https://www.senterfarms.com/programs/csrx/",

@@ -60,7 +60,7 @@ layer("survey_sl", "survey", [[P(0, N0 - HALF_FT + 10), P(0, N0 + HALF_FT - 10)]
 
 # streets. Survivors run to today; the rest are traced to 1880 and not found after.
 STAY = lambda a: [[a, ROADS, "solid"]]   # the platted street, drawn at full width until today's roads take over
-ROADS = 1919   # from the 1919 school on, streets are drawn on today's road lines (OSM), at traveled width
+ROADS = 1886   # after the plat years, streets are drawn on today's road lines (OSM), at traveled width; a drawing choice, no date is found
 FATE = lambda a: [[a, a + 1, "solid"], [a + 1, 1994, "unknown"]]
 layer("main", "street", [rect(60, 1586, 1450, 1626)], STAY(P54), label="main")
 layer("ns_north", "street", [rect(483, TOP - 40, 521, 1586)], STAY(P54), label="ns")
@@ -160,10 +160,10 @@ FORMS = {"house": [22, 30, 12, 20], "hotel": [32, 44, 22, 31], "store": [24, 48,
          "school": [26, 36, 12, 21], "sawmill": [26, 64, 10, 16]}
 bld("M14", "school1880", [[1880, 1881, "solid"], [1881, 1919, "probable"]], at=pp(*SYM["M14"]), form=FORMS["school"], turn=HALF_PI)
 bld("M15", "hotel1880", [[1880, 1886, "solid"], [1886, 1938, "probable"]], at=pp(*SYM["M15"]), form=FORMS["hotel"])
-bld("M16", "store1880", [[1880, 1886, "solid"], [1886, 1938, "probable"]], at=pp(*SYM["M16"]), form=FORMS["store"], turn=HALF_PI)
+bld("M16", "store1880", [[1880, 1886, "solid"], [1886, 1890, "probable"]], at=pp(*SYM["M16"]), form=FORMS["store"], turn=HALF_PI)
 bld("M17", "sawmill", [[1880, 1886, "solid"]], at=pp(*SYM["M17"]), form=FORMS["sawmill"], turn=HALF_PI, extra={"stack": 40})
-for k in ["gaskill_h", "fast_h", "wood_h", "dean_h"]:
-    bld(k, k, [[1880, 1881, "solid"], [1881, 1938, "probable"]], at=pp(*SYM[k]), form=FORMS["house"])
+for k in ["gaskill_h", "wood_h", "dean_h"]:
+    bld(k, k, [[1880, 1881, "solid"], [1881, 1925 if k == "gaskill_h" else 1938, "probable"]], at=pp(*SYM[k]), form=FORMS["house"])
 
 # today's outlines (OpenStreetMap). Read against the April 1994 aerial: seen = a building stands on the
 # outline in 1994; new = no building there in 1994; the rest could not be read (outside the 1994 view or unclear).
@@ -180,9 +180,14 @@ SEEN60 = {3, 4, 13, 15, 16, 19, 20}
 # The two USGS 1:24,000 sheets, fitted by ten road junctions and road edges each: Metz, surveyed 1938 (17 ft rms), and
 # Edon, air photos 1960 and field check 1961 (11 ft rms). Building squares are symbols pushed back from the road casings,
 # so each was matched to today's outline by side of road and order. A building on both sheets stood in 1951.
-MAP38 = {4, 6, 7, 9, 11, 15, 16, 18, 19, 20, 21, 25, 26, 30, 35, 49, 50, 51, 52, 54, 55, 56, 57, 61}
+MAP38 = {4, 6, 7, 9, 11, 15, 16, 18, 19, 20, 21, 25, 26, 30, 35, 49, 50, 51, 52, 55, 56, 57, 61}
+# osm54 is a metal garage in the street photographs, so the 1938 and 1960 symbol there is a building before it (M104).
 MAP60 = {3, 5, 14, 24, 38, 41, 45}   # on the 1960 sheet and not on the 1938 one
 NAMED = {1: "M12", 2: "M47", 7: "M56", 9: "M48", 10: "M48w", 40: "M54", 58: "M40", 59: "M53"}
+# Build years judged from Spencer's street photographs (images of 2019 to 2024): form, windows, porch. Each is a guess good to
+# perhaps fifteen years, and the house is drawn pale from that year until the 1938 survey records it.
+EST = {50: 1890, 51: 1885, 11: 1890, 16: 1890, 18: 1885, 56: 1890, 57: 1890, 12: 1900, 21: 1905, 35: 1905, 52: 1910, 55: 1915, 7: 1890}
+NOVIEW = {4, 6, 15, 20, 25, 26, 30, 49}   # on the 1938 sheet, no clear photograph: pale from 1910, the middle of 1880 to 1938
 def obb(ring):
     pts = np.array(ring[:-1] if ring[0] == ring[-1] else ring, float)
     best = None
@@ -236,7 +241,8 @@ for i, b in enumerate(osm):
     elif i in NEW94:
         spans = [[2025, NOW, "solid"]]; h, roof = 14, "gable"
     elif i in MAP38:
-        spans = [[1938, NOW, "solid"]]; h, roof = None, None
+        f = EST.get(i, 1910 if i in NOVIEW else None)
+        spans = ([[f, 1938, "probable"]] if f else []) + [[1938, NOW, "solid"]]; h, roof = None, None
     elif i in SEEN51:
         spans = [[1951, NOW, "solid"]]; h, roof = None, None
     elif i in MAP60:
@@ -247,7 +253,8 @@ for i, b in enumerate(osm):
         spans = [[V60, 1994, "probable"], [1994, NOW, "solid"]]; h, roof = None, None
     else:
         spans = [[2025, NOW, "solid"]]; h, roof = None, None
-    if i == 9: spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]   # reported to be the old store or hotel; on the 1938 sheet
+    if i == 12: spans = [[1900, 1951, "probable"], [1951, NOW, "solid"]]
+    if i == 9: spans = [[1902, 1938, "probable"], [1938, NOW, "solid"]]   # the 1902 newspaper walk puts the hotel on this corner; reported to be the old store or hotel; on the 1938 sheet
     # forms read from Street View (Spencer's walk through Metz, 2023 and 2024 images; heights schematic)
     SV = {9: ("hip", 30),       # Metz Apartments: two tall frame stories under a flared hipped roof
           10: ("flat", 14),     # one-story orange brick storefront with a parapet, attached to the apartments
@@ -264,7 +271,7 @@ for i, b in enumerate(osm):
     text = key or ("osm_" + ("house" if tag in ("house", "apartments") else "garage" if tag in ("garage", "shed") else "building"))
     bld(key or f"osm{i}", text, spans, ring=ring, h=h, roof=roof, gone=False,
         extra={"obb": {"c": P(*c), "w": round(w * FT, 2), "l": round(l * FT, 2), "ang": round(ang, 4)},
-               "seen94": i in SEEN94, "seen51": i in SEEN51, "seen60": i in SEEN60, "map38": i in MAP38, "map60": i in MAP60, "osm": b["id"]})
+               **({"est": EST[i]} if i in EST else {}), "seen94": i in SEEN94, "seen51": i in SEEN51, "seen60": i in SEEN60, "map38": i in MAP38, "map60": i in MAP60, "osm": b["id"]})
     kept += 1
 
 # Lost buildings traced from the 1960s view (local ft, E and N of the corner), checked against 1951 and 1994.
@@ -275,7 +282,6 @@ LOST = [  # id, ring, height, roof, spans
     ("M64", rect(98, 131, 50, 98), 16, "flat", [[1951, 1994, "solid"]]),     # NE row, east of the storefront: a roof in 1951 and the 1960s, gone by 1994
     ("M65", rect(206, 272, -251, -205), 18, "flat", [[V60, 1995, "solid"]]),  # light-roofed building east of the lane: 1960s; a roof on the site in 1994; not standing today
     ("M66", rect(-57, -24, -355, -332), 20, "gable", [[V60, 1970, "solid"]]), # house west of S 800 E: open ground in 1951, a house in the 1960s, not standing today
-    ("M67", rect(-73, -40, -446, -420), 20, "gable", [[V60, 1970, "solid"]]), # house west of S 800 E: 1960s only, not standing today
 ]
 for k, ring, h, roof, spans in LOST:
     xs = [p[0] for p in ring[:-1]]; zs = [p[1] for p in ring[:-1]]
@@ -297,15 +303,63 @@ MAPPED = [  # id, E, N, form, house on a north-south street, spans
     ("M94", 778, 127, "house", False, BOTH), ("M95", 910, 125, "house", False, GONE51), ("M96", 424, -43, "house", False, BOTH),
     ("M97", 496, -40, "house", False, BOTH), ("M98", 236, -278, "house", False, BOTH), ("M99", 142, -393, "house", False, BOTH),
     ("M100", 340, -376, "house", False, BOTH), ("M101", -302, 316, "out", False, ONLY60), ("M102", -458, -146, "out", False, ONLY60),
-    ("M103", 1120, 250, "out", False, ONLY60)]
+    ("M103", 1120, 250, "out", False, ONLY60), ("M104", 38, 224, "house", False, [[1938, 1962, "solid"]])]
 FORMS["out"] = OUTB
+# Homes before the 1938 survey (Spencer, 2026-12-23: superimpose homes where there is evidence of lots with homes). The rule: a
+# platted lot carries a pale home from the years the village filled in if a later record marks a building on it. The start years are
+# drawing choices: Main Street lots first, then the additions, all by 1880; the outlying tracts, where the plat marks only four
+# houses, not before the late 1880s. EARLY extends the houses known only from the surveys; the H homes stand before a house that
+# a photograph (or no photograph) dates later.
+EARLY = {"M83": 1860, "M84": 1868, "M60": 1868, "M96": 1872, "M97": 1874, "M98": 1877, "M99": 1876, "M100": 1878, "M88": 1874,
+         "M90": 1872, "M91": 1875, "M92": 1878, "M86": 1890, "M93": 1890, "M94": 1890, "M95": 1895, "M104": 1864}
+from shapely.geometry import Polygon as SP
+from shapely.ops import unary_union
+STREETS = unary_union([SP(q).buffer(0) for l in layers if l["kind"] == "street" and not l["id"].startswith("road_") for q in l["geom"]])
+ROT = math.atan2(B, A)
+def quad(at, form, turn):
+    w, l = form[0] * FT / 2, form[1] * FT / 2; a = ROT + turn; ca, sa = math.cos(a), math.sin(a)
+    return SP([(at[0] + x * ca + z * sa, at[1] - x * sa + z * ca) for x, z in ((-w, -l), (w, -l), (w, l), (-w, l))])
+def body(b): return SP(b["ring"]) if "ring" in b else quad(b["at"], b["form"], b.get("turn", 0))
+def clear(at, form, turn, spans=None, gap=1.5):
+    """the nearest spot clear of the platted streets (and, with spans, of the buildings standing in the same years)"""
+    solid = STREETS
+    if spans:
+        a, z = spans[0][0], spans[-1][1]
+        solid = unary_union([STREETS] + [body(b) for b in buildings if b["spans"][0][0] < z and b["spans"][-1][1] > a])
+    for r in range(0, 60):
+        for t in range(0, 360, 15) if r else (0,):
+            q = [at[0] + r * 0.5 * math.cos(math.radians(t)), at[1] + r * 0.5 * math.sin(math.radians(t))]
+            if quad(q, form, turn).buffer(gap).intersection(solid).is_empty:
+                return [round(q[0], 2), round(q[1], 2)]
+    raise SystemExit(f"no clear spot near {at}")
 for k, Em, Nm, form, _along, spans in MAPPED:
     ew = Nm in (48, 456)   # these two lie along an east-west street
-    bld(k, k, spans, at=P(Em, Nm), form=FORMS[form], turn=HALF_PI if ew else 0.0)
+    if k in EARLY: spans = [[EARLY[k], 1938, "probable"]] + spans
+    bld(k, k, spans, at=clear(P(Em, Nm), FORMS[form], HALF_PI if ew else 0.0), form=FORMS[form], turn=HALF_PI if ew else 0.0)
 # the house southwest of the corner: on both sheets, a roof in 1994, and a red roof today that the outline data misses
 r87 = rect(-235, -211, -148, -108)
-bld("M87", "M87", [[1938, NOW, "solid"]], ring=r87, h=20, roof="gable", gone=False,
-    extra={"obb": {"c": P(-223, -128), "w": round(24 * FT, 2), "l": round(40 * FT, 2), "ang": 0.0}})
+bld("M87", "M87", [[1925, 1938, "probable"], [1938, NOW, "solid"]], ring=r87, h=20, roof="gable", gone=False,
+    extra={"est": 1925, "obb": {"c": P(-223, -128), "w": round(24 * FT, 2), "l": round(40 * FT, 2), "ang": 0.0}})
+# the empty frame house on the 1880 Fast site: in the street photographs of 2023, in the 2017 lidar (roof about 23 ft up, sheds behind
+# about 16 ft), and the "M67" roof of the 1960s view, which was these sheds and this house traced about 7 ft off
+FASTSP = [[1880, 1881, "solid"], [1881, V60, "probable"], [V60, NOW, "solid"]]
+for k, x0, x1, z0, z1, h in (("fast_h", -118.8, -110.4, 160.6, 169.0, 23), ("fast_s", -122.4, -117.5, 169.4, 178.6, 15)):
+    bld(k, k, FASTSP if k == "fast_h" else FASTSP[2:], ring=[[x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]], h=h, roof="gable", gone=False,
+        extra={"obb": {"c": [round((x0 + x1) / 2, 2), round((z0 + z1) / 2, 2)], "w": round(x1 - x0, 2), "l": round(z1 - z0, 2), "ang": 0.0}})
+# homes on lots, each before the house that stands there later: outline number, first year
+EARLIER = {49: 1856, 4: 1857, 50: 1858, 51: 1862, 55: 1864, 11: 1866, 52: 1866, 56: 1870, 57: 1870, 15: 1870, 35: 1870, 18: 1873,
+           25: 1874, 26: 1875, 20: 1876, 30: 1877, 21: 1878, 61: 1879}
+# homes from the rows of dwellings on the 1936 mail and school bus map that the 1938 survey does not place: x, z, first year
+ROWS36 = [(-150.0, 15.0, 1862), (-141.0, 57.0, 1888), (-121.0, 84.0, 1888), (-120.0, 190.0, 1892)]
+SHAPES = [[20, 28, 12, 20], [18, 26, 10, 18], [22, 30, 12, 21]]
+byid = {b["id"]: b for b in buildings}; hn = 0
+def home(text, at, a, z):
+    global hn
+    hn += 1; f = SHAPES[hn % 3]; sp = [[a, z, "probable"]]
+    bld(f"H{hn:02d}", text, sp, at=clear(at, f, 0.0, sp, 1.0), form=f)
+for i, a in sorted(EARLIER.items(), key=lambda t: t[1]):
+    b = byid.get(f"osm{i}"); home("home", b["obb"]["c"], a, b["spans"][0][0])
+for x, z, a in ROWS36: home("home36", [x, z], a, 1938)
 
 # ---------- places off the plate (edge arrows), local ft direction and years ----------
 arrows = [

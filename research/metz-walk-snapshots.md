@@ -18,7 +18,7 @@ What is documented, what is inferred and what is missing for each moment in the 
 |---|---|
 | Documented | Places of the hotel, the store and post office, the church, the school, the W. Ferrier steam sawmill and four houses on the outlying tracts (1880 plat). The church outline, less the 1901 steeple and the 1956 addition |
 | Inferred | Size, height and look of all of them except the church outline. The Ferrier sawmill is documented as to place and use. Its open shed, its size and its stack are inferred |
-| Missing | Houses on the town lots (the plat does not mark them), the 1885 shops, the lodge hall, the tract houses north of the model's edge, trees, fences, any photograph of the village before 1900 |
+| Missing | Houses on the town lots (the plat does not mark them; 32 pale homes stand in for them, each where a later map marks a building), the 1885 shops, the lodge hall, the tract houses north of the model's edge, trees, fences, any photograph of the village before 1900 |
 | Drawn | Nine buildings |
 
 The Pepper Mill and the creek grist mill stood at Fish Creek, about a mile east, outside the detailed ground. They are not in the walk. The sawmill card opens the Ferrier mills graphic.
@@ -34,11 +34,11 @@ The Pepper Mill and the creek grist mill stood at Fish Creek, about a mile east,
 
 ## In between
 
-The slider also covers the years between. The best supported is 1951 (two government surveys and an aerial photograph). Between 1886 and 1937 almost nothing is dated, so the village looks emptier than it was. Buildings in those years are pale because the record on either side is all there is.
+The slider also covers the years between. The best supported is 1951 (two government surveys and an aerial photograph). Between 1886 and 1937 almost nothing is dated. Buildings in those years are pale. Fourteen are dated by their look in street photographs, and the others rest on the plat, the 1938 survey, and the 1936 map. See "Inferred homes and house ages" in the case profile.
 
 ## Measured heights worth checking on the map
 
-- The church steeple reaches about 48 ft in the 2017 survey. The map draws it at about 68 ft.
+- The flat belfry roof of the church stands about 47 ft up in the 2017 survey, which missed the thin spire above it. A street photograph puts the tip at 62 to 68 ft. The map and the walk draw it at 65 since December 23, 2026.
 - The old school has a low pitched roof today, about 22 ft at the eave and 29 ft at the ridge. The 1919 postcard shows a flat roof behind parapets. When it changed is not found.
 
 ## What would help most
