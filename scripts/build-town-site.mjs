@@ -7,11 +7,13 @@ const V = process.argv[2] === 'public' ? 'public' : 'academic';
 const out = V === 'public' ? 'dist/town-public' : 'dist/town';
 rmSync(out, { recursive: true, force: true });
 const cp = (a, b) => { mkdirSync(dirname(`${out}/${b}`), { recursive: true }); copyFileSync(a, `${out}/${b}`); };
-await build({ entryPoints: { town: 'src/town.js', school: 'src/school.js' }, bundle: true, format: 'esm', minify: true, outdir: out, target: 'es2020', legalComments: 'none' });
+await build({ entryPoints: { town: 'src/town.js', school: 'src/school.js', walk: 'src/walk.js' }, bundle: true, format: 'esm', minify: true, outdir: out, target: 'es2020', legalComments: 'none' });
 const pin = (h) => (V === 'public' ? h.replace('<head>', `<head>\n<script>globalThis.__STF_VERSION='public'</script>`) : h);
 writeFileSync(`${out}/index.html`, pin(readFileSync('src/town.html', 'utf8')));
 cp('src/town.css', 'town.css');
-for (const f of ['cases/metz/case.json', `cases/metz/text/${V}.json`, `text/${V}.json`, 'cases/metz/geo/town.json', 'cases/metz/geo/hinterland.json', 'cases/metz/geo/county.json']) cp(`src/${f}`, f);
+writeFileSync(`${out}/walk.html`, pin(readFileSync('src/walk.html', 'utf8')));
+cp('src/walk.css', 'walk.css');
+for (const f of ['cases/metz/case.json', `cases/metz/text/${V}.json`, `text/${V}.json`, 'cases/metz/geo/town.json', 'cases/metz/geo/hinterland.json', 'cases/metz/geo/county.json', 'cases/metz/geo/walk.json']) cp(`src/${f}`, f);
 const F = 'node_modules/@fontsource';
 const fonts = {
   'archivo-400.woff2': 'archivo/files/archivo-latin-400-normal.woff2', 'archivo-700.woff2': 'archivo/files/archivo-latin-700-normal.woff2',

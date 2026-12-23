@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Walk through Metz</title>
+<link rel="stylesheet" href="./walk.css">
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<header>
+  <a id="back" href="./index.html"></a>
+  <h1 id="title"></h1>
+  <div id="yearbig"></div>
+</header>
+<div id="cross" aria-hidden="true"></div>
+<button id="aim" type="button" hidden></button>
+<div id="tools">
+  <button id="mode" type="button"></button>
+  <select id="go"></select>
+  <button id="infobtn" type="button"></button>
+</div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="lift" hidden><button id="up" type="button">▲</button><button id="down" type="button">▼</button></div>
+<div id="hint"></div>
+<footer>
+  <div id="shots" role="tablist"></div>
+  <div id="row"><input id="year" type="range" min="1851" max="2026" step="1"><output id="yearout" for="year"></output></div>
+</footer>
+<aside id="card" hidden><button class="x" type="button" data-close="card">×</button><h2 id="cname"></h2><dl id="cfields"></dl><p id="cbasis"></p><p id="cnote"></p><a id="clink" hidden></a></aside>
+<aside id="info" hidden><button class="x" type="button" data-close="info">×</button><h2 id="iname"></h2><p id="icap"></p><div id="ilist"></div><div id="ihow"></div><p id="credit"></p></aside>
+<script type="module" src="./walk.js"></script>
+</body>
+</html>

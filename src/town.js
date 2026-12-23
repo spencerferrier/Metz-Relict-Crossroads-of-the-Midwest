@@ -51,6 +51,7 @@ async function main() {
   $('yearlab').textContent = U.year;
   $('ghostlab').textContent = U.ghost;
   $('reset').textContent = U.reset;
+  $('walklink').textContent = U.walkLink;
   $('compassN').textContent = U.north;
   $('aboutsum').textContent = U.about;
   $('framing').textContent = T.framing;

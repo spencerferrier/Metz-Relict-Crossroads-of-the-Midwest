@@ -543,5 +543,52 @@
    "slug": "c1f5d907-96a7-4f89-a6f0-fe774b8fbc10",
    "url": "https://claude.ai/artifact/QxALGuGymtwVnquAwqQnKH"
   }
+ },
+ "walk": {
+  "places": {
+   "mainwest": [
+    60,
+    30,
+    -100,
+    36
+   ],
+   "corner": [
+    -98,
+    47,
+    -119,
+    8
+   ],
+   "church": [
+    -98,
+    -20,
+    -122,
+    -57
+   ],
+   "school": [
+    22,
+    -60,
+    60,
+    -74
+   ],
+   "sawmill": [
+    60,
+    168,
+    92,
+    187
+   ],
+   "firehouse": [
+    -92,
+    196,
+    -126,
+    222
+   ],
+   "above": [
+    60,
+    190,
+    -70,
+    0,
+    95
+   ]
+  }
  }
 }

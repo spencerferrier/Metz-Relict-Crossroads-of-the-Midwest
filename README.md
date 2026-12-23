@@ -1,6 +1,6 @@
 # Metz: Relict Crossroads of the Midwest
 
-An interactive about Metz, a crossroads village in Steuben County, Indiana. It draws the village on its real ground, at true scale, at six moments from before the village (about 1849) to today. A year slider adds and removes buildings by their dates, and you can step back from the village to the countryside around it and to the county.
+An interactive about Metz, a crossroads village in Steuben County, Indiana. It draws the village on its real ground, at true scale, at six moments from before the village (about 1849) to today. A year slider adds and removes buildings by their dates, and you can step back from the village to the countryside around it and to the county. You can also [walk or fly through the village](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/walk.html) in 1854, 1880, today or any year between. The walk is a first pass with placeholder buildings.
 
 Metz was once a busy small town with stores, mills, a post office, churches and a school. Most of that is gone. What is left, the streets, the church, the school building and some old houses, are layers from earlier times, like writing on a page that has been scraped and written over. Today Metz is a quiet place inside a busy working landscape of big farms and highways, run on oil and gas.
 
@@ -28,7 +28,7 @@ GitHub Pages serves the `docs/` folder of `main` at https://spencerferrier.githu
 
 ## Data
 
-`src/cases/metz/geo/` holds the map data: the village (`town.json`), the countryside (`hinterland.json`) and the county (`county.json`). The scripts that made them, `scripts/build-town.py` and `scripts/build-levels.py`, use the USGS elevation model and the 2024 Census map files. Those are too large to keep here.
+`src/cases/metz/geo/` holds the map data: the village (`town.json`), the countryside (`hinterland.json`) and the county (`county.json`). The scripts that made them, `scripts/build-town.py` and `scripts/build-levels.py`, use the USGS elevation model and the 2024 Census map files. Those are too large to keep here. The walk's roofs and trees (`walk.json`) come from the 2017 USGS laser survey through `scripts/fetch-lidar.py` and `scripts/build-walk.py`.
 
 ## Plan
 
@@ -39,6 +39,7 @@ GitHub Pages serves the `docs/` folder of `main` at https://spencerferrier.githu
 `research/` holds the research behind the drawing:
 
 - `metz-case-profile.md`: every fact, with where it came from and how sure it is.
+- `metz-walk-snapshots.md`: what is documented, inferred and missing for each of the three moments in the walk.
 - `metz-buildings.csv`: one row for each building or site, with the views it appears in.
 - `metz-georef.md` and `metz-georef-plat-overlay.png`: how the 1880 town map was lined up with today's roads.
 - `ferrier-mills-report.md`: the earlier report on the Ferrier mills.

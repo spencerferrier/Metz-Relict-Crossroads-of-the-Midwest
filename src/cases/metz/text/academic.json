@@ -177,7 +177,8 @@
    "vNote": "Each dot counts the businesses plus the post office, churches, schools, and lodges in a year with a record. Bars show a range. Dotted spans cross years with no count.",
    "relief": "Relief ×4",
    "flat": "Drawn flat",
-   "schematic": "schematic"
+   "schematic": "schematic",
+   "walkLink": "Walk through the village →"
   },
   "eras": [
    {
@@ -897,6 +898,88 @@
     "gone": "Line abandoned in 1918",
     "note": "The nearest known station building to Metz, on the St. Joseph Valley Railway, about two and a half miles northwest of the corner."
    }
+  },
+  "walk": {
+   "title": "Walk through Metz",
+   "back": "← Back to the map",
+   "info": "What is known",
+   "go": "Go to",
+   "up": "Rise",
+   "down": "Descend",
+   "walkMode": "Walk",
+   "flyMode": "Fly",
+   "hintKeys": "Drag to look around. Walk with W A S D or the arrow keys, and hold Shift to run.",
+   "hintTouch": "Drag to look around. Walk with the left pad.",
+   "hintFly": "Drag to look around. Fly with W A S D, rise with E, and descend with Q.",
+   "hintFlyTouch": "Drag to look around. Fly with the left pad, and rise or descend on the right.",
+   "unplaced": "Not placed in the walk",
+   "shots": [
+    {
+     "year": 1854,
+     "name": "The survey",
+     "caption": "Erastus Farnham surveyed twenty-four lots on August 22, 1854. Stakes mark the lot corners. A store, a blacksmith, two hotels, and a wagon shop were here or arriving, but where each stood is not found, so the ground is empty. The slope of the land is the slope of today. The woods of 1854 are not drawn, since their edges are not found."
+    },
+    {
+     "year": 1880,
+     "name": "Height",
+     "caption": "About two hundred people lived here. The plat fixes the places of a hotel, a store and post office, a church, a school, a steam sawmill, and four houses on the outlying tracts. Their shapes are placeholders, except the church, which still stands. The plat does not mark the houses on the town lots, so the village looks emptier than it was."
+    },
+    {
+     "year": 2026,
+     "name": "Today",
+     "caption": "A church, a firehouse, the Metz Apartments, the old school, and a few dozen houses and outbuildings stand on the 1854 streets. The outlines, trees, and slope are measured, and so are most of the roofs. Colors are known for a few buildings, and the rest are plain white."
+    }
+   ],
+   "places": [
+    {
+     "id": "mainwest",
+     "name": "Main Street, looking west"
+    },
+    {
+     "id": "corner",
+     "name": "The corner"
+    },
+    {
+     "id": "church",
+     "name": "The church"
+    },
+    {
+     "id": "school",
+     "name": "The school"
+    },
+    {
+     "id": "sawmill",
+     "name": "The sawmill site"
+    },
+    {
+     "id": "firehouse",
+     "name": "The firehouse"
+    },
+    {
+     "id": "above",
+     "name": "Above the village"
+    }
+   ],
+   "basis": {
+    "measured": "Place, outline, and roof are documented. Windows, doors, and color are inferred.",
+    "measuredLook": "Place, outline, roof, and wall material are documented. Windows and doors are inferred.",
+    "outline": "Place and outline are documented. Roof height, windows, doors, and color are inferred.",
+    "outlineLook": "Place, outline, and wall material are documented. Roof height, windows, and doors are inferred.",
+    "tower": "Place, outline, and the height of the steeple are documented. Its shape is simplified.",
+    "plat": "The place is documented. Size, height, and look are inferred.",
+    "mill": "The place and the use are documented. The open shed, its size, and its stack are inferred.",
+    "symbol": "The place is documented to within about 25 feet. Size, height, and look are inferred.",
+    "traced": "Place and outline are documented. Height and look are inferred.",
+    "old": "Place, outline, brick walls, and flat roof are documented. The height and the spacing of the windows are inferred. When the pitched roof of today was added is not found.",
+    "probable": "Whether it stood in this year is inferred.",
+    "oldPlain": "Place and outline are documented. The walls, windows, and height of that time are not found."
+   },
+   "method": [
+    "The ground, the roofs, and the trees come from an airborne laser survey flown in March and April 2017. About two-thirds of the buildings standing today carry a measured roof, and the others keep an estimated one.",
+    "Trees appear only from 1994, the tall ones first, because no earlier record of single trees has been traced. Ponds are drawn from 1994 as well. Streams follow their present lines in every year.",
+    "Roads turn from dirt to gravel in 1919 and to pavement in 1994. Those two years are drawing choices, since the dates of the work are not found.",
+    "A pale building is inferred for the year shown, either because only one of two records has it or because the year falls between records."
+   ]
   }
  }
 }
