@@ -250,7 +250,7 @@ async function main() {
     const off = T.offMap[e.key] || []; $('ilist').innerHTML = off.length ? `<h3>${esc(K.unplaced)}</h3><ul>${off.map((o) => `<li>${esc(o.name)}</li>`).join('')}</ul>` : '';
     dirty = true;
   }
-  $('ihow').innerHTML = `<h3>${esc(U.method)}</h3>` + K.method.map((m) => `<p>${esc(m)}</p>`).join('') + (K.elevation ? `<p><a href="${esc(K.elevation.url)}" target="_blank" rel="noopener">${esc(K.elevation.label)}</a>. ${esc(K.elevation.note)}</p>` : '');
+  $('ihow').innerHTML = `<h3>${esc(U.method)}</h3>` + K.method.map((m) => `<p>${esc(m)}</p>`).join('');
   K.shots.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.innerHTML = `<b>${s.year}</b>${esc(s.name)}`; b.onclick = () => setYear(s.year); $('shots').append(b); });
   $('year').addEventListener('input', (e) => setYear(+e.target.value));
   $('infobtn').onclick = () => { $('card').hidden = true; $('info').hidden = !$('info').hidden; };
