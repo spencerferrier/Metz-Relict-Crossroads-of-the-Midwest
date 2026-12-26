@@ -58,7 +58,7 @@
   "eyebrow": "Metz Interactive · Showcase cutaway · Rendering D, 1936 to 1958",
   "title": "Metz Consolidated School",
   "deck": "In {school_consolidated} the York and Richland Township schools were gathered into one school at Metz, {school_grades}. It closed in {school_closed}, and its students went to {school_split}. The building still stands, and today it is {school_today}.",
-  "caption": "Cutaway from the front corner seen on the postcard, with the roof and most of the long wall removed. Dashed ink marks the wall taken away for the cutaway. The scale is in feet, and heights are scaled from the postcard, which has no ruler.",
+  "caption": "Cutaway from the front corner seen on the postcard, with the roof and most of the long wall removed. The gym’s roof and near walls are lifted away too. Dashed ink marks the wall taken away for the cutaway. The scale is in feet, and heights are scaled from the postcard, which has no ruler.",
   "statusDoc": "documented",
   "statusProb": "probable",
   "legendDoc": "Documented",
@@ -131,7 +131,7 @@
    {
     "n": 10,
     "prob": true,
-    "t": "The basketball gym stood beside the school but is not drawn. It was standing by 1938."
+    "t": "The gym, home court of the Mohawks, stood by 1938. It measures about 85 x 92 ft on today’s roof. The court and bleachers are not found."
    }
   ],
   "legendCut": "Cut away"

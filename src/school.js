@@ -117,13 +117,60 @@ async function main() {
 
   const svg = document.getElementById('draw');
   const style = document.createElementNS(NS, 'style');
-  style.textContent = '.brick-face{fill:var(--brick)} .coping{fill:none;stroke:var(--stone-lt);stroke-width:.55;stroke-linejoin:round} .brick-face-dk{fill:var(--brick-dk)}';
+  style.textContent = '.brick-face{fill:var(--brick)} .coping{fill:none;stroke:var(--stone-lt);stroke-width:.55;stroke-linejoin:round} .brick-face-dk{fill:var(--brick-dk)} .court{fill:none;stroke:var(--stone-lt);stroke-width:.34;stroke-linejoin:round}';
   svg.appendChild(style);
   const S = g(svg, 'scene');
 
   // ---------- ground, walk ----------
-  poly(S, [[-8, -6, 0], [124, -6, 0], [124, 80, 0], [-8, 80, 0]], 'ground');
+  poly(S, [[-58, -110, 0], [48, -110, 0], [48, -6, 0], [124, -6, 0], [124, 80, 0], [-8, 80, 0], [-8, 0, 0], [-58, 0, 0]], 'ground');
   poly(S, [[102.5, 30.5, 0.05], [128, 30.5, 0.05], [128, 36.5, 0.05], [102.5, 36.5, 0.05]], 'walk f');
+
+  // ---------- the gym, south of the school (behind it here), at today's footprint and eave height ----------
+  // The front is taken to face west, toward the village, so south is low y. Court, bleachers and baskets are probable.
+  {
+    const X0 = -47, X1 = 38, Y0 = -101, Y1 = -9, F0 = 3.4, EV = F0 + 17.5, RG = F0 + 22.6, XM = (X0 + X1) / 2, LOW = F0 + 3;
+    const G = g(S, 'gym');
+    // far walls at full height, with the gable of the south end
+    box(G, X0 - 1, Y0 - 1, 0, 1, Y1 - Y0 + 2, EV, 'brick');
+    poly(G, [[X0 - 1, Y0 - 1, EV], [X1 + 1, Y0 - 1, EV], [XM, Y0 - 1, RG]], 'brick-face-dk f');
+    box(G, X0 - 1, Y0 - 1, 0, X1 - X0 + 2, 1, EV, 'brick');
+    poly(G, [[X0, Y0, F0], [X0, Y1, F0], [X0, Y1, EV - 0.6], [X0, Y0, EV - 0.6]], 'f').setAttribute('style', 'fill:var(--plaster)');
+    poly(G, [[X0, Y0, F0], [X1, Y0, F0], [X1, Y0, EV - 0.6], [XM, Y0, RG - 0.9], [X0, Y0, EV - 0.6]], 'f').setAttribute('style', 'fill:var(--plaster-dk)');
+    // the floor, boards laid the long way
+    poly(G, [[X0, Y0, F0], [X1, Y0, F0], [X1, Y1, F0], [X0, Y1, F0]], 'plank f');
+    for (let x = X0 + 2; x < X1; x += 2) ln(G, [x, Y0, F0], [x, Y1, F0], 'thin', 0.03);
+    // court, 74 by 42 ft, with the narrow keyhole lanes of the time
+    const CX = XM, CY = (Y0 + Y1) / 2, HL = 37, HW = 21, zf = F0 + 0.02;
+    const court = [[CX - HW, CY - HL, zf], [CX + HW, CY - HL, zf], [CX + HW, CY + HL, zf], [CX - HW, CY + HL, zf]];
+    poly(G, court, '').setAttribute('style', 'fill:var(--court);stroke:none');
+    for (let x = CX - HW + 2; x < CX + HW; x += 2) ln(G, [x, CY - HL, zf], [x, CY + HL, zf], 'thin', 0.03);
+    const mark = (pts) => pl(G, pts, 'court');
+    const ring = (y, r, a0 = 0, a1 = 2 * Math.PI) => mark(Array.from({ length: 41 }, (_, i) => { const a = a0 + (a1 - a0) * i / 40; return [CX + r * Math.cos(a), y + r * Math.sin(a), zf]; }));
+    mark([...court, court[0]]);
+    mark([[CX - HW, CY, zf], [CX + HW, CY, zf]]); ring(CY, 6); ring(CY, 2);
+    for (const s of [-1, 1]) {
+      const yb = CY + s * HL, yf = yb - s * 19;
+      poly(G, [[CX - 3, yb, zf], [CX + 3, yb, zf], [CX + 3, yf, zf], [CX - 3, yf, zf]], '').setAttribute('style', 'fill:var(--brick);fill-opacity:.55;stroke:none');
+      mark([[CX - 3, yb, zf], [CX - 3, yf, zf], [CX + 3, yf, zf], [CX + 3, yb, zf]]); ring(yf, 6);
+    }
+    const bleachers = (xa, dir) => { for (let i = 0; i < 4; i++) { const k = dir > 0 ? 3 - i : i, x = xa + i * 2.6; box(G, x, Y0 + 14, F0, 2.6, Y1 - Y0 - 28, 1.4 * (k + 1), 'wood'); } };
+    const basket = (s) => {
+      const yb = CY + s * (HL - 4), wall = s < 0 ? Y0 : null;
+      if (wall !== null) for (const dx of [-2, 2]) ln(G, [CX + dx, wall, F0 + 12.5], [CX + dx, yb, F0 + 12], 'ln', 0.25);
+      else for (const dx of [-2, 2]) ln(G, [CX + dx, CY + HL + 3, F0], [CX + dx, yb, F0 + 12], 'ln', 0.3);
+      poly(G, [[CX - 3, yb, F0 + 9], [CX + 3, yb, F0 + 9], [CX + 3, yb, F0 + 13], [CX - 3, yb, F0 + 13]], 'white f');
+      const c = [CX, yb - s * 1.25, F0 + 10], rim = ringPts('z', c, 0.8, 20), net = ringPts('z', [c[0], c[1], c[2] - 1.5], 0.5, 20);
+      for (let i = 0; i < 20; i += 4) ln(G, rim[i], net[i], 'thin', 0.06);
+      pl(G, [...rim, rim[0]], '').setAttribute('style', 'fill:none;stroke:var(--brick);stroke-width:.3');
+    };
+    bleachers(X0 + 0.4, 1); basket(-1); basket(1); bleachers(X1 - 10.8, -1);
+    // near walls cut low, and the outline of what was lifted away
+    box(G, X0 - 1, Y1, 0, X1 - X0 + 2, 1, LOW, 'brick');
+    box(G, X1, Y0 - 1, 0, 1, Y1 - Y0 + 2, LOW, 'brick');
+    pl(G, [[X0 - 1, Y1 + 1, EV], [XM, Y1 + 1, RG], [X1 + 1, Y1 + 1, EV], [X1 + 1, Y0 - 1, EV]], 'phantom');
+    pl(G, [[XM, Y1 + 1, RG], [XM, Y0 - 1, RG]], 'phantom');
+    for (const [x, y] of [[X0 - 1, Y1 + 1], [X1 + 1, Y1 + 1]]) pl(G, [[x, y, LOW], [x, y, EV]], 'phantom');
+  }
 
   // ---------- back walls, full height (inner faces seen) ----------
   box(S, -1, -1, 0, 1, D + 1, ZTOP, 'brick');          // x = 0 wall
@@ -223,7 +270,7 @@ async function main() {
   marker(M, [64, D + 1, 3.2], 7, true);
   marker(M, [33, 52, ZF + 5], 8, true);
   marker(M, [9, 45, ZL + 8.5], 9, true);
-  marker(M, [L + 14, 8, 0], 10, true);
+  marker(M, [-28, -20, 5.6], 10, true);
   // scale bar: 20 ft along x on the ground
   const sb = g(svg, 'scale');
   for (let i = 0; i < 4; i++) poly(sb, [[-8 + i * 5, 76, 0], [-3 + i * 5, 76, 0], [-3 + i * 5, 77.2, 0], [-8 + i * 5, 77.2, 0]], i % 2 ? 'walk f' : 'f');
