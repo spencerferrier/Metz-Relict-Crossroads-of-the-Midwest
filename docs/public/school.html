@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>globalThis.__STF_VERSION='public'</script>
-<meta name="viewport" content="width=1080">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
 <title>Metz Interactive · school cutaway</title>
 <style>
@@ -76,10 +76,27 @@ h1{font-family:'Alfa Slab One';font-weight:400;font-size:46px;line-height:1.02;m
 .mk.prob circle{fill:var(--paper);stroke:var(--prob)}
 .mk.prob text{fill:var(--prob)}
 .scale text{fill:var(--ink-2)}
+/* on a phone or a narrow window the sheet stacks and the words keep a readable size */
+@media screen and (min-width:1080px){html{width:auto;height:auto;overflow:auto}body{position:relative;margin:0 auto;overflow:visible}}
+@media screen and (max-width:1079px){
+  html,body{width:100%;height:auto;overflow:visible;overflow-x:hidden}
+  .sheet{position:static;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:0 14px 28px}
+  #back{position:static!important;display:inline-block;margin:10px 0 0 14px}
+  .titleblock{grid-template-columns:minmax(0,1fr);padding:14px}
+  h1{font-size:31px}.deck{font-size:16px}
+  .cartouche{border-left:0;padding-left:0}
+  #draw{width:calc(100% + 28px);margin:10px -14px 12px;height:auto;order:-1}
+  .mk,.scale text{transform-box:fill-box;transform-origin:center;transform:scale(1.75)}
+  .lower{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
+  .key{grid-template-columns:minmax(0,1fr);gap:10px;font-size:16px;line-height:1.4}
+  .key li{grid-template-columns:28px minmax(0,1fr)}.key .n{width:25px;height:25px;font-size:14px}
+  .tile .k{font-size:13px}.foot{position:static;margin-top:20px;font-size:14px}
+}
 </style>
 </head>
 <body>
-<a id="back" href="./index.html" style="position:fixed;left:14px;top:3px;z-index:5;font-family:'IBM Plex Sans Condensed';font-size:15px;color:#1C2529;background:#ECEFE8;padding:4px 8px;border:1px solid #1C2529;text-decoration:none"></a>
+<a id="back" href="./index.html?year=1951" style="position:fixed;left:14px;top:3px;z-index:5;font-family:'IBM Plex Sans Condensed';font-size:15px;color:#1C2529;background:#ECEFE8;padding:4px 8px;border:1px solid #1C2529;text-decoration:none"></a>
+<script>if(location.hash==="#in")document.getElementById("back").remove()</script>
 <div class="sheet">
   <header class="titleblock">
     <div>

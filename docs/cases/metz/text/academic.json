@@ -131,7 +131,7 @@
    {
     "n": 10,
     "prob": true,
-    "t": "The basketball gym stood beside the school but is not drawn. Its date is not found."
+    "t": "The basketball gym stood beside the school but is not drawn. It was standing by 1938."
    }
   ],
   "legendCut": "Cut away"
@@ -164,7 +164,9 @@
    "scale": "500 ft",
    "north": "N",
    "about": "About this reading",
-   "cutaway": "Open the school cutaway →",
+   "cutaway": "See inside the school →",
+   "cutawayChip": "See inside the school",
+   "cutawayTitle": "Metz Consolidated School",
    "back": "← Back to the crossroads",
    "mills": "Open the mills cutaway →",
    "millsFallback": "Open the Ferrier mills cutaway",
@@ -460,6 +462,7 @@
    },
    "M53": {
     "name": "School gym",
+    "cutaway": true,
     "use": "Basketball gym, part of the school",
     "built": "Not found, standing by 1938",
     "gone": "Standing",

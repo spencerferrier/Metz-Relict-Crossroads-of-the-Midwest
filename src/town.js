@@ -308,6 +308,17 @@ async function main() {
   });
   // chips that share an edge point stack apart on screen
   const chipGroups = {};
+  // the way into the school cutaway sits over the school itself, from the year it was built
+  const schoolB = buildings.find((b) => b.id === 'M40');
+  if (schoolB) {
+    const el = document.createElement('button');
+    el.className = 'chip inside'; el.type = 'button'; el.textContent = U.cutawayChip;
+    labelsEl.appendChild(el);
+    el.addEventListener('click', (ev) => { ev.stopPropagation(); openSchool(); });
+    const xs = schoolB.ring.map((p) => p[0]), zs = schoolB.ring.map((p) => p[1]), mid = (a) => (Math.min(...a) + Math.max(...a)) / 2;
+    const p = new THREE.Vector3(mid(xs), hAt(mid(xs), mid(zs)) + (schoolB.h || 9), mid(zs));
+    chipGroups.school = [{ id: 'school', el, p, spans: schoolB.spans, over: true }];
+  }
   chips.forEach((c) => { const k = c.p.x.toFixed(0) + ',' + c.p.z.toFixed(0); (chipGroups[k] ||= []).push(c); });
 
   // ---------- plate levels: hinterland and county ----------
@@ -558,6 +569,8 @@ async function main() {
       live.forEach((c, i) => {
         v.copy(c.p).project(camera);
         let x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h + (i - (live.length - 1) / 2) * (innerWidth < 900 ? 21 : 26);
+        if (c.over && (x < 0 || x > w || y < 0 || y > h)) { c.el.style.display = 'none'; return; }
+        if (c.over) y -= 3;
         const bw = c.el.offsetWidth || 120;
         x = Math.max(bw / 2 + 4, Math.min(w - bw / 2 - 4, x));
         y = Math.max(14, Math.min(h - 30, y));
@@ -682,7 +695,9 @@ async function main() {
   $('refshead').textContent = U.references;
   $('cardmills').textContent = U.mills;
   $('cardmills').addEventListener('click', openMills);
-  $('embedclose').addEventListener('click', () => { $('embedwrap').hidden = true; });
+  $('embedclose').addEventListener('click', () => { $('embedwrap').hidden = true; $('schoolframe')?.remove(); $('embedbox').hidden = false; });
+  $('cardlink').addEventListener('click', (ev) => { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); openSchool(); });
+  if (q.has('school')) openSchool();
   if (q.get('level')) setLevel(q.get('level'));
   if (q.get('card')) openCard({ bid: q.get('card') });
   if (q.get('zoom')) { const f = +q.get('zoom'); const tx = +(q.get('tx') || 0), tz = +(q.get('tz') || 0); controls.target.x += tx; controls.target.z += tz; camera.position.x += tx; camera.position.z += tz; camera.position.lerp(controls.target, 1 - 1 / f); controls.update(); }
@@ -694,6 +709,14 @@ async function main() {
   }
   window.__social = social;
   window.__ready = true;
+
+  // ---------- the school cutaway, opened over the map so the year and view are kept ----------
+  function openSchool() {
+    $('schoolframe')?.remove();
+    $('embedtitle').textContent = U.cutawayTitle;
+    const f = document.createElement('iframe'); f.id = 'schoolframe'; f.title = U.cutawayTitle; f.src = './school.html#in';
+    $('embedbox').hidden = true; $('embedwrap').appendChild(f); $('embedwrap').hidden = false; $('embedclose').focus();
+  }
 
   // ---------- the mills cutaway: the Ferrier mills graphic, shown live ----------
   let millsDone = false;

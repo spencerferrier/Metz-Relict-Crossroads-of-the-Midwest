@@ -149,3 +149,9 @@ body.printview #print .page{border-bottom:1px dashed #bbb;padding-bottom:.3in;ma
   .ghostbtn{font-size:10px;padding:3px 7px}#walklink{bottom:36px}
   #hint{font-size:9.5px}
 }
+/* the cutaway buttons lead the card, and the school carries its own on the map */
+#cardlink,#cardmills{display:inline-flex;align-items:center;min-height:40px;margin:2px 0 10px;padding:0 14px;border:0;border-radius:4px;background:var(--plinth);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.chip.inside{background:var(--plinth);color:#fff;font-weight:700;border-color:var(--plinth)}
+#embedbox[hidden]{display:none}
+#schoolframe{flex:1;min-height:0;width:100%;border:0;background:#ECEFE8}
+#embedwrap{background:#fbfaf7}
