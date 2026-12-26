@@ -138,3 +138,14 @@ body.printview #print .page{border-bottom:1px dashed #bbb;padding-bottom:.3in;ma
 @media print{#print .page.about .cap{font-size:9.5pt;line-height:1.32;margin:4px 0 5px}#print .page.about h3{font-size:9pt;margin:8px 0 2px}#print .page.about #refs p{font-size:8.5pt;line-height:1.28;margin:2px 0 2px 1.5em;text-indent:-1.5em}}
 #walklink{bottom:40px;text-decoration:none;color:var(--ink);font-weight:700}
 @media print{#walklink{display:none}}
+/* a finger-sized tap area around each small label */
+.chip::after{content:"";position:absolute;inset:-7px -4px}
+@media (max-width:899px){
+  .chip{font-size:9px;line-height:1.35;padding:1px 5px;background:rgba(255,255,255,.9);border-color:#8d8d90;box-shadow:none}
+  .chip.site{font-size:8.5px;padding:1px 4px}
+  .lb{font-size:9px}.lb.st{font-size:8px;letter-spacing:.05em}.lb.add,.lb.water{font-size:9.5px}.lb.tw{font-size:8px}
+  #yearbig{font-size:21px;left:10px;top:6px}
+  #compass{width:24px;height:24px}#compass svg{width:24px;height:24px;display:block}#compassN{font-size:8px;top:-10px}
+  .ghostbtn{font-size:10px;padding:3px 7px}#walklink{bottom:36px}
+  #hint{font-size:9.5px}
+}

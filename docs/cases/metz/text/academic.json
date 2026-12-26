@@ -427,7 +427,7 @@
     "note": "Through traffic ran a mile north of the corner. The road was State Road 25 from 1917 and was signed US 20 in 1926."
    },
    "tollroad": {
-    "chip": "↗ Toll Road, 1.45 mi",
+    "chip": "↗︎ Toll Road, 1.45 mi",
     "name": "Indiana Toll Road",
     "use": "Interstate (I-80/90)",
     "built": "1956",

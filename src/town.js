@@ -557,7 +557,7 @@ async function main() {
       grp.forEach((c) => { if (!live.includes(c)) c.el.style.display = 'none'; });
       live.forEach((c, i) => {
         v.copy(c.p).project(camera);
-        let x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h + (i - (live.length - 1) / 2) * 26;
+        let x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h + (i - (live.length - 1) / 2) * (innerWidth < 900 ? 21 : 26);
         const bw = c.el.offsetWidth || 120;
         x = Math.max(bw / 2 + 4, Math.min(w - bw / 2 - 4, x));
         y = Math.max(14, Math.min(h - 30, y));
