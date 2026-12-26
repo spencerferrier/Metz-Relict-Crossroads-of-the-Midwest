@@ -168,8 +168,8 @@
    "cutawayChip": "See inside the school",
    "cutawayTitle": "Metz Consolidated School",
    "back": "← Back to the crossroads",
-   "mills": "Open the mills cutaway →",
-   "millsFallback": "Open the Ferrier mills cutaway",
+   "mills": "See inside the Ferrier mills →",
+   "millsTitle": "The Ferrier Mills of Metz",
    "method": "How it was made",
    "references": "References",
    "level": "Level",
@@ -402,7 +402,7 @@
     "built": "1844",
     "gone": "After about 1856",
     "note": "Built of hewn logs by Andrew Ferrier, with a bolt turned by hand.",
-    "mills": true
+    "mills": "pepper"
    },
    "ubchurch": {
     "chip": "Mt. Pleasant UB church, ½ mi →",
@@ -419,7 +419,7 @@
     "built": "By 1880",
     "gone": "Not found, listed in 1885",
     "note": "At the creek crossing of the township road, on Ferrier land.",
-    "mills": true
+    "mills": "site"
    },
    "us20": {
     "chip": "↑ US 20, 1 mi",
@@ -530,7 +530,7 @@
     "built": "By 1880",
     "gone": "Not found, last listed in 1885",
     "note": "South of Mill Street, east of Barcalow’s Addition. William Ferrier still kept the sawmill in 1880-81. William Reeks ran a sawmill at Metz from 1882, probably this one.",
-    "mills": true
+    "mills": "sawmill"
    },
    "gaskill_h": {
     "name": "A. Gaskill house",

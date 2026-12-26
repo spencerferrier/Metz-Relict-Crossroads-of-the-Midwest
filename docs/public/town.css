@@ -134,7 +134,6 @@ body.printview #print .page{border-bottom:1px dashed #bbb;padding-bottom:.3in;ma
 #embedwrap[hidden]{display:none}
 #embedbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-family:Archivo,sans-serif;font-size:14px;border-bottom:1px solid var(--rule)}
 #embedclose{border:0;background:none;font-size:26px;cursor:pointer;width:36px;height:36px}
-#embedbox{flex:1;min-height:0;height:80vh;padding:8px;font-family:Archivo,sans-serif}
 @media print{#print .page.about .cap{font-size:9.5pt;line-height:1.32;margin:4px 0 5px}#print .page.about h3{font-size:9pt;margin:8px 0 2px}#print .page.about #refs p{font-size:8.5pt;line-height:1.28;margin:2px 0 2px 1.5em;text-indent:-1.5em}}
 #walklink{bottom:40px;text-decoration:none;color:var(--ink);font-weight:700}
 @media print{#walklink{display:none}}
@@ -152,6 +151,5 @@ body.printview #print .page{border-bottom:1px dashed #bbb;padding-bottom:.3in;ma
 /* the cutaway buttons lead the card, and the school carries its own on the map */
 #cardlink,#cardmills{display:inline-flex;align-items:center;min-height:40px;margin:2px 0 10px;padding:0 14px;border:0;border-radius:4px;background:var(--plinth);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
 .chip.inside{background:var(--plinth);color:#fff;font-weight:700;border-color:var(--plinth)}
-#embedbox[hidden]{display:none}
-#schoolframe{flex:1;min-height:0;width:100%;border:0;background:#ECEFE8}
+#overframe{flex:1;min-height:0;width:100%;border:0;background:#ECEFE8}
 #embedwrap{background:#fbfaf7}

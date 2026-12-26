@@ -30,6 +30,9 @@ let s = readFileSync('src/school.html', 'utf8');
 s = s.replace(/url\('\.\.\/node_modules\/@fontsource\/[^/]+\/files\/([a-z0-9-]+)-latin-(\d+)-normal\.woff2'\)/g, (m, fam, w) => `url('./fonts/${fam}-${w}.woff2')`);
 s = s.replace(/<meta name="viewport"[^>]*>/, '').replace('<head>', '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">');
 s = s.replace(/<script type="module" src="[^"]+"><\/script>/, '<script type="module" src="./school.js"></script>');
-s = s.replace('<body>', '<body>\n<a id="back" href="./index.html?year=1951" style="position:fixed;left:14px;top:3px;z-index:5;font-family:\'IBM Plex Sans Condensed\';font-size:15px;color:#1C2529;background:#ECEFE8;padding:4px 8px;border:1px solid #1C2529;text-decoration:none"></a>\n<script>if(location.hash==="#in")document.getElementById("back").remove()</script>');
+s = s.replace('<body>', '<body>\n<a id="back" href="./index.html?year=1951" style="position:fixed;left:14px;top:3px;z-index:5;font-family:\'IBM Plex Sans Condensed\';font-size:15px;color:#1C2529;background:#ECEFE8;padding:4px 8px;border:1px solid #1C2529;text-decoration:none"></a>\n<script>if(window.name==="over")document.getElementById("back").remove()</script>');
 writeFileSync(`${out}/school.html`, pin(s));
+// the Ferrier mills page, with the same way back
+const back = JSON.parse(readFileSync(`src/cases/metz/text/${V}.json`, 'utf8')).town.ui.back;
+writeFileSync(`${out}/mills.html`, readFileSync('src/mills.html', 'utf8').replace('<!--back-->', `<a id="back" href="./index.html?year=1880">${back}</a>\n<script>if(window.name==="over")document.getElementById("back").remove()</script>`));
 console.log('built', out);

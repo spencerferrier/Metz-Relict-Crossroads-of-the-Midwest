@@ -476,12 +476,12 @@ async function main() {
     if (site) {
       const st = LV[lv].sites.find((x) => x.id === site);
       t = T.sites[site] || T.arrows[site] || { name: st.name };
-      built = t.built; gone = t.gone; mills = !!t.mills;
+      built = t.built; gone = t.gone; mills = t.mills || false;
       const s = stateAt(st.spans, year);
       if (s === 'unknown') now = U.unknownNow.replace('{year}', year);
       else if (s === 'after') now = U.notStanding.replace('{year}', year);
     } else if (arrow) {
-      t = T.arrows[arrow]; built = t.built; gone = t.gone; mills = !!t.mills;
+      t = T.arrows[arrow]; built = t.built; gone = t.gone; mills = t.mills || false;
     } else {
       const b = byId[bid];
       t = { ...(T.buildings[b.text] || {}), ...(T.buildings[b.id] || {}) };
@@ -491,7 +491,7 @@ async function main() {
       if (s === 'unknown') now = U.unknownNow.replace('{year}', year);
       else if (s === 'probable') now = U.probableNow.replace('{year}', year);
       else if (s === 'after') now = U.notStanding.replace('{year}', year);
-      link = !!t.cutaway; mills = !!t.mills;
+      link = !!t.cutaway; mills = t.mills || false;
     }
     $('cardname').textContent = t.name;
     const rows = [[U.use, t.use], [U.built, built], [U.gone, gone]].filter(([, v]) => v);
@@ -499,7 +499,7 @@ async function main() {
     $('cardnote').textContent = t.note || '';
     $('cardnow').textContent = now;
     $('cardlink').hidden = !link;
-    $('cardmills').hidden = !mills;
+    $('cardmills').hidden = !mills; $('cardmills').dataset.plate = mills || '';
     card.hidden = false;
   }
   function closeCard() { card.hidden = true; }
@@ -694,10 +694,11 @@ async function main() {
   $('method').innerHTML = T.method.map((m) => `<p>${esc(m)}</p>`).join('');
   $('refshead').textContent = U.references;
   $('cardmills').textContent = U.mills;
-  $('cardmills').addEventListener('click', openMills);
-  $('embedclose').addEventListener('click', () => { $('embedwrap').hidden = true; $('schoolframe')?.remove(); $('embedbox').hidden = false; });
+  $('cardmills').addEventListener('click', () => openMills($('cardmills').dataset.plate));
+  $('embedclose').addEventListener('click', () => { $('embedwrap').hidden = true; $('overframe')?.remove(); });
   $('cardlink').addEventListener('click', (ev) => { if (ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); openSchool(); });
   if (q.has('school')) openSchool();
+  if (q.has('mills')) openMills(q.get('mills') || 'pepper');
   if (q.get('level')) setLevel(q.get('level'));
   if (q.get('card')) openCard({ bid: q.get('card') });
   if (q.get('zoom')) { const f = +q.get('zoom'); const tx = +(q.get('tx') || 0), tz = +(q.get('tz') || 0); controls.target.x += tx; controls.target.z += tz; camera.position.x += tx; camera.position.z += tz; camera.position.lerp(controls.target, 1 - 1 / f); controls.update(); }
@@ -710,28 +711,16 @@ async function main() {
   window.__social = social;
   window.__ready = true;
 
-  // ---------- the school cutaway, opened over the map so the year and view are kept ----------
-  function openSchool() {
-    $('schoolframe')?.remove();
-    $('embedtitle').textContent = U.cutawayTitle;
-    const f = document.createElement('iframe'); f.id = 'schoolframe'; f.title = U.cutawayTitle; f.src = './school.html#in';
-    $('embedbox').hidden = true; $('embedwrap').appendChild(f); $('embedwrap').hidden = false; $('embedclose').focus();
+  // ---------- the cutaways, opened over the map so the year and view are kept ----------
+  function openOver(title, src) {
+    $('overframe')?.remove();
+    $('embedtitle').textContent = title;
+    const f = document.createElement('iframe'); f.id = 'overframe'; f.name = 'over'; f.title = title; f.src = src;
+    $('embedwrap').appendChild(f); $('embedwrap').hidden = false; $('embedclose').focus();
   }
+  function openSchool() { openOver(U.cutawayTitle, './school.html'); }
+  function openMills(plate) { openOver(U.millsTitle, './mills.html#' + plate); }
 
-  // ---------- the mills cutaway: the Ferrier mills graphic, shown live ----------
-  let millsDone = false;
-  async function openMills() {
-    $('embedwrap').hidden = false;
-    $('embedtitle').textContent = U.millsFallback;
-    if (millsDone) return;
-    millsDone = true;
-    const box = $('embedbox');
-    box.innerHTML = `<a href="${esc(data.links.mills.url)}" target="_blank" rel="noopener">${esc(U.millsFallback)}</a>`;
-    try {
-      const embed = await globalThis.claude?.use?.('embed');
-      await embed?.render?.(box, { server: 'Artifacts', tool: 'render_artifact', input: { slug: data.links.mills.slug }, theme: 'light', editable: false });
-    } catch (e) { /* the link stays */ }
-  }
 
   // ---------- velocity strip: counts by year, under the slider ----------
   function drawVelocity() {

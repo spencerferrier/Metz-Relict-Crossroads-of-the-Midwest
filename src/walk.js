@@ -297,7 +297,7 @@ async function main() {
     $('info').hidden = true; $('cname').textContent = t.name;
     $('cfields').innerHTML = [[U.use, t.use], [U.built, seen], [U.gone, t.gone ?? (b.osm != null ? R.gone : null)]].filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
     const known = walk.looks[b.id] && ['measured', 'outline'].includes(B.fit) && b.id !== 'M54'; $('cbasis').textContent = K.basis[b.roof === 'tower' ? 'tower' : B.fit + (known ? 'Look' : '')] + (B.state === 'probable' && B.b.id[0] !== 'H' ? ' ' + K.basis.probable : ''); $('cnote').textContent = t.note || '';
-    const L = $('clink'); L.hidden = !(t.cutaway || t.mills); L.textContent = t.mills ? U.mills : U.cutaway; L.href = t.mills ? data.links.mills.url : './school.html'; if (t.mills) { L.target = '_blank'; L.rel = 'noopener'; } else L.removeAttribute('target');
+    const L = $('clink'); L.hidden = !(t.cutaway || t.mills); L.textContent = t.mills ? U.mills : U.cutaway; L.href = t.mills ? './mills.html#' + t.mills : './school.html';
     $('card').hidden = false; $('card').scrollTop = 0;
   }
   let aimB = null; $('aim').onclick = () => { if (aimB) openCard(aimB); };

@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrier Mills of Metz</title>
+<style>
+@font-face{font-family:'Alfa Slab One';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/alfa-slab-one-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/ibm-plex-sans-condensed-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:500;font-style:normal;font-display:swap;src:url('./fonts/ibm-plex-sans-condensed-500.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:600;font-style:normal;font-display:swap;src:url('./fonts/ibm-plex-sans-condensed-600.woff2') format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400;font-style:normal;font-display:swap;src:url('./fonts/source-serif-4-400.woff2') format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400;font-style:italic;font-display:swap;src:url('./fonts/source-serif-4-400-italic.woff2') format('woff2')}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+#back{display:inline-block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:15px;color:var(--ink);padding:8px 12px;border:1px solid var(--ink);text-decoration:none;margin:12px 0 0 16px}
+/* Layout: one long millwright's drawing sheet. Title block, then four plates
+   (Pepper Mill, saw mill, site map, timeline). Drawing left, controls and readouts
+   right on wide screens; one column on phones; print = static plates. */
+:root{
+  --paper:#ECEFE8; --panel:#E1E6DE; --ink:#1C2529; --ink-2:#4B575D; --ink-3:#6E797E; --rule:#B7C0B9;
+  --water:#2B6A9E; --water-lt:#9EC0DC; --water-deep:#1F4F78; --water-sheet:#5E95C4;
+  --wood-lt:#D3AE86; --wood:#AB7D51; --wood-dk:#7C5433; --chink:#E2D8C2; --plank:#C79F74;
+  --earth:#CFCAB5; --earth-dk:#A8A28A; --earth-cut:#8E8770; --grass:#B9C29E;
+  --stone:#9C9E99; --stone-lt:#C6C7C1; --iron:#434B50; --iron-lt:#727C82; --brick:#9E4C3B; --brick-dk:#7B3A2E;
+  --smoke:#9AA3A6; --hole:#5D5A4E;
+  --prob:#8B5E0E; --prob-fill:#8B5E0E;
+  --lane-pepper:#2B6A9E; --lane-saw:#A8740F; --lane-flour:#9C3D54;
+  --sec-line:#9AA59E; --road:#6E6A60; --hatch:#A8740F;
+  --ok:#3D7A3A; --warn:#A35F00;
+  --f-display:"Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif;
+  --f-body:"Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --f-label:"IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#151B1F; --panel:#1D252A; --ink:#E3E7E2; --ink-2:#AEB8B5; --ink-3:#86918F; --rule:#34403F;
+  --water:#4A8FDB; --water-lt:#2C5A80; --water-deep:#86B8E8; --water-sheet:#3F7DB8;
+  --wood-lt:#9D7B58; --wood:#7D5B3B; --wood-dk:#5A3F28; --chink:#6C6453; --plank:#86664A;
+  --earth:#323A35; --earth-dk:#414A43; --earth-cut:#4C534A; --grass:#3B4636;
+  --stone:#70736F; --stone-lt:#8F928C; --iron:#5E686E; --iron-lt:#8C969C; --brick:#8E4636; --brick-dk:#6E3529;
+  --smoke:#6E777A; --hole:#0E1214;
+  --prob:#E0B04F; --prob-fill:#E0B04F;
+  --lane-pepper:#4A8FDB; --lane-saw:#BE8A22; --lane-flour:#C9637F;
+  --sec-line:#4A5652; --road:#9A958A; --hatch:#BE8A22;
+  --ok:#7FBF7A; --warn:#E3A044;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#151B1F; --panel:#1D252A; --ink:#E3E7E2; --ink-2:#AEB8B5; --ink-3:#86918F; --rule:#34403F;
+  --water:#4A8FDB; --water-lt:#2C5A80; --water-deep:#86B8E8; --water-sheet:#3F7DB8;
+  --wood-lt:#9D7B58; --wood:#7D5B3B; --wood-dk:#5A3F28; --chink:#6C6453; --plank:#86664A;
+  --earth:#323A35; --earth-dk:#414A43; --earth-cut:#4C534A; --grass:#3B4636;
+  --stone:#70736F; --stone-lt:#8F928C; --iron:#5E686E; --iron-lt:#8C969C; --brick:#8E4636; --brick-dk:#6E3529;
+  --smoke:#6E777A; --hole:#0E1214;
+  --prob:#E0B04F; --prob-fill:#E0B04F;
+  --lane-pepper:#4A8FDB; --lane-saw:#BE8A22; --lane-flour:#C9637F;
+  --sec-line:#4A5652; --road:#9A958A; --hatch:#BE8A22;
+  --ok:#7FBF7A; --warn:#E3A044;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.5; margin:0}
+.sheet{max-width:1180px; margin:0 auto; padding-inline:16px; padding-block:20px 48px}
+h1,h2,h3{text-wrap:balance; margin:0}
+p{margin:0}
+.label,.eyebrow,.kv dt,.ctrl-label,button,.seg button,.key li .n,.foot{font-family:var(--f-label)}
+
+/* title block */
+.titleblock{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px 32px; border:2px solid var(--ink); padding:20px; align-items:end}
+.eyebrow{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2)}
+.titleblock h1{font-family:var(--f-display); font-weight:400; font-size:clamp(34px,6vw,64px); line-height:1.02; letter-spacing:.005em; margin-top:6px}
+.deck{max-width:62ch; margin-top:12px; color:var(--ink-2); font-size:17px}
+.cartouche{border-left:1px solid var(--rule); padding-left:20px; display:grid; gap:10px; font-family:var(--f-label); font-size:13px; min-width:0}
+.cartouche .credit{font-size:15px; font-weight:600; color:var(--ink)}
+.legend-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; color:var(--ink-2)}
+.sw{display:inline-flex; align-items:center; gap:6px}
+.sw svg{flex:none}
+@media (max-width:760px){ .titleblock{grid-template-columns:minmax(0,1fr)} .cartouche{border-left:0; border-top:1px solid var(--rule); padding-left:0; padding-top:12px} }
+
+/* plates */
+.plate{margin-top:40px; border-top:2px solid var(--ink); padding-top:14px}
+.plate-head{display:flex; gap:12px 24px; flex-wrap:wrap; align-items:baseline; justify-content:space-between}
+.plate-head .num{font-family:var(--f-label); font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2)}
+.plate h2{font-family:var(--f-display); font-weight:400; font-size:clamp(24px,3.4vw,34px); line-height:1.1; margin-top:2px}
+.plate .lede{max-width:70ch; margin-top:8px; color:var(--ink-2)}
+.plate-body{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:24px; margin-top:18px; align-items:start}
+@media (max-width:900px){ .plate-body{grid-template-columns:minmax(0,1fr)} }
+figure{margin:0; min-width:0}
+.drawing{width:100%; height:auto; display:block; background:var(--paper)}
+.drawwrap{border:1px solid var(--rule); background:var(--paper); position:relative}
+.motion{position:absolute; right:8px; top:8px; font-size:12px; padding:4px 10px; border:1px solid var(--rule); background:var(--paper); color:var(--ink-2); border-radius:3px; cursor:pointer}
+.motion:focus-visible,.seg button:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--water); outline-offset:2px}
+figcaption{font-family:var(--f-label); font-size:13px; color:var(--ink-2); margin-top:8px; max-width:80ch}
+
+/* side panel */
+.panel{display:grid; gap:18px; min-width:0}
+.controls{display:grid; gap:14px; padding:14px; background:var(--panel); border:1px solid var(--rule)}
+.ctrl{display:grid; gap:6px}
+.ctrl-label{display:flex; justify-content:space-between; gap:8px; font-size:14px; font-weight:500}
+.ctrl-label output{font-variant-numeric:tabular-nums; color:var(--ink-2); font-weight:400}
+.seg{display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--ink-3); border-radius:3px; overflow:hidden; width:fit-content; max-width:100%}
+.seg button{border:0; border-right:1px solid var(--ink-3); background:transparent; color:var(--ink); padding:6px 12px; font-size:14px; cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+input[type=range]{width:100%; accent-color:var(--water)}
+.hint{font-family:var(--f-label); font-size:12.5px; color:var(--ink-3)}
+
+.readout{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule)}
+.tile{background:var(--paper); padding:10px 12px; display:grid; gap:2px; min-width:0}
+.tile .k{font-family:var(--f-label); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2)}
+.tile .v{font-family:var(--f-label); font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.1}
+.tile .v small{font-size:14px; font-weight:400; color:var(--ink-2); margin-left:3px}
+.tile .s{font-family:var(--f-label); font-size:12.5px; color:var(--ink-3)}
+.tile.wide{grid-column:1 / -1}
+.status{font-family:var(--f-label); font-size:14px; padding:8px 12px; border-left:4px solid var(--ok); background:var(--panel)}
+.status.warn{border-left-color:var(--warn)}
+.status b{font-weight:600}
+
+.key{list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:14.5px; line-height:1.35}
+.key li{display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; align-items:start}
+.key li .n{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:12px; font-weight:600}
+.key li.prob .n{background:transparent; color:var(--prob); border:1.5px dashed var(--prob)}
+.key li[hidden]{display:none}
+.keyhead{font-family:var(--f-label); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); margin-bottom:8px}
+
+/* SVG drawing classes */
+.drawing text{font-family:var(--f-label)}
+.ln{fill:none; stroke:var(--ink); stroke-width:.09; stroke-linejoin:round}
+.f{stroke:var(--ink); stroke-width:.07; stroke-linejoin:round}
+.wood .top,.wood-lt{fill:var(--wood-lt)} .wood .xf,.wood-m{fill:var(--wood)} .wood .yf,.wood-d{fill:var(--wood-dk)}
+.plank{fill:var(--plank)}
+.wood .top,.wood .xf,.wood .yf,.iron .top,.iron .xf,.iron .yf,.brick .top,.brick .xf,.brick .yf,.stoneb .top,.stoneb .xf,.stoneb .yf,.earthb .top,.earthb .xf,.earthb .yf{stroke:var(--ink); stroke-width:.07; stroke-linejoin:round}
+.iron .top{fill:var(--iron-lt)} .iron .xf{fill:var(--iron)} .iron .yf{fill:var(--iron)}
+.brick .top{fill:var(--brick)} .brick .xf{fill:var(--brick)} .brick .yf{fill:var(--brick-dk)}
+.stoneb .top{fill:var(--stone-lt)} .stoneb .xf{fill:var(--stone)} .stoneb .yf{fill:var(--stone)}
+.earthb .top{fill:var(--earth)} .earthb .xf{fill:var(--earth-dk)} .earthb .yf{fill:var(--earth-cut)}
+.cyl-wood .body{fill:var(--wood)} .cyl-wood .cap{fill:var(--wood-lt)}
+.cyl-iron .body{fill:var(--iron)} .cyl-iron .cap{fill:var(--iron-lt)}
+.cyl-stone .body{fill:var(--stone)} .cyl-stone .cap{fill:var(--stone-lt)}
+.cyl-tin .body{fill:var(--stone-lt)} .cyl-tin .cap{fill:var(--stone)}
+.cyl-wood .body,.cyl-wood .cap,.cyl-iron .body,.cyl-iron .cap,.cyl-stone .body,.cyl-stone .cap,.cyl-tin .body,.cyl-tin .cap{stroke:var(--ink); stroke-width:.07}
+.ground{fill:var(--earth)} .grass{fill:var(--grass)} .cut{fill:var(--earth-cut)} .cutd{fill:var(--earth-dk)} .hole{fill:var(--hole)}
+.water{fill:var(--water-lt); stroke:var(--water); stroke-width:.08}
+.water-sheet{fill:var(--water-sheet); opacity:.85}
+.flow{fill:none; stroke:var(--water-deep); stroke-width:.14; stroke-dasharray:.9 1.4; stroke-linecap:round}
+.chink{stroke:var(--chink); stroke-width:.12}
+.thin{stroke:var(--ink); stroke-width:.06; fill:none}
+.rope{stroke:var(--ink-2); stroke-width:.05; fill:none}
+.smoke{fill:var(--smoke); opacity:.55}
+.mk circle{fill:var(--ink); stroke:var(--paper)}
+.mk text{fill:var(--paper); font-weight:600; text-anchor:middle; dominant-baseline:central}
+.mk.prob circle{fill:var(--paper); stroke:var(--prob)}
+.mk.prob text{fill:var(--prob)}
+@media (prefers-reduced-motion: reduce){ .flow{animation:none !important} }
+@keyframes flow{to{stroke-dashoffset:-4.6}}
+
+/* map */
+.map text{font-family:var(--f-label)}
+.sec{fill:none; stroke:var(--sec-line); stroke-width:.5}
+.secno{fill:var(--ink-3); font-size:6.5px}
+.twp{fill:var(--ink-2); font-size:5.6px; letter-spacing:.14em}
+.road{fill:none; stroke:var(--road); stroke-width:1.3; stroke-linecap:round}
+.road-lbl{fill:var(--ink-2); font-size:5px}
+.creek{fill:none; stroke:var(--water); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round}
+.creek-lbl{fill:var(--water-deep); font-size:5.6px; font-style:italic; font-family:var(--f-body) !important}
+.state{fill:none; stroke:var(--ink); stroke-width:.8; stroke-dasharray:4 1.5 1 1.5}
+.parcel{fill:url(#hatch); stroke:var(--hatch); stroke-width:.6}
+.parcel-soft{fill:url(#hatch-soft); stroke:var(--hatch); stroke-width:.5; stroke-dasharray:2 1.5}
+.village{fill:var(--panel); stroke:var(--ink-3); stroke-width:.4}
+.site-doc{fill:var(--ink); stroke:var(--paper); stroke-width:.6}
+.site-prob{fill:none; stroke:var(--prob); stroke-width:.8; stroke-dasharray:2 1.3}
+.site-lbl{fill:var(--ink); font-size:5.6px; font-weight:600}
+.site-sub{fill:var(--ink-2); font-size:4.5px}
+.parcel-lbl{fill:var(--hatch); font-size:4.8px; font-weight:600}
+#map-svg text{paint-order:stroke; stroke:var(--paper); stroke-width:1.5px; stroke-linejoin:round}
+#plat-svg text{paint-order:stroke; stroke:var(--paper); stroke-width:3px; stroke-linejoin:round}
+@media (max-width:600px){ #map-svg .site-sub{display:none} #map-svg .site-lbl{font-size:7.6px} #map-svg .parcel-lbl{font-size:6.4px} #map-svg .road-lbl{font-size:6.4px} #map-svg .twp{font-size:6.6px} #map-svg .secno{font-size:8px} #map-svg .creek-lbl{font-size:7.2px} }
+.lidar{fill:none; stroke:var(--prob); stroke-width:.9; stroke-dasharray:1.6 1.1}
+.mapnote{fill:var(--ink-2); font-size:4.4px}
+.mapwrap{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px; margin-top:18px; align-items:start}
+@media (max-width:900px){ .mapwrap{grid-template-columns:minmax(0,1fr)} }
+.inset-title{font-family:var(--f-label); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); margin-bottom:6px}
+.maplegend{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:7px; font-size:14px; line-height:1.35}
+.maplegend li{display:grid; grid-template-columns:30px minmax(0,1fr); gap:8px; align-items:center}
+
+/* timeline */
+.spans{width:100%; height:auto; display:block}
+.spans text{font-family:var(--f-label)}
+.axis-t{fill:var(--ink-2); font-size:11px; text-anchor:middle}
+.grid{stroke:var(--rule); stroke-width:1}
+.lane-lbl{fill:var(--ink); font-size:13px; font-weight:600}
+.lane-sub{fill:var(--ink-2); font-size:11.5px}
+.events{list-style:none; margin:18px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px 22px}
+.events li{display:grid; grid-template-columns:62px minmax(0,1fr); gap:10px; font-size:14.5px; line-height:1.35; padding-top:8px; border-top:1px solid var(--rule)}
+.events .yr{font-family:var(--f-label); font-weight:600; font-variant-numeric:tabular-nums}
+.chip{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:1px}
+.chip.pepper{background:var(--lane-pepper)} .chip.saw{background:var(--lane-saw)} .chip.flour{background:var(--lane-flour)} .chip.fam{background:var(--ink-3)}
+.timelinewrap{overflow-x:auto}
+@media screen and (max-width:760px){.spans{min-width:820px}}
+
+.foot{margin-top:44px; border-top:2px solid var(--ink); padding-top:14px; display:grid; grid-template-columns:minmax(0,80ch); gap:18px 32px; font-size:13.5px; color:var(--ink-2); line-height:1.45}
+.foot h3{font-family:var(--f-label); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); margin-bottom:6px}
+.foot ul{margin:0; padding-left:18px; display:grid; gap:4px}
+.foot a{color:var(--water)}
+.foot .credit{grid-column:1 / -1; font-size:15px; color:var(--ink); font-weight:600}
+@media (max-width:760px){ .foot{grid-template-columns:minmax(0,1fr)} }
+
+@media print{
+  body{font-size:10pt}
+  .sheet{max-width:none; padding:0}
+  .motion,.controls{display:none !important}
+  .print-only{display:block !important}
+  .titleblock{padding:12px} .titleblock h1{font-size:30pt} .deck{font-size:10.5pt}
+  .plate{break-before:page; margin-top:0}
+  .plate:first-of-type{break-before:auto; margin-top:18px}
+  .plate .lede{font-size:10pt}
+  .plate-body,.mapwrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; margin-top:10px}
+  .panel{gap:10px}
+  .tile{padding:5px 8px} .tile .v{font-size:15pt} .tile .s{font-size:8pt}
+  .status{font-size:8.5pt; padding:5px 8px}
+  .key{font-size:8.5pt; gap:2px} .key li .n{width:16px; height:16px; font-size:9px}
+  .drawwrap,figure,.readout,.key,.events li,.foot > div{break-inside:avoid}
+  .events{grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 18px} .events li{font-size:9pt; padding-top:4px}
+  .flow{animation:none !important}
+  .tile .s{display:none} .tile .v{font-size:13pt} .tile .k{font-size:7.5pt}
+  .key{font-size:8pt; line-height:1.22} .keyhead{margin-bottom:3px; font-size:8pt}
+  .plate-head .num{font-size:8pt} .plate h2{font-size:18pt}
+  .titleblock{gap:8px 24px} .cartouche{gap:5px; font-size:8.5pt}
+  figcaption{font-size:8pt; margin-top:4px}
+  .plate-body > .panel{display:contents}
+  .plate-body{align-items:start; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) !important}
+  .plate-body > figure{grid-column:1; grid-row:1 / span 4}
+  .plate-body .panel > div:last-child{grid-column:2; grid-row:1}
+  .plate-body .readout{grid-column:2; grid-row:2; grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plate-body .status{grid-column:2; grid-row:3; font-size:8pt}
+  .plate-body .print-only{grid-column:2; grid-row:4; font-size:8pt}
+  .titleblock h1{font-size:26pt} .deck{font-size:9pt; margin-top:6px} .eyebrow{font-size:7.5pt}
+  .plate .lede{font-size:9.5pt}
+  .readout{gap:0; background:transparent; border:0} .tile{border-top:1px solid var(--rule); padding:3px 6px} .tile.wide{grid-column:auto}
+  .key{line-height:1.15}
+  .titleblock h1{font-size:26pt} .deck{font-size:9.5pt; margin-top:6px} .eyebrow{font-size:7.5pt}
+  .foot .credit{display:none}
+}
+.print-only{display:none; font-family:var(--f-label); font-size:13px; color:var(--ink-2)}
+</style>
+
+</head>
+<body>
+<!--back-->
+<main class="sheet">
+  <header class="titleblock">
+    <div>
+      <div class="eyebrow">Fish Creek &middot; Metz, Steuben County, Indiana &middot; 1844 to 1885</div>
+      <h1>The Ferrier Mills of Metz</h1>
+      <p class="deck">Two family mills, forty years apart. One is a hewn-log corn mill on Fish Creek, built in 1844 and nicknamed the Pepper Mill. The other is William Ferrier's steam saw mill at the edge of the village, running by 1880. Solid ink marks what was written down at the time. Dashed ochre marks what is probable, reconstructed from the evidence, comparable mills or the physics.</p>
+    </div>
+    <div class="cartouche">
+      <div class="credit">Created by Spencer Ferrier</div>
+      <div>T37N &amp; T36N, R15E, 2nd P.M. &middot; Secs. 32, 33, 4, 5</div>
+    </div>
+  </header>
+
+  <!-- PLATE 1 -->
+  <section class="plate" id="pepper" aria-labelledby="pm-h">
+    <div class="plate-head">
+      <div>
+        <div class="num">Plate 1 &middot; Grist mill, 1844</div>
+        <h2 id="pm-h">The Pepper Mill</h2>
+      </div>
+    </div>
+    <p class="lede">&ldquo;A primitive log structure about twenty feet square &hellip; one rudely made set of stones; the bolting was done by hand.&rdquo; The elevator was a tin pail, and neighbors joked it &ldquo;cracked two grains of corn into three pieces.&rdquo; The building and its crude kit come from old accounts. The wheel, dam and gearing are probable, sized to Fish Creek's flow and the nearly flat valley floor.</p>
+    <div class="plate-body">
+      <figure>
+        <div class="drawwrap">
+          <svg id="pm-svg" class="drawing" role="img" aria-labelledby="pm-svg-t"><title id="pm-svg-t">Isometric cutaway of the Pepper Mill: a 20-foot hewn-log mill with one pair of stones, a hand-turned bolting reel, and a water wheel fed by a headrace and gate.</title></svg>
+          <button class="motion" type="button" id="pm-motion" aria-pressed="false">Pause motion</button>
+        </div>
+        <figcaption>Cutaway from the southeast, front walls and roof removed. Scale is in feet. The wheel turns at its computed speed; the stone is shown at a quarter of its speed.</figcaption>
+      </figure>
+      <div class="panel">
+        <div class="controls" aria-label="Pepper Mill controls">
+          <div class="ctrl">
+            <div class="ctrl-label">Wheel type</div>
+            <div class="seg" id="pm-wheel" role="group" aria-label="Wheel type">
+              <button type="button" data-v="breast" aria-pressed="true">Breast</button>
+              <button type="button" data-v="undershot" aria-pressed="false">Undershot</button>
+              <button type="button" data-v="tub" aria-pressed="false">Tub</button>
+            </div>
+            <div class="hint" id="pm-wheel-hint">The likeliest. A low breast wheel suits 4 to 8 ft of fall.</div>
+          </div>
+          <div class="ctrl">
+            <label class="ctrl-label" for="pm-gate">Water gate <output id="pm-gate-o" for="pm-gate">86% open</output></label>
+            <input type="range" id="pm-gate" min="0" max="100" step="1" value="86">
+          </div>
+          <div class="ctrl">
+            <label class="ctrl-label" for="pm-head">Dam head (fall) <output id="pm-head-o" for="pm-head">5.0 ft</output></label>
+            <input type="range" id="pm-head" min="3" max="8" step="0.5" value="5">
+            <div class="hint">LiDAR shows the valley floor falls only 1 to 2 ft per mile here, so the fall came from a low dam.</div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-label">Season on Fish Creek</div>
+            <div class="seg" id="pm-season" role="group" aria-label="Season">
+              <button type="button" data-v="dry" aria-pressed="false">Late summer</button>
+              <button type="button" data-v="typical" aria-pressed="true">Typical</button>
+              <button type="button" data-v="spring" aria-pressed="false">Spring high</button>
+            </div>
+          </div>
+        </div>
+        <p class="print-only" id="pm-print"></p>
+        <div class="readout" aria-live="polite">
+          <div class="tile"><span class="k">Creek flow</span><span class="v" id="pm-q-stream">15<small>cfs</small></span><span class="s">about 30 sq mi drains to the site</span></div>
+          <div class="tile"><span class="k">Through wheel</span><span class="v" id="pm-q">12.0<small>cfs</small></span><span class="s" id="pm-q-s">gate-limited</span></div>
+          <div class="tile"><span class="k">Head</span><span class="v" id="pm-head-v">5.0<small>ft</small></span><span class="s" id="pm-eff">40% efficient wheel</span></div>
+          <div class="tile"><span class="k">Power</span><span class="v" id="pm-p">2.7<small>hp</small></span><span class="s" id="pm-rpm">wheel 9 rpm, stone 110 rpm</span></div>
+          <div class="tile"><span class="k">Corn meal</span><span class="v" id="pm-bph">1.8<small>bu/hr</small></span><span class="s">at about 1.5 hp per bushel per hour</span></div>
+          <div class="tile"><span class="k">Per working day</span><span class="v" id="pm-bpd">18<small>bu</small></span><span class="s" id="pm-hours">10 hours of grinding</span></div>
+        </div>
+        <div class="status" id="pm-status"><b>Water to spare.</b> The creek carries more than the wheel draws, and the rest spills over the dam.</div>
+        <div>
+          <div class="keyhead">Key</div>
+          <ol class="key" id="pm-key"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 2 -->
+  <section class="plate" id="sawmill" aria-labelledby="sm-h">
+    <div class="plate-head">
+      <div>
+        <div class="num">Plate 2 &middot; Steam saw mill, c. 1880</div>
+        <h2 id="sm-h">W. Ferrier, Steam Saw Mill</h2>
+      </div>
+    </div>
+    <p class="lede">The 1880 atlas prints &ldquo;W. Ferrier, Steam Saw Mill&rdquo; at the southeast end of Metz, and the 1880&ndash;81 gazetteer lists &ldquo;Ferrier Wm, saw mill.&rdquo; By 1882 William Reeks ran it. The mill and its steam power are on record. Everything drawn here is probable, sized to two other Steuben County steam mills rated at 3,000 and 4,000 board feet a day.</p>
+    <div class="plate-body">
+      <figure>
+        <div class="drawwrap">
+          <svg id="sm-svg" class="drawing" role="img" aria-labelledby="sm-svg-t"><title id="sm-svg-t">Isometric cutaway of a small steam saw mill: brick-set boiler and stack, slide-valve engine and flywheel, belt to a circular saw, log carriage, log deck, slab and sawdust piles.</title></svg>
+          <button class="motion" type="button" id="sm-motion" aria-pressed="false">Pause motion</button>
+        </div>
+        <figcaption>Cutaway from the southeast, roof boards removed. The engine and saw are drawn at about one-twentieth of their speed so the motion can be followed.</figcaption>
+      </figure>
+      <div class="panel">
+        <div class="controls" aria-label="Saw mill controls">
+          <div class="ctrl">
+            <label class="ctrl-label" for="sm-psi">Boiler pressure <output id="sm-psi-o" for="sm-psi">80 psi</output></label>
+            <input type="range" id="sm-psi" min="40" max="115" step="5" value="80">
+            <div class="hint">Small boilers of the 1870s and 80s usually worked at 60 to 100 psi.</div>
+          </div>
+          <div class="ctrl">
+            <label class="ctrl-label" for="sm-rpm">Saw speed <output id="sm-rpm-o" for="sm-rpm">650 rpm</output></label>
+            <input type="range" id="sm-rpm" min="400" max="900" step="10" value="650">
+            <div class="hint">A 54-in saw runs best near 9,000 to 10,000 ft per minute at the rim.</div>
+          </div>
+          <div class="ctrl" aria-hidden="true">
+            <svg id="sm-gauge" viewBox="0 0 120 70" width="150" height="88"></svg>
+          </div>
+        </div>
+        <p class="print-only" id="sm-print"></p>
+        <div class="readout" aria-live="polite">
+          <div class="tile"><span class="k">Engine power</span><span class="v" id="sm-bhp">19.5<small>hp</small></span><span class="s" id="sm-ihp">24.4 indicated hp</span></div>
+          <div class="tile"><span class="k">Engine speed</span><span class="v" id="sm-erpm">200<small>rpm</small></span><span class="s">8 x 12 in cylinder, belt 3.25 : 1</span></div>
+          <div class="tile"><span class="k">Saw rim speed</span><span class="v" id="sm-fpm">9,190<small>ft/min</small></span><span class="s" id="sm-sf">full cutting efficiency</span></div>
+          <div class="tile"><span class="k">Lumber per day</span><span class="v" id="sm-bf">2,930<small>bd ft</small></span><span class="s" id="sm-logs">about 15 logs, 10-hour day</span></div>
+          <div class="tile wide"><span class="k">Boiler water</span><span class="v" id="sm-gal">935<small>gal/day</small></span><span class="s">No stream at the plat site, so it probably had a well and pump</span></div>
+        </div>
+        <div class="status" id="sm-status"><b>Normal working.</b> Close to the Davis mill elsewhere in Steuben County, at 20 hp and 3,000 ft a day.</div>
+        <div>
+          <div class="keyhead">Key</div>
+          <ol class="key" id="sm-key"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 3 -->
+  <section class="plate" id="site" aria-labelledby="map-h">
+    <div class="plate-head">
+      <div>
+        <div class="num">Plate 3 &middot; Site map</div>
+        <h2 id="map-h">Metz, Fish Creek and the Ferrier Land</h2>
+      </div>
+    </div>
+    <p class="lede">The Pepper Mill stood &ldquo;one mile east of Metz,&rdquo; where Fish Creek crosses the York&ndash;Richland township line, today's E Metz Rd. The crossing falls inside the southeast corner of Sec. 32, the 62.5 acres W. Ferrier held in 1880. The 1880 atlas marks a grist mill there, and the 1885 history says a steam flouring mill &ldquo;now stands near its site.&rdquo;</p>
+    <div class="mapwrap">
+      <figure>
+        <div class="drawwrap"><svg id="map-svg" class="drawing map" role="img" aria-labelledby="map-t"><title id="map-t">Map of Metz and Fish Creek on the public land survey grid, showing the creek crossing at E Metz Rd, the Pepper Mill and steam flouring mill sites, the saw mill site in Metz, and Ferrier landholdings.</title></svg></div>
+        <figcaption>Creek, roads and section lines follow the survey. Parcel outlines are schematic.</figcaption>
+      </figure>
+      <div class="panel">
+        <figure>
+          <div class="inset-title">Metz plat, detail (schematic, after the 1880 atlas)</div>
+          <div class="drawwrap"><svg id="plat-svg" class="drawing map" role="img" aria-labelledby="plat-t"><title id="plat-t">Schematic of the Richland side of Metz: Main Street on the township line, Mill Street to the south, Ferrier's Addition between them, Barcalow's Addition, and the probable saw mill site at the southeast end.</title></svg></div>
+        </figure>
+        <ul class="maplegend" id="map-legend"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATE 4 -->
+  <section class="plate" id="timeline" aria-labelledby="tl-h">
+    <div class="plate-head">
+      <div>
+        <div class="num">Plate 4 &middot; Timeline</div>
+        <h2 id="tl-h">From the Pepper Mill to the Last Record, 1836&ndash;1885</h2>
+      </div>
+    </div>
+    <p class="lede">Three mills shared the crossing and the village over forty years. The record stops in 1885. No source reached online gives a closing date for the saw mill or the Shaffer flouring mill.</p>
+    <div class="timelinewrap"><svg id="tl-svg" class="spans" role="img" aria-labelledby="tl-t"><title id="tl-t">Operating spans: Pepper Mill 1844 to about 1856 or later; steam flouring mill at the crossing, built between 1856 and 1880 and recorded 1880 to 1885; steam saw mill recorded 1880 to 1885 under Ferrier then Reeks.</title></svg></div>
+    <div class="hint" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><span><span class="chip pepper"></span>Pepper Mill</span><span><span class="chip flour"></span>Steam flouring mill</span><span><span class="chip saw"></span>Steam saw mill</span><span><span class="chip fam"></span>Family and village</span></div>
+    <ol class="events" id="tl-events"></ol>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <h3>Method</h3>
+      <p>Water power = 62.4 &times; flow (cfs) &times; head (ft) &times; wheel efficiency &divide; 550. Creek flows scale the USGS gauges at Hamilton and near Artic to a 30 sq mi drainage area. Engine power = mean pressure (half of boiler pressure) &times; stroke &times; piston area &times; 2 &times; rpm &divide; 33,000, at 80% mechanical efficiency. Lumber output is calibrated to the Davis mill in Steuben County, at 20 hp and 3,000 ft a day.</p>
+    </div>
+    <div class="credit">Created by Spencer Ferrier · Built with Claude Code</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const C30 = Math.cos(Math.PI/6), S30 = 0.5;
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- isometric helpers (x right-front, y left-front, z up; feet) ---------- */
+function pr(x,y,z){ return [(x-y)*C30, (x+y)*S30 - z]; }
+function fmt(n){ return (Math.round(n*100)/100).toString(); }
+function ps(list){ return list.map(p=>{const q=pr(p[0],p[1],p[2]); return fmt(q[0])+","+fmt(q[1]);}).join(" "); }
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); if(attrs){for(const k in attrs) e.setAttribute(k, attrs[k]);} if(parent) parent.appendChild(e); return e; }
+function g(parent, cls){ return el("g", cls?{class:cls}:null, parent); }
+function poly(parent, list, cls){ return el("polygon",{points:ps(list), class:cls||""}, parent); }
+function pl(parent, list, cls){ return el("polyline",{points:ps(list), class:cls||""}, parent); }
+function ln(parent, a, b, cls, sw){ const p=pr(a[0],a[1],a[2]), q=pr(b[0],b[1],b[2]); const e=el("line",{x1:fmt(p[0]),y1:fmt(p[1]),x2:fmt(q[0]),y2:fmt(q[1]),class:cls||"thin"}, parent); if(sw) e.setAttribute("style","stroke-width:"+sw); return e; }
+function box(parent, x,y,z,w,d,h, cls){
+  const gg = g(parent, cls);
+  poly(gg, [[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], "top");
+  poly(gg, [[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], "xf");
+  poly(gg, [[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]], "yf");
+  return gg;
+}
+function ring(axis, c, r, n, a0){
+  n = n||28; a0=a0||0; const out=[];
+  for(let i=0;i<n;i++){ const t=a0+i/n*2*Math.PI, a=r*Math.cos(t), b=r*Math.sin(t);
+    if(axis==="x") out.push([c[0], c[1]+a, c[2]+b]);
+    else if(axis==="y") out.push([c[0]+a, c[1], c[2]+b]);
+    else out.push([c[0]+a, c[1]+b, c[2]]); }
+  return out;
+}
+function hull(pts){
+  const p = pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];
+  for(const q of p){ while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],q)<=0) lo.pop(); lo.push(q); }
+  for(let i=p.length-1;i>=0;i--){ const q=p[i]; while(up.length>=2&&cross(up[up.length-2],up[up.length-1],q)<=0) up.pop(); up.push(q); }
+  up.pop(); lo.pop(); return lo.concat(up);
+}
+function cyl(parent, axis, c, L, r, cls, n){
+  const c2 = axis==="x"?[c[0]+L,c[1],c[2]]: axis==="y"?[c[0],c[1]+L,c[2]]:[c[0],c[1],c[2]+L];
+  const A=ring(axis,c,r,n), B=ring(axis,c2,r,n);
+  const H=hull(A.concat(B).map(p=>pr(p[0],p[1],p[2])));
+  const gg=g(parent, cls);
+  el("polygon",{points:H.map(q=>fmt(q[0])+","+fmt(q[1])).join(" "), class:"body"}, gg);
+  poly(gg, B, "cap");
+  return gg;
+}
+function markerR(svg){
+  const vb=svg.viewBox && svg.viewBox.baseVal; const w=svg.getBoundingClientRect().width;
+  if(!vb || !vb.width || !w) return 1.3;
+  return 10.5*vb.width/w;
+}
+function marker(parent, p, n, prob, r){
+  r = r||1.3;
+  const q=pr(p[0],p[1],p[2]); const m=g(parent, "mk"+(prob?" prob":""));
+  el("circle",{cx:fmt(q[0]),cy:fmt(q[1]),r:fmt(r),style:"stroke-width:"+fmt(r*(prob?0.2:0.26))+(prob?";stroke-dasharray:"+fmt(r*0.38)+" "+fmt(r*0.26):"")}, m);
+  const t=el("text",{x:fmt(q[0]),y:fmt(q[1]+r*0.04),style:"font-size:"+fmt(r*1.3)+"px"}, m); t.textContent=n;
+  return m;
+}
+function setViewBox(svg, pts, pad){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const p of pts){ const q=pr(p[0],p[1],p[2]); x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]); }
+  svg.setAttribute("viewBox", [x0-pad, y0-pad, x1-x0+2*pad, y1-y0+2*pad].map(fmt).join(" "));
+}
+function fmtInt(n){ return Math.round(n).toLocaleString("en-US"); }
+function setV(id, val, unit){ const e=document.getElementById(id); e.innerHTML = val + (unit?"<small>"+unit+"</small>":""); }
+
+function segGroup(id, onChange){
+  const grp=document.getElementById(id);
+  grp.addEventListener("click", ev=>{ const b=ev.target.closest("button"); if(!b) return;
+    grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false")); onChange(b.dataset.v); });
+}
+function keyList(id, items){
+  const ol=document.getElementById(id); ol.innerHTML="";
+  items.forEach(it=>{ const li=document.createElement("li"); li.className=it.prob?"prob":""; li.dataset.k=it.n;
+    li.innerHTML='<span class="n">'+it.n+'</span><span>'+it.t+'</span>';
+    ol.appendChild(li); });
+}
+
+/* =====================================================================
+   PLATE 1: PEPPER MILL
+   ===================================================================== */
+const PM = { wheel:"breast", gate:0.86, head:5, season:"typical", running:!reduceMotion, theta:0, stoneA:0 };
+const FLOWS = { dry:3, typical:15, spring:55 };
+const WHEEL = {
+  breast:   { r:5.5, qmax:14, eff:h=>0.33+0.035*(h-3), label:"The likeliest. A low breast wheel suits 4 to 8 ft of fall." },
+  undershot:{ r:4.5, qmax:20, eff:h=>0.20, label:"Plausible. Cheapest to build, but a flat-board undershot wheel uses only about 20% of the water's power." },
+  tub:      { r:2.1, qmax:8,  eff:h=>0.18+0.12*(h-3)/5, label:"Unlikely here. A tub wheel needs about 8 ft or more of fall to spin the stone without gears." }
+};
+function pmCalc(){
+  const w=WHEEL[PM.wheel], H=PM.head, q=PM.gate*w.qmax, eff=w.eff(H);
+  const hp=62.4*q*H*eff/550;
+  let wrpm, srpm;
+  const load = PM.gate>0 ? (0.35+0.65*PM.gate) : 0;
+  if(PM.wheel==="tub"){ wrpm = 0.6*Math.sqrt(2*32.2*H)/(Math.PI*2*w.r)*60*load; srpm=wrpm; }
+  else { const v = PM.wheel==="breast" ? (5.2+0.3*H) : 0.4*Math.sqrt(2*32.2*H); wrpm = v/(2*Math.PI*w.r)*60*load; srpm = wrpm*12; }
+  const cap = 3.0*Math.min(srpm/140,1);
+  const bph = Math.max(0, Math.min(hp/1.5, cap));
+  const qs=FLOWS[PM.season];
+  let hours = 10;
+  if(q>qs && q>0) hours = Math.min(10, 24*qs/q);
+  return {q, qs, eff, hp, wrpm, srpm, bph, hours, bpd:bph*hours, stoneLimited: hp/1.5>cap+1e-9};
+}
+
+const pmSvg=document.getElementById("pm-svg");
+let pmL={};
+function pmGeom(){
+  const H=PM.head, zh=-0.4, zt=zh-H, w=WHEEL[PM.wheel];
+  const r=w.r;
+  let zc;
+  if(PM.wheel==="breast") zc = zt+0.3+r;
+  else if(PM.wheel==="undershot") zc = zt+0.25+r;
+  else zc = zt+1.0;
+  const yGate = PM.wheel==="tub" ? 4.2 : 10 - r - 0.7;
+  return {H, zh, zt, r, zc, yGate, zCreek: zt-0.5, wx0:20.95, wx1:24.25};
+}
+function buildPepper(){
+  pmSvg.querySelectorAll("g.scene").forEach(n=>n.remove());
+  const S=g(pmSvg,"scene"); const G=pmGeom(); pmL={G};
+  const {zh,zt,r,zc,yGate,zCreek,wx0,wx1}=G;
+  const tub = PM.wheel==="tub";
+
+  // ground behind the race
+  poly(S, [[-5,-16,0],[20.5,-16,0],[20.5,30,0],[-5,30,0]], "ground");
+  // building floor (puncheon) and gear pit
+  poly(S, [[0,0,0],[20,0,0],[20,20,0],[0,20,0]], "plank f");
+  for(let y=1.6;y<20;y+=1.6) ln(S,[0,y,0],[20,y,0],"thin",.04);
+  const pitZ = tub ? zt-0.3 : Math.min(zc-2.3,-1.2);
+  poly(S, [[10.6,6.6,0],[18.2,6.6,0],[18.2,13.6,0],[10.6,13.6,0]], "hole");
+  poly(S, [[10.6,6.6,pitZ],[10.6,13.6,pitZ],[10.6,13.6,0],[10.6,6.6,0]], "cutd");
+  poly(S, [[10.6,6.6,pitZ],[18.2,6.6,pitZ],[18.2,6.6,0],[10.6,6.6,0]], "cut");
+  poly(S, [[10.6,6.6,pitZ],[18.2,6.6,pitZ],[18.2,13.6,pitZ],[10.6,13.6,pitZ]], "hole");
+  if(tub){ // tail water under the mill
+    poly(S, [[10.6,6.6,zt],[18.2,6.6,zt],[18.2,13.6,zt],[10.6,13.6,zt]], "water");
+  }
+
+  // back walls (hewn logs)
+  box(S, -0.8,-0.8,0, 0.8,20.8,11, "wood");
+  for(let z=0.92; z<11; z+=0.92) ln(S,[0,-0.0,z],[0,20,z],"chink");
+  box(S, 0,-0.8,0, 20.8,0.8,11, "wood");
+  for(let z=0.92; z<11; z+=0.92) ln(S,[0,0,z],[20.8,0,z],"chink");
+  // back gable (boards) and roof framing
+  poly(S, [[0,0,11],[20.8,0,11],[10.4,0,16.6]], "wood-d f");
+  for(let x=2;x<20.8;x+=2){ const zt2 = 11 + 5.6*(1-Math.abs(x-10.4)/10.4); ln(S,[x,0,11],[x,0,zt2],"thin",.04); }
+  // loft
+  box(S, 0,0,8.3, 8.4,20,0.4, "wood");
+  for(let y=1.4;y<20;y+=1.4) ln(S,[0,y,8.7],[8.4,y,8.7],"thin",.035);
+  box(S, 1.2,2.2,8.7, 1.6,1.2,1.0, "earthb"); box(S, 1.4,4.0,8.7, 1.5,1.1,0.9, "earthb"); box(S, 3.2,2.6,8.7, 1.5,1.2,0.95, "earthb");
+  // bolting chest and reel along the back wall
+  box(S, 2.6,0.6,0, 7.6,2.6,1.7, "wood");
+  for(let x=3.4;x<10.2;x+=1.8){ ln(S,[x,0.8,1.7],[x,0.8,4.4],"thin",.12); ln(S,[x,3.0,1.7],[x,3.0,4.4],"thin",.12); }
+  cyl(S, "x", [3.0,1.9,3.1], 7.0, 1.0, "cyl-wood", 6);
+  ln(S,[3.0,1.9,3.1],[2.1,1.9,3.1],"thin",.16); ln(S,[2.1,1.9,3.1],[2.1,1.9,2.2],"thin",.16); ln(S,[2.1,1.9,2.2],[1.5,1.9,2.2],"thin",.2);
+  // grain sacks
+  box(S, 4.2,11.5,0, 1.6,1.2,1.4, "earthb"); box(S, 4.6,13.0,0, 1.6,1.2,1.3, "earthb");
+
+  // hurst frame: back posts
+  const posts=[[11,7],[17,7],[11,13],[17,13]];
+  box(S, 11-0.25, 7-0.25, pitZ, 0.5,0.5, 4.4-pitZ, "wood");
+  box(S, 17-0.25, 7-0.25, pitZ, 0.5,0.5, 4.4-pitZ, "wood");
+  box(S, 11-0.25, 13-0.25, pitZ, 0.5,0.5, 4.4-pitZ, "wood");
+  // gearing group (animated) or tub
+  pmL.gear = g(S,"gear");
+  // inside shaft
+  if(!tub){ cyl(S, "x", [13.6,10,zc], 6.4, 0.35, "cyl-wood", 10); }
+  pmL.gearAfter = g(S,"gearafter");
+  // front hurst post and top
+  box(S, 17-0.25, 13-0.25, pitZ, 0.5,0.5, 4.4-pitZ, "wood");
+  box(S, 10.75,6.75,3.9, 6.5,6.5,0.5, "wood");
+  // vat, stones, hopper
+  cyl(S, "z", [14,10,4.4], 0.75, 1.75, "cyl-wood", 30);
+  cyl(S, "z", [14,10,5.15], 0.45, 1.45, "cyl-stone", 30);
+  pmL.stone = g(S,"stone");
+  // spout and meal bin
+  box(S, 13.0,14.6,0, 2.4,1.8,1.5, "wood");
+  ln(S,[14,11.7,4.7],[14,15.4,1.6],"thin",.22);
+  // hopper on its horse
+  ln(S,[12.6,8.6,4.4],[13.2,9.2,7.2],"thin",.14); ln(S,[15.4,11.4,4.4],[14.8,10.8,7.2],"thin",.14);
+  ln(S,[12.6,11.4,4.4],[13.2,10.8,7.2],"thin",.14); ln(S,[15.4,8.6,4.4],[14.8,9.2,7.2],"thin",.14);
+  poly(S, [[13.0,9.0,7.6],[15.0,9.0,7.6],[14.35,9.65,6.4],[13.65,9.65,6.4]], "wood-d f");
+  poly(S, [[13.0,9.0,7.6],[13.0,11.0,7.6],[13.65,10.35,6.4],[13.65,9.65,6.4]], "wood-d f");
+  poly(S, [[15.0,9.0,7.6],[15.0,11.0,7.6],[14.35,10.35,6.4],[14.35,9.65,6.4]], "wood-m f");
+  poly(S, [[13.0,11.0,7.6],[15.0,11.0,7.6],[14.35,10.35,6.4],[13.65,10.35,6.4]], "wood-lt f");
+  poly(S, [[13.0,9.0,7.6],[15.0,9.0,7.6],[15.0,11.0,7.6],[13.0,11.0,7.6]], "cutd f");
+  ln(S,[14,10.3,6.4],[14,10.6,5.75],"thin",.18);
+
+  // ladder and tin pail
+  ln(S,[8.9,15.2,0],[8.6,15.2,8.7],"thin",.16); ln(S,[8.9,16.6,0],[8.6,16.6,8.7],"thin",.16);
+  for(let z=0.9; z<8.6; z+=0.9) ln(S,[8.9-0.035*z,15.2,z],[8.9-0.035*z,16.6,z],"thin",.1);
+  cyl(S, "z", [9.8,17.6,0], 0.75, 0.42, "cyl-tin", 18);
+  // roof framing (front slope rafters only) and ridge
+  ln(S,[10.4,0,16.6],[20.8,0,11],"thin",.16);
+  [0,8,20].forEach(y=>ln(S,[0,y,11],[10.4,y,16.6],"thin",.16));
+  ln(S,[10.4,0,16.6],[10.4,20.8,16.6],"thin",.26);
+  // back-slope clapboards over the first bay, weight poles
+  poly(S, [[0,0,11],[10.4,0,16.6],[10.4,8,16.6],[0,8,11]], "wood-lt f");
+  for(let i=1;i<6;i++){ const t=i/6; ln(S,[10.4*t,0,11+5.6*t],[10.4*t,8,11+5.6*t],"thin",.05); }
+  ln(S,[3.0,-0.3,12.6],[3.0,8.3,12.6],"thin",.22); ln(S,[7.4,-0.3,15.0],[7.4,8.3,15.0],"thin",.22);
+  // front wall stubs (cut)
+  box(S, 20,-0.8,0, 0.8,21.6,1.84, "wood"); ln(S,[20.8,-0.8,0.92],[20.8,20.8,0.92],"chink");
+  box(S, -0.8,20,0, 20.8,0.8,1.84, "wood"); ln(S,[-0.8,20.8,0.92],[20,20.8,0.92],"chink");
+
+  // race, wheel pit and tailrace (one channel west of the creek)
+  const xa=20.6, xb=24.7, raceFloor=zh-1.7, pitFloor=zt-0.7;
+  poly(S, [[xa,-16,0],[xb,-16,0],[xb,30,0],[xa,30,0]], "hole");
+  poly(S, [[xa,-16,raceFloor],[xa,yGate,raceFloor],[xa,yGate,0],[xa,-16,0]], "cutd");
+  poly(S, [[xa,yGate,pitFloor],[xa,30,pitFloor],[xa,30,0],[xa,yGate,0]], "cutd");
+  poly(S, [[xa,yGate,pitFloor],[xb,yGate,pitFloor],[xb,yGate,raceFloor],[xa,yGate,raceFloor]], "cut");
+  poly(S, [[xa,-16,zh],[xb,-16,zh],[xb,yGate,zh],[xa,yGate,zh]], "water");
+  pmL.flowA = pl(S, [[22.65,-15.5,zh],[22.65,yGate-0.4,zh]], "flow");
+  poly(S, [[xa,yGate,zt],[xb,yGate,zt],[xb,30,zt],[xa,30,zt]], "water");
+  pmL.flowB = pl(S, [[22.65,yGate+1.0,zt],[22.65,29.6,zt]], "flow");
+  // gate posts and gate
+  const gateLift = PM.gate*1.5;
+  box(S, xa-0.35, yGate-0.3, raceFloor, 0.35,0.3, 4.4, "wood");
+  pmL.gateBox = box(S, xa, yGate-0.25, raceFloor+gateLift, xb-xa, 0.25, 2.3, "wood");
+  ln(S,[xa+(xb-xa)/2, yGate-0.12, raceFloor+gateLift+2.3],[xa+(xb-xa)/2, yGate-0.12, raceFloor+4.4],"thin",.16);
+  box(S, xa-0.35, yGate-0.3, raceFloor+4.4, xb-xa+0.7, 0.3, 0.3, "wood");
+  box(S, xb, yGate-0.3, raceFloor, 0.35,0.3, 4.4, "wood");
+  // water sheet from the gate
+  pmL.wheel = g(S,"wheel");
+  pmL.sheet = g(S,"sheet");
+  // tub chute
+  if(tub){
+    const q=PM.gate;
+    if(q>0.01){ poly(S, [[xa+1.2,yGate,zh-0.2],[xa+3.2,yGate,zh-0.2],[18.2,9.2,zt+1.9],[18.2,10.8,zt+1.9]], "water-sheet"); }
+  }
+  // front ground, bank and creek; the bank in front of the wheel pit is cut away
+  const w0 = tub ? 30 : yGate-0.4, w1 = tub ? 30 : 16.8, zf = pitFloor;
+  poly(S, [[xb,-16,0],[29,-16,0],[29,w0,0],[xb,w0,0]], "ground");
+  if(!tub){
+    poly(S, [[xb,w0,zf],[29,w0,zf],[29,w1,zf],[xb,w1,zf]], "cutd");
+    poly(S, [[xb,w0,zf],[xb,w1,zf],[xb,w1,zt],[xb,w0,zt]], "water");
+    poly(S, [[xb,w0,zf],[29,w0,zf],[29,w0,0],[xb,w0,0]], "cut");
+    for(let z=zf+0.6; z<0; z+=0.6) ln(S,[xb,w0,z],[29,w0,z],"thin",.035);
+    poly(S, [[xb,w1,0],[29,w1,0],[29,30,0],[xb,30,0]], "ground");
+    poly(S, [[29,w0,zf],[29,w1,zf],[31.5,w1,zCreek],[31.5,w0,zCreek]], "cutd");
+  }
+  poly(S, [[29,-16,0],[29,w0,0],[31.5,w0,zCreek],[31.5,-16,zCreek]], "cutd");
+  if(!tub) poly(S, [[29,w1,0],[29,30,0],[31.5,30,zCreek],[31.5,w1,zCreek]], "cutd");
+  poly(S, [[31.5,-16,zCreek],[40,-16,zCreek],[40,30,zCreek],[31.5,30,zCreek]], "water");
+  pmL.flowC = [pl(S, [[34,-15,zCreek],[34,29,zCreek]], "flow"), pl(S,[[37,-14,zCreek],[37,29.5,zCreek]],"flow")];
+  // upstream label arrow
+  const up=pr(22.65,-16,0);
+  const t1=el("text",{x:fmt(up[0]+1.6),y:fmt(up[1]-4.6),"font-size":"1.5", fill:"var(--prob)", "font-style":"italic","text-anchor":"end"},S); t1.textContent="from the dam";
+  const t1b=el("text",{x:fmt(up[0]+1.6),y:fmt(up[1]-2.8),"font-size":"1.5", fill:"var(--prob)", "font-style":"italic","text-anchor":"end"},S); t1b.textContent="(probable)";
+  const ct=pr(34.2,24,zCreek); const t2=el("text",{x:fmt(ct[0]),y:fmt(ct[1]+2.6),"font-size":"1.7", fill:"var(--water-deep)", "font-style":"italic","text-anchor":"middle"},S); t2.textContent="Fish Creek";
+
+  pmL.marks = g(S,"marks");
+  drawPepperDynamic();
+  pmMarkers();
+}
+function drawPepperDynamic(){
+  const G=pmL.G, {zh,zt,r,zc,yGate,wx0,wx1}=G, th=PM.theta;
+  const tub = PM.wheel==="tub";
+  // gearing
+  const gg=pmL.gear; gg.innerHTML="";
+  const ga=pmL.gearAfter; ga.innerHTML="";
+  if(!tub){
+    const R=1.8, gx=14.2;
+    const rim=ring("x",[gx,10,zc],R,32);
+    poly(gg, rim, "wood-m f");
+    poly(gg, ring("x",[gx,10,zc],R-0.45,32), "wood-lt f");
+    for(let i=0;i<6;i++){ const a=th+i*Math.PI/3; ln(gg,[gx,10,zc],[gx,10+(R-0.45)*Math.cos(a),zc+(R-0.45)*Math.sin(a)],"thin",.18); }
+    for(let i=0;i<24;i++){ const a=th+i*Math.PI/12; const p1=[gx,10+R*Math.cos(a),zc+R*Math.sin(a)], p2=[gx-0.4,10+R*Math.cos(a),zc+R*Math.sin(a)]; ln(gg,p1,p2,"thin",.14); }
+    // lantern pinion and spindle
+    const pz=zc+R+0.05;
+    cyl(ga, "z", [13.55,10,pz-0.3], 0.8, 0.42, "cyl-wood", 12);
+    ln(ga,[13.55,10,pz+0.5],[13.55,10,5.1],"thin",.2);
+  } else {
+    // horizontal tub wheel under the stones
+    const zw=zc;
+    poly(gg, ring("z",[14,10,zw],2.1,30), "wood-m f");
+    for(let i=0;i<12;i++){ const a=th+i*Math.PI/6; const p1=[14+0.4*Math.cos(a),10+0.4*Math.sin(a),zw+0.02], p2=[14+2.05*Math.cos(a+0.3),10+2.05*Math.sin(a+0.3),zw+0.02]; ln(gg,p1,p2,"thin",.16); }
+    poly(gg, ring("z",[14,10,zw],0.45,14), "wood-d f");
+    ln(ga,[14,10,zw],[14,10,5.1],"thin",.22);
+  }
+  // stone furrow marks
+  const sg=pmL.stone; sg.innerHTML="";
+  const zs=5.6;
+  poly(sg, ring("z",[14,10,zs],0.32,12), "hole");
+  for(let i=0;i<4;i++){ const a=PM.stoneA+i*Math.PI/2; ln(sg,[14+0.4*Math.cos(a),10+0.4*Math.sin(a),zs],[14+1.35*Math.cos(a+0.5),10+1.35*Math.sin(a+0.5),zs],"thin",.08); }
+  // wheel
+  const wg=pmL.wheel; wg.innerHTML="";
+  const sh=pmL.sheet; sh.innerHTML="";
+  const open=PM.gate;
+  if(!tub){
+    const N = PM.wheel==="breast"?24:16, rin = PM.wheel==="breast"? r-0.95 : r-1.3;
+    // outside shaft
+    cyl(wg, "x", [20.0,10,zc], 5.0, 0.38, "cyl-wood", 10);
+    pl(wg, ring("x",[wx0,10,zc],r,48).concat([ring("x",[wx0,10,zc],r,48)[0]]), "ln");
+    for(let i=0;i<8;i++){ const a=th+i*Math.PI/4; ln(wg,[wx0,10,zc],[wx0,10+rin*Math.cos(a),zc+rin*Math.sin(a)],"thin",.16); }
+    // paddles / buckets
+    const pads=[];
+    for(let i=0;i<N;i++){ const a=th+i*2*Math.PI/N, c=Math.cos(a), s=Math.sin(a);
+      const a2 = PM.wheel==="breast" ? a+0.16 : a;
+      pads.push({a, depth: (wx0+wx1)/2 + 10 + r*c, pts:[[wx0,10+rin*c,zc+rin*s],[wx0,10+r*Math.cos(a2),zc+r*Math.sin(a2)],[wx1,10+r*Math.cos(a2),zc+r*Math.sin(a2)],[wx1,10+rin*c,zc+rin*s]]}); }
+    pads.sort((p,q)=>p.depth-q.depth);
+    for(const p of pads) poly(wg, p.pts, "wood-lt f");
+    poly(wg, ring("x",[wx1,10,zc],r,48), "wood-m f").setAttribute("style","fill-opacity:0");
+    pl(wg, ring("x",[wx1,10,zc],r,48).concat([ring("x",[wx1,10,zc],r,48)[0]]), "ln").setAttribute("style","stroke:var(--wood-dk);stroke-width:.36");
+    pl(wg, ring("x",[wx1,10,zc],rin,40).concat([ring("x",[wx1,10,zc],rin,40)[0]]), "ln").setAttribute("style","stroke:var(--wood-dk);stroke-width:.26");
+    for(let i=0;i<8;i++){ const a=th+i*Math.PI/4; ln(wg,[wx1,10,zc],[wx1,10+rin*Math.cos(a),zc+rin*Math.sin(a)],"thin",.22).setAttribute("style","stroke:var(--wood-dk);stroke-width:.24"); }
+    cyl(wg, "x", [wx1-0.1,10,zc], 0.5, 0.7, "cyl-wood", 12);
+    // water onto the wheel
+    if(open>0.01){
+      const thick = 0.15+0.75*open;
+      if(PM.wheel==="breast"){
+        let s0=(zh-0.3-zc)/r; s0=Math.max(-0.98,Math.min(0.98,s0));
+        const a0=Math.PI-Math.asin(s0), a1=1.5*Math.PI;
+        const outer=[],inner=[]; const n=16;
+        for(let i=0;i<=n;i++){ const a=a0+(a1-a0)*i/n; outer.push([wx1+0.02,10+(r+0.15)*Math.cos(a),zc+(r+0.15)*Math.sin(a)]); inner.push([wx1+0.02,10+(r-thick)*Math.cos(a),zc+(r-thick)*Math.sin(a)]); }
+        poly(sh, [[wx1+0.02,yGate,zh-0.3+0.15],[wx1+0.02,yGate,zh-0.3-thick]].concat(inner).concat(outer.reverse()), "water-sheet");
+      } else {
+        poly(wg, [[wx0,yGate,zh-1.0],[wx1,yGate,zh-1.0],[wx1,10,zt+0.35+thick*0.4],[wx0,10,zt+0.35+thick*0.4]], "water-sheet");
+      }
+    }
+  }
+}
+function pmMarkers(){
+  const G=pmL.G, m=pmL.marks; m.innerHTML="";
+  const {zh,zt,r,zc,yGate,wx1}=G, tub=PM.wheel==="tub";
+  const items=[
+    {n:1, p:[0,5,9.4], prob:false},
+    {n:2, p:[14,11.5,5.4], prob:false},
+    {n:3, p:[14,9,7.9], prob:true},
+    {n:4, p:[6.5,1.9,4.5], prob:false},
+    {n:5, p:[9.8,17.6,1.6], prob:false},
+    {n:6, p: tub?[14,12.4,zc]:[wx1,10+r*0.72,zc+r*0.72], prob:true},
+    {n:7, p:[24.7,yGate-0.2,zh+4.3], prob:true},
+    {n:8, p:[22.65,-8,zh+0.4], prob:true},
+    {n:9, p:[14.2,7.8,zc-0.6], prob:true, hide:tub},
+    {n:10, p:[22.65,26,zt+0.4], prob:true},
+    {n:11, p:[4,12,9.6], prob:true},
+    {n:12, p:[5,4,14.6], prob:true},
+    {n:13, p:[35.5,8,zt-0.5], prob:false}
+  ];
+  const R=markerR(pmSvg);
+  items.forEach(it=>{ if(!it.hide) marker(m, it.p, it.n, it.prob, R); });
+  const li = document.querySelector('#pm-key li[data-k="9"]'); if(li) li.hidden = tub;
+}
+keyList("pm-key", [
+  {n:1, t:"Hewn-log walls, about 20 ft square", prob:false},
+  {n:2, t:"One run of stones, \"rudely made,\" about 30 to 36 in, probably from local glacial boulders", prob:false},
+  {n:3, t:"Hopper, shoe and horse frame over the runner stone", prob:true},
+  {n:4, t:"Bolting reel turned by hand", prob:false},
+  {n:5, t:"Tin pail, the mill's only elevator", prob:false},
+  {n:6, t:"Water wheel (see wheel type)", prob:true},
+  {n:7, t:"Sluice gate at the end of the race", prob:true},
+  {n:8, t:"Headrace from a low dam upstream, west of the creek", prob:true},
+  {n:9, t:"Pit wheel and lantern pinion, about 12 : 1", prob:true},
+  {n:10, t:"Tailrace back to Fish Creek", prob:true},
+  {n:11, t:"Grain loft and ladder", prob:true},
+  {n:12, t:"Riven clapboard roof held by weight poles", prob:true},
+  {n:13, t:"Fish Creek, about 0.95 mi east of the Metz corner", prob:false}
+]);
+setViewBox(pmSvg, [[-1.5,-16,0],[37,-16,-9],[37,30,-9.5],[-3,30,0],[-1,-1,17.5],[10.4,0,17],[22,-16,4],[0,30,12]], 0.8);
+
+function pmUpdate(rebuild){
+  const c=pmCalc();
+  document.getElementById("pm-gate-o").textContent = Math.round(PM.gate*100)+"% open";
+  document.getElementById("pm-head-o").textContent = PM.head.toFixed(1)+" ft";
+  document.getElementById("pm-wheel-hint").textContent = WHEEL[PM.wheel].label;
+  setV("pm-q-stream", fmtInt(c.qs), "cfs");
+  setV("pm-q", c.q.toFixed(1), "cfs");
+  document.getElementById("pm-q-s").textContent = c.q>c.qs ? "more than the creek supplies" : "set by the gate";
+  setV("pm-head-v", PM.head.toFixed(1), "ft");
+  document.getElementById("pm-eff").textContent = Math.round(c.eff*100)+"% efficient "+(PM.wheel==="tub"?"tub":PM.wheel)+" wheel";
+  setV("pm-p", c.hp.toFixed(1), "hp");
+  document.getElementById("pm-rpm").textContent = PM.wheel==="tub" ? ("wheel and stone "+Math.round(c.srpm)+" rpm, no gears") : ("wheel "+Math.round(c.wrpm)+" rpm, stone "+Math.round(c.srpm)+" rpm");
+  setV("pm-bph", c.bph.toFixed(1), "bu/hr");
+  setV("pm-bpd", fmtInt(c.bpd), "bu");
+  document.getElementById("pm-hours").textContent = PM.gate<0.01 ? "no grinding" : (c.hours>=9.95 ? "10 hours of grinding" : ("about "+Math.round(c.hours)+" hours of grinding on stored water"));
+  const st=document.getElementById("pm-status");
+  if(PM.gate<0.01){ st.className="status warn"; st.innerHTML="<b>Gate closed.</b> The pond fills and the stones stand still."; }
+  else if(c.srpm<100){ st.className="status warn"; st.innerHTML="<b>Stone turning too slowly.</b> At "+Math.round(c.srpm)+" rpm a small stone crushes more than it grinds. Output is limited by speed, not water."; }
+  else if(c.q>c.qs && c.hours<9.95){ st.className="status warn"; st.innerHTML="<b>Drawing down the pond.</b> The wheel takes "+c.q.toFixed(1)+" cfs while the creek brings "+c.qs+", so the miller grinds about "+Math.round(c.hours)+" hours and lets the pond refill."; }
+  else if(c.q>c.qs){ st.className="status"; st.innerHTML="<b>Pond carries the day.</b> The wheel takes a little more than the creek brings; the pond covers a 10-hour day and refills overnight."; }
+  else if(c.stoneLimited){ st.className="status"; st.innerHTML="<b>Stone-limited.</b> More power than one small pair of stones can use."; }
+  else { st.className="status"; st.innerHTML="<b>Water to spare.</b> The creek carries more than the wheel draws, and the rest spills over the dam."; }
+  // flow animation speeds
+  const dur = c.q>0.05 ? Math.max(0.6, 4.5 - c.q*0.18) : 0;
+  [pmL.flowA, pmL.flowB].concat(pmL.flowC||[]).forEach((f,i)=>{ if(!f) return; if(!PM.running||dur===0||reduceMotion){ f.style.animation="none"; } else { const d = i>=2 ? Math.max(0.8, 5 - c.qs*0.05) : dur; f.style.animation="flow "+d.toFixed(2)+"s linear infinite"; } });
+  const sn={dry:"late-summer",typical:"typical",spring:"spring-high"}[PM.season];
+  document.getElementById("pm-print").textContent="Shown: "+(PM.wheel==="tub"?"tub":PM.wheel)+" wheel, gate "+Math.round(PM.gate*100)+"% open, "+PM.head.toFixed(1)+" ft head, "+sn+" flow.";
+  pmL.calc=c;
+}
+
+/* =====================================================================
+   PLATE 2: STEAM SAW MILL
+   ===================================================================== */
+const SM = { psi:80, rpm:650, running:!reduceMotion, ang:0, sawA:0, carT:0 };
+const ENG = { bore:8, stroke:1.0, mep:0.5, mech:0.8, belt:3.25, sawD:54, k:150 };
+function smCalc(){
+  const area=Math.PI/4*ENG.bore*ENG.bore, n=SM.rpm/ENG.belt;
+  const ihp=(ENG.mep*SM.psi)*ENG.stroke*area*2*n/33000, bhp=ihp*ENG.mech;
+  const fpm=Math.PI*ENG.sawD/12*SM.rpm;
+  let sf; if(fpm<5500) sf=0.45; else if(fpm<8500) sf=0.55+0.45*(fpm-5500)/3000; else if(fpm<=10500) sf=1; else sf=Math.max(0.6,1-0.4*(fpm-10500)/1500);
+  const bf=bhp*ENG.k*sf;
+  return {n, ihp, bhp, fpm, sf, bf, logs:bf/196, gal:ihp*10*32/8.34};
+}
+const smSvg=document.getElementById("sm-svg");
+let smL={};
+function buildSaw(){
+  smSvg.querySelectorAll("g.scene").forEach(n=>n.remove());
+  const S=g(smSvg,"scene"); smL={};
+  poly(S, [[-6,-1,0],[35,-1,0],[35,74,0],[-6,74,0]], "ground");
+  // stack (behind) and guy wires
+  cyl(S, "z", [5,1.0,3.2], 30, 0.8, "cyl-iron", 18);
+  smL.smoke = g(S,"smokeg");
+  ln(S,[5,1,29],[-5.5,-1,0],"rope"); ln(S,[5,1,29],[16,-1.2,0],"rope"); ln(S,[5,1,29],[5,14,0],"rope");
+  // well and pump
+  box(S, -4.6,11,0, 2.2,2.2,1.4, "stoneb");
+  box(S, -3.8,11.8,1.4, 0.6,0.6,2.6, "wood"); ln(S,[-3.5,12.1,3.7],[-1.8,12.1,4.4],"thin",.18);
+  ln(S,[-2.4,12.1,1.0],[2.2,12.1,1.0],"thin",.22);
+  // posts (back row) and plates
+  const ys=[0,16,32,48,64];
+  ys.forEach(y=>box(S, -0.3,y-0.3,0, 0.6,0.6,12, "wood"));
+  ln(S,[0,0,12],[0,64,12],"thin",.3); ln(S,[0,0,12],[26,0,12],"thin",.3);
+  ys.forEach(y=>{ ln(S,[0,y,12],[13,y,18],"thin",.2); ln(S,[13,y,18],[26,y,12],"thin",.2); });
+  ln(S,[13,0,18],[13,64,18],"thin",.3);
+  // roof boards on the far bay only
+  poly(S, [[0,48,12],[13,48,18],[13,64,18],[0,64,12]], "wood-lt f");
+  for(let i=1;i<8;i++){ const t=i/8; ln(S,[13*t,48,12+6*t],[13*t,64,12+6*t],"thin",.05); }
+  // boiler in brick setting
+  box(S, 2,2,0, 6,16,3.2, "brick");
+  for(let z=0.8; z<3.2; z+=0.8) ln(S,[2,18,z],[8,18,z],"thin",.04);
+  cyl(S, "y", [5,2.2,4.3], 15.8, 2.1, "cyl-iron", 30);
+  for(let y=5;y<18;y+=3.2) pl(S, ring("y",[5,y,4.3],2.12,24).filter(p=>p[0]>=5-0.01||p[2]>=4.3).slice(0,13), "thin");
+  box(S, 3.0,18,0.6, 1.4,0.12,1.2, "iron"); box(S, 5.6,18,0.6, 1.4,0.12,1.2, "iron");
+  smL.fire = [poly(S, [[3.15,18.13,0.75],[4.25,18.13,0.75],[4.25,18.13,1.65],[3.15,18.13,1.65]], ""), poly(S, [[5.75,18.13,0.75],[6.85,18.13,0.75],[6.85,18.13,1.65],[5.75,18.13,1.65]], "")];
+  smL.fire.forEach(f=>f.setAttribute("style","fill:var(--lane-saw);opacity:.85"));
+  cyl(S, "z", [5,9,6.2], 1.1, 0.6, "cyl-iron", 16);
+  // steam pipe to engine
+  pl(S, [[5,9,7.3],[5,9,8.2],[10.9,9,8.2],[10.9,9.2,4.4]], "ln").setAttribute("style","stroke:var(--iron);stroke-width:.32;fill:none");
+  // slab pile at the firing end
+  for(let k=0;k<5;k++) box(S, 1.0+(k%2)*0.3, 20.5, k*0.35, 6.0, 3.6, 0.32, "wood");
+  // engine bed, cylinder, guides
+  box(S, 9.6,8,0, 3,11,2.6, "wood");
+  cyl(S, "y", [11.1,8.6,3.4], 2.6, 0.78, "cyl-iron", 18);
+  box(S, 10.3,9.0,4.1, 1.6,1.8,0.6, "iron");
+  ln(S,[10.7,11.2,3.85],[10.7,15.4,3.85],"thin",.12); ln(S,[11.5,11.2,3.85],[11.5,15.4,3.85],"thin",.12);
+  ln(S,[10.7,11.2,2.95],[10.7,15.4,2.95],"thin",.12); ln(S,[11.5,11.2,2.95],[11.5,15.4,2.95],"thin",.12);
+  smL.engine = g(S,"engine");
+  // saw deck and track
+  box(S, 16,4,0, 10,60,3.0, "wood");
+  for(let y=6;y<64;y+=4) ln(S,[16,y,3.0],[26,y,3.0],"thin",.04);
+  ln(S,[20.2,4,3.05],[20.2,64,3.05],"thin",.22); ln(S,[23.8,4,3.05],[23.8,64,3.05],"thin",.22);
+  // saw arbor housing
+  box(S, 16.6,28.2,3.0, 2.0,3.6,0.6, "iron");
+  smL.dyn = g(S,"dyn");
+  // log deck outside
+  ln(S,[26,24,3.0],[34,24,0],"thin",.3); ln(S,[26,40,3.0],[34,40,0],"thin",.3);
+  cyl(S, "y", [27.8,23,3.2], 17, 1.0, "cyl-wood", 16);
+  cyl(S, "y", [30.4,22.6,2.2], 17, 1.1, "cyl-wood", 16);
+  cyl(S, "y", [33.0,23.4,1.15], 16, 0.95, "cyl-wood", 16);
+  // front posts
+  ys.forEach(y=>box(S, 25.7,y-0.3,0, 0.6,0.6,12, "wood"));
+  ln(S,[26,0,12],[26,64,12],"thin",.3); ln(S,[0,64,12],[26,64,12],"thin",.3);
+  // lumber stack and sawdust pile at the front
+  for(let k=0;k<6;k++){ box(S, 3,57+0.0,k*0.55, 9,6,0.3, "wood"); if(k<5){ ln(S,[3,58,k*0.55+0.42],[12,58,k*0.55+0.42],"thin",.14); ln(S,[3,62,k*0.55+0.42],[12,62,k*0.55+0.42],"thin",.14);} }
+  { const base=ring("z",[20,70.2,0],3.4,24), apex=[20,70.2,3.0]; const H2=hull(base.concat([apex]).map(p=>pr(p[0],p[1],p[2])));
+    el("polygon",{points:H2.map(q=>fmt(q[0])+","+fmt(q[1])).join(" "),class:"wood-lt f"},S);
+    ln(S,apex,[20+3.4*Math.cos(0.8),70.2+3.4*Math.sin(0.8),0],"thin",.05); }
+  ln(S,[19.5,64,2.4],[19.8,69.6,2.6],"thin",.3);
+  smL.marks = g(S,"marks");
+  drawSawDynamic();
+  smMarkers();
+}
+function drawSawDynamic(){
+  const e=smL.engine; e.innerHTML="";
+  const a=SM.ang;
+  // crankshaft, crank, rod, crosshead
+  const cs=[0,17,3.4];
+  cyl(e, "x", [9.2,17,3.4], 6.4, 0.3, "cyl-iron", 10);
+  const cx=11.1, crankR=0.55;
+  const pin=[cx,17+crankR*Math.cos(a),3.4+crankR*Math.sin(a)];
+  const xh=[cx, 17 - 2.6 + crankR*Math.cos(a)*0.9 - 0.4, 3.4];
+  box(e, cx-0.35, xh[1]-0.35, 3.05, 0.7,0.7,0.7, "iron");
+  ln(e,[cx,xh[1],3.4],pin,"thin",.22).setAttribute("style","stroke:var(--iron);stroke-width:.26");
+  ln(e,[cx,11.2,3.4],[cx,xh[1]-0.35,3.4],"thin",.16);
+  // flywheel (x-plane at 9.6)
+  const fw=[9.0,17,3.4], R=3.0;
+  pl(e, ring("x",fw,R,40).concat([ring("x",fw,R,40)[0]]), "ln").setAttribute("style","stroke:var(--iron);stroke-width:.5;fill:none");
+  for(let i=0;i<6;i++){ const t=a+i*Math.PI/3; ln(e,fw,[9.0,17+R*Math.cos(t),3.4+R*Math.sin(t)],"thin",.2).setAttribute("style","stroke:var(--iron);stroke-width:.2"); }
+  // drive pulley and belt to saw arbor
+  const pp=[15.1,17,3.4], Rp=1.6, sp=[15.1,30,4.2], Rs=0.6;
+  pl(e, ring("x",pp,Rp,32).concat([ring("x",pp,Rp,32)[0]]), "ln").setAttribute("style","stroke:var(--iron);stroke-width:.4;fill:none");
+  ln(e,[15.1,17,3.4],[15.1,17+Rp*Math.cos(a*0.5),3.4+Rp*Math.sin(a*0.5)],"thin",.14);
+  ln(e,[15.1,17,3.4+Rp],[15.1,30,4.2+Rs],"thin",.2).setAttribute("style","stroke:var(--wood-dk);stroke-width:.22");
+  ln(e,[15.1,17,3.4-Rp],[15.1,30,4.2-Rs],"thin",.2).setAttribute("style","stroke:var(--wood-dk);stroke-width:.22");
+  // arbor
+  cyl(e, "x", [14.6,30,4.2], 5.0, 0.22, "cyl-iron", 8);
+  // saw, carriage and log
+  const d=smL.dyn; d.innerHTML="";
+  // carriage position (cutting stroke toward low y, then gig back)
+  const T=SM.carT % 1, phase = T<0.75 ? T/0.75 : 1-(T-0.75)/0.25;
+  const cy = 32 - 26*phase;
+  box(d, 19.8, cy, 3.05, 4.4, 24, 0.7, "wood");
+  for(let k=0;k<3;k++) box(d, 20.0, cy+4+k*6.5, 3.75, 1.2, 0.9, 1.1, "iron");
+  // log on the carriage (cut portion lighter)
+  cyl(d, "y", [19.9, cy+3.4, 4.7], 16, 0.9, "cyl-wood", 16);
+  // saw blade (y-z plane at x=19.0), only above deck
+  const sc=[19.0,30,4.2], Rb=2.25, pts=[];
+  for(let i=0;i<=60;i++){ const t=i/60*2*Math.PI; const z=sc[2]+Rb*Math.sin(t); if(z>=3.05) pts.push([sc[0],sc[1]+Rb*Math.cos(t),z]); }
+  if(pts.length>2){ poly(d, pts, "cyl-tin").setAttribute("style","fill:var(--stone-lt);stroke:var(--ink);stroke-width:.16"); }
+  for(let i=0;i<40;i++){ const t=SM.sawA+i/40*2*Math.PI; const z=sc[2]+Rb*Math.sin(t); if(z<3.1) continue; ln(d,[sc[0],sc[1]+Rb*Math.cos(t),z],[sc[0],sc[1]+(Rb+0.18)*Math.cos(t+0.05),z+0.18*Math.sin(t+0.05)],"thin",.08); }
+  ln(d,[sc[0],sc[1],sc[2]],[sc[0],sc[1]+1.2*Math.cos(SM.sawA),sc[2]+Math.max(-1.1,1.2*Math.sin(SM.sawA))],"thin",.1);
+  // smoke
+  const sm=smL.smoke; sm.innerHTML="";
+  const c=smL.calc||smCalc();
+  const puffs = 5;
+  for(let i=0;i<puffs;i++){ const t=((SM.ang/(2*Math.PI))*0.12 + i/puffs)%1; const p=pr(5+t*4, 1-t*3, 33.4+t*5.5); el("circle",{cx:fmt(p[0]),cy:fmt(p[1]),r:fmt(0.7+t*(1.4+SM.psi/80)), class:"smoke", style:"opacity:"+fmt(0.55*(1-t)*(0.4+SM.psi/120))}, sm); }
+}
+function smMarkers(){
+  const m=smL.marks; m.innerHTML="";
+  const R=markerR(smSvg);
+  [[1,[5,15,6.7]],[2,[5,1,24]],[3,[11.1,8.6,5.6]],[4,[15.1,23.5,5.0]],[5,[19,30,7.2]],[6,[24.2,48,4.2]],[7,[31,30,4.3]],[8,[4,24,2.2]],[9,[20,71,4.3]],[10,[-3.5,12,5.4]],[11,[25.9,32,10.5]],[12,[12,60,3.6]]]
+    .forEach(([n,p])=>marker(m,p,n,true,R));
+}
+keyList("sm-key", [
+  {n:1, t:"Return-tubular boiler set in brick, fired with slabs", prob:true},
+  {n:2, t:"Sheet-iron stack, 30 to 40 ft, guyed with wire", prob:true},
+  {n:3, t:"Slide-valve engine, about 8 x 12 in, with flywheel", prob:true},
+  {n:4, t:"Leather drive belt to the saw arbor", prob:true},
+  {n:5, t:"54-in circular saw", prob:true},
+  {n:6, t:"Log carriage with head blocks on a track", prob:true},
+  {n:7, t:"Log deck (skidway)", prob:true},
+  {n:8, t:"Slab pile, fuel for the boiler", prob:true},
+  {n:9, t:"Sawdust pile", prob:true},
+  {n:10, t:"Well and pump for boiler water", prob:true},
+  {n:11, t:"Open timber-frame shed, about 26 x 64 ft", prob:true},
+  {n:12, t:"Lumber stacked to dry", prob:true}
+]);
+setViewBox(smSvg, [[-6,-1,0],[35,-1,0],[35,74,0],[-6,74,0],[5,1,39.5],[13,0,18],[26,64,12]], 0.8);
+
+function gauge(psi){
+  const s=document.getElementById("sm-gauge"); s.innerHTML="";
+  const cx=60, cy=62, R=48;
+  const ang=v=>Math.PI*(1 - v/150);
+  const arc=(v0,v1,cls,stroke)=>{ const a0=ang(v0),a1=ang(v1); const p0=[cx+R*Math.cos(a0),cy-R*Math.sin(a0)], p1=[cx+R*Math.cos(a1),cy-R*Math.sin(a1)];
+    el("path",{d:"M"+fmt(p0[0])+" "+fmt(p0[1])+" A"+R+" "+R+" 0 0 1 "+fmt(p1[0])+" "+fmt(p1[1]), fill:"none", style:"stroke:"+stroke+";stroke-width:7"}, s); };
+  arc(0,60,"","var(--rule)"); arc(60,100,"","var(--ok)"); arc(100,150,"","var(--warn)");
+  for(let v=0; v<=150; v+=50){ const a=ang(v); el("line",{x1:fmt(cx+(R-10)*Math.cos(a)),y1:fmt(cy-(R-10)*Math.sin(a)),x2:fmt(cx+(R-4)*Math.cos(a)),y2:fmt(cy-(R-4)*Math.sin(a)),style:"stroke:var(--ink);stroke-width:1.2"},s);
+    const t=el("text",{x:fmt(cx+(R-18)*Math.cos(a)),y:fmt(cy-(R-18)*Math.sin(a)+3),"text-anchor":"middle",style:"fill:var(--ink-2);font-size:8px;font-family:var(--f-label)"},s); t.textContent=v; }
+  const a=ang(psi);
+  el("line",{x1:cx,y1:cy,x2:fmt(cx+(R-6)*Math.cos(a)),y2:fmt(cy-(R-6)*Math.sin(a)),style:"stroke:var(--ink);stroke-width:2.2;stroke-linecap:round"},s);
+  el("circle",{cx:cx,cy:cy,r:3.5,style:"fill:var(--ink)"},s);
+  const t=el("text",{x:cx-15,y:cy+4,"text-anchor":"middle",style:"fill:var(--ink-2);font-size:7.5px;font-family:var(--f-label);letter-spacing:.1em"},s); t.textContent="PSI";
+}
+function smUpdate(){
+  const c=smCalc(); smL.calc=c;
+  document.getElementById("sm-psi-o").textContent = SM.psi+" psi";
+  document.getElementById("sm-rpm-o").textContent = SM.rpm+" rpm";
+  setV("sm-bhp", c.bhp.toFixed(1), "hp");
+  document.getElementById("sm-ihp").textContent = c.ihp.toFixed(1)+" indicated hp";
+  setV("sm-erpm", fmtInt(c.n), "rpm");
+  setV("sm-fpm", fmtInt(Math.round(c.fpm/10)*10), "ft/min");
+  document.getElementById("sm-sf").textContent = c.sf>=0.999 ? "full cutting efficiency" : (Math.round(c.sf*100)+"% cutting efficiency");
+  setV("sm-bf", fmtInt(Math.round(c.bf/10)*10), "bd ft");
+  document.getElementById("sm-logs").textContent = "about "+Math.round(c.logs)+" logs, 10-hour day";
+  setV("sm-gal", fmtInt(Math.round(c.gal/5)*5), "gal/day");
+  const st=document.getElementById("sm-status");
+  if(SM.psi>100){ st.className="status warn"; st.innerHTML="<b>Above working pressure.</b> Small boilers of the day usually carried a safety valve set near 100 psi. Boiler explosions killed sawmill crews every year."; }
+  else if(c.fpm>11000){ st.className="status warn"; st.innerHTML="<b>Saw overspeed.</b> At "+fmtInt(Math.round(c.fpm/10)*10)+" ft/min a circular saw heats and wobbles in the cut."; }
+  else if(c.fpm<7000){ st.className="status warn"; st.innerHTML="<b>Saw too slow.</b> A slow circular saw loses its stiffness and wanders in the cut, so the sawyer must feed slowly."; }
+  else if(SM.psi<55){ st.className="status warn"; st.innerHTML="<b>Low steam.</b> The engine stalls in a big log. Fire up the boiler."; }
+  else { st.className="status"; st.innerHTML="<b>Normal working.</b> Close to the Davis mill elsewhere in Steuben County, at 20 hp and 3,000 ft a day."; }
+  gauge(SM.psi);
+  document.getElementById("sm-print").textContent="Shown: boiler at "+SM.psi+" psi, saw at "+SM.rpm+" rpm.";
+}
+
+/* =====================================================================
+   PLATE 3: SITE MAP
+   ===================================================================== */
+const LON0=-84.849, LAT0=41.6365, KX=5173, KY=6905;
+function mp(lon,lat){ return [(lon-LON0)*KX, (LAT0-lat)*KY]; }
+function mpath(list){ return list.map((p,i)=>{const q=mp(p[0],p[1]); return (i?"L":"M")+fmt(q[0])+" "+fmt(q[1]);}).join(" "); }
+const CREEK=[[-84.81911,41.63285],[-84.81946,41.63196],[-84.81957,41.63136],[-84.81982,41.63045],[-84.82006,41.63009],[-84.82003,41.62984],[-84.82003,41.62943],[-84.82011,41.62902],[-84.82018,41.62873],[-84.82029,41.6282],[-84.82047,41.62713],[-84.82062,41.62644],[-84.82095,41.62603],[-84.82138,41.62541],[-84.82173,41.62501],[-84.82179,41.6248],[-84.82159,41.62445],[-84.82151,41.62397],[-84.82156,41.62383],[-84.82115,41.62288],[-84.82096,41.62221],[-84.82125,41.62206],[-84.82177,41.62064],[-84.82194,41.61992],[-84.82194,41.61948],[-84.8221,41.61906],[-84.82232,41.61866],[-84.82218,41.6183],[-84.82147,41.6183],[-84.82125,41.61791],[-84.82155,41.61776],[-84.82119,41.61721],[-84.82081,41.6168],[-84.82046,41.61658],[-84.82018,41.6164],[-84.81967,41.61628],[-84.81943,41.61604],[-84.8199,41.61551],[-84.82013,41.61514],[-84.82026,41.61476],[-84.8202,41.61437],[-84.82029,41.61424],[-84.82182,41.61203],[-84.82207,41.61169],[-84.82194,41.61159],[-84.82103,41.61135],[-84.82036,41.61119],[-84.8202,41.61088],[-84.82002,41.61042],[-84.81965,41.61014],[-84.81915,41.60992],[-84.8186,41.60954],[-84.81811,41.6096],[-84.81764,41.60994],[-84.81703,41.61027],[-84.81665,41.61013],[-84.81647,41.60987],[-84.81583,41.60989],[-84.81496,41.60978],[-84.81474,41.60953],[-84.81379,41.60924],[-84.81373,41.60967],[-84.81336,41.60948],[-84.81267,41.60928],[-84.81312,41.60899],[-84.81259,41.60864],[-84.81175,41.60816],[-84.81106,41.60767],[-84.81078,41.6074],[-84.81013,41.60679],[-84.81024,41.60621],[-84.81003,41.60552],[-84.81081,41.60512],[-84.8117,41.60536],[-84.8122,41.60509],[-84.81309,41.60521],[-84.81324,41.6049],[-84.81315,41.60449],[-84.81385,41.60442],[-84.81467,41.60423],[-84.81473,41.6037],[-84.81547,41.60381],[-84.81597,41.60335],[-84.816,41.60279],[-84.81644,41.60256],[-84.81673,41.60212],[-84.81593,41.60205],[-84.81587,41.60149],[-84.81631,41.60122],[-84.81629,41.60075],[-84.8159,41.60028],[-84.81598,41.59989],[-84.81576,41.59888],[-84.81552,41.59835],[-84.81607,41.5981],[-84.81652,41.59862],[-84.81732,41.59834],[-84.81741,41.59795],[-84.81729,41.59756],[-84.81762,41.59717],[-84.8172,41.59654],[-84.81651,41.59612],[-84.81658,41.59578]];
+const WBRANCH=[[-84.8259,41.63284],[-84.82534,41.63219],[-84.82533,41.6314],[-84.82527,41.63086],[-84.82519,41.62976],[-84.82523,41.62896],[-84.82507,41.62815],[-84.82503,41.62717],[-84.82468,41.6267],[-84.82415,41.62629],[-84.82372,41.62592],[-84.82303,41.62555],[-84.82236,41.6251],[-84.82179,41.6248]];
+const SECS={ // [lon,lat] corners
+ "28":[[-84.80582,41.63088],[-84.8191,41.63066],[-84.81957,41.64533],[-84.80583,41.64559]],
+ "29":[[-84.8191,41.63066],[-84.83845,41.63019],[-84.83885,41.64481],[-84.81957,41.64533]],
+ "30":[[-84.83845,41.63019],[-84.85777,41.62985],[-84.85806,41.64432],[-84.83885,41.64481]],
+ "31":[[-84.83806,41.61574],[-84.85753,41.61534],[-84.85777,41.62985],[-84.83845,41.63019]],
+ "32":[[-84.81879,41.61613],[-84.83806,41.61574],[-84.83845,41.63019],[-84.8191,41.63066]],
+ "33":[[-84.80577,41.61643],[-84.81879,41.61613],[-84.8191,41.63066],[-84.80582,41.63088]],
+ "4":[[-84.80568,41.60307],[-84.81828,41.60287],[-84.81879,41.61613],[-84.80577,41.61643]],
+ "5":[[-84.81828,41.60287],[-84.83762,41.60253],[-84.83806,41.61574],[-84.81879,41.61613]],
+ "6":[[-84.83762,41.60253],[-84.857,41.6023],[-84.85753,41.61534],[-84.83806,41.61574]],
+ "7":[[-84.83718,41.58802],[-84.85653,41.58769],[-84.857,41.6023],[-84.83762,41.60253]],
+ "8":[[-84.81769,41.58834],[-84.83718,41.58802],[-84.83762,41.60253],[-84.81828,41.60287]],
+ "9":[[-84.80546,41.58845],[-84.81769,41.58834],[-84.81828,41.60287],[-84.80568,41.60307]]
+};
+const ROADS={
+  metz:[[-84.849,41.61545],[-84.84226,41.61557],[-84.83806,41.61567],[-84.8323,41.61578],[-84.82756,41.61588],[-84.82207,41.61595],[-84.82111,41.6158],[-84.81977,41.61554],[-84.81771,41.61519],[-84.81501,41.61473],[-84.81226,41.61425],[-84.80948,41.61378],[-84.80569,41.61314]],
+  s800:[[-84.83615,41.5950],[-84.83745,41.59705],[-84.83765,41.60242],[-84.83804,41.61566],[-84.83823,41.62285],[-84.83844,41.63017],[-84.8385,41.6365]],
+  s850:[[-84.8273,41.5950],[-84.82750,41.60266],[-84.82759,41.61599],[-84.82760,41.62122],[-84.82666,41.62869],[-84.82702,41.63038]],
+  s935:[[-84.81379,41.61452],[-84.81383,41.61613],[-84.81393,41.61971],[-84.81307,41.62272],[-84.81290,41.62513],[-84.81296,41.62849],[-84.81299,41.63024],[-84.81294,41.6365]],
+  us20:[[-84.849,41.62995],[-84.84386,41.63008],[-84.83844,41.63017],[-84.8287,41.63038],[-84.82188,41.63051],[-84.81525,41.63067],[-84.81222,41.63078],[-84.80797,41.63122],[-84.8045,41.6316]]
+};
+function buildMap(){
+  const s=document.getElementById("map-svg"); s.innerHTML='<title id="map-t">'+document.getElementById("map-t").textContent+'</title>';
+  const W=(-84.8040-LON0)*KX, Hh=(LAT0-41.5950)*KY;
+  s.setAttribute("viewBox","0 0 "+fmt(W)+" "+fmt(Hh));
+  const defs=el("defs",null,s);
+  const pat=el("pattern",{id:"hatch",width:"3",height:"3",patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("line",{x1:"0",y1:"0",x2:"0",y2:"3",style:"stroke:var(--hatch);stroke-width:.9;opacity:.75"},pat);
+  const pat2=el("pattern",{id:"hatch-soft",width:"4",height:"4",patternUnits:"userSpaceOnUse",patternTransform:"rotate(-45)"},defs);
+  el("line",{x1:"0",y1:"0",x2:"0",y2:"4",style:"stroke:var(--hatch);stroke-width:.5;opacity:.6"},pat2);
+  const cp=el("clipPath",{id:"mapclip"},defs); el("rect",{x:0,y:0,width:fmt(W),height:fmt(Hh)},cp);
+  el("rect",{x:0,y:0,width:fmt(W),height:fmt(Hh),style:"fill:var(--paper)"},s);
+  const G=el("g",{"clip-path":"url(#mapclip)"},s);
+  // Ohio side tint
+  const ohX=mp(-84.8058,41.6)[0];
+  el("rect",{x:fmt(ohX),y:0,width:fmt(W-ohX),height:fmt(Hh),style:"fill:var(--panel)"},G);
+  // parcels
+  const c32=SECS["32"][0]; // SE corner of Sec 32
+  const side=0.3125/51.73, sideLat=0.3125/69.05;
+  el("polygon",{points:[[c32[0],c32[1]],[c32[0]-side,c32[1]-0.00008],[c32[0]-side,c32[1]+sideLat],[c32[0],c32[1]+sideLat]].map(p=>mp(p[0],p[1]).map(fmt).join(",")).join(" "), class:"parcel"},G);
+  el("polygon",{points:SECS["33"].map(p=>mp(p[0],p[1]).map(fmt).join(",")).join(" "), class:"parcel-soft"},G);
+  // village
+  const v0=mp(-84.8410,41.6188), v1=mp(-84.8338,41.6130);
+  el("rect",{x:fmt(v0[0]),y:fmt(v0[1]),width:fmt(v1[0]-v0[0]),height:fmt(v1[1]-v0[1]),class:"village",rx:"1.5"},G);
+  // sections
+  for(const k in SECS){ const P=SECS[k]; el("polygon",{points:P.map(p=>mp(p[0],p[1]).map(fmt).join(",")).join(" "),class:"sec"},G);
+    const cx=P.reduce((a,p)=>a+p[0],0)/4, cy=P.reduce((a,p)=>a+p[1],0)/4; const q=mp(cx,cy);
+    const t=el("text",{x:fmt(Math.max(7,Math.min(W-14,q[0]))),y:fmt(Math.max(9,Math.min(Hh-5,q[1]+2))),class:"secno","text-anchor":"middle"},G); t.textContent=k; }
+  // roads
+  for(const k in ROADS){ el("path",{d:mpath(ROADS[k]),class:"road"},G); }
+  // creek
+  el("path",{d:mpath(WBRANCH),class:"creek",style:"stroke-width:1.1"},G);
+  el("path",{d:mpath(CREEK),class:"creek"},G);
+  // LiDAR channel (schematic)
+  el("path",{d:mpath([[-84.82262,41.6196],[-84.8226,41.6187],[-84.82245,41.6176],[-84.8221,41.6168]]),class:"lidar"},G);
+  // state line
+  el("path",{d:mpath([[-84.8058,41.6365],[-84.80577,41.61643],[-84.80568,41.60307],[-84.80546,41.58845]]),class:"state"},s);
+  // sites
+  const cr=mp(-84.8197,41.6161);
+  el("circle",{cx:fmt(cr[0]-1.2),cy:fmt(cr[1]-2.4),r:"6.2",class:"site-prob"},s);
+  el("rect",{x:fmt(cr[0]+0.8),y:fmt(cr[1]+0.6),width:"3.2",height:"3.2",class:"site-doc"},s);
+  const sw=mp(-84.8353,41.6141);
+  el("circle",{cx:fmt(sw[0]),cy:fmt(sw[1]),r:"3.6",class:"site-prob"},s);
+  el("circle",{cx:fmt(sw[0]),cy:fmt(sw[1]),r:"1.1",style:"fill:var(--prob)"},s);
+  const dv=mp(-84.8288,41.6163);
+  el("circle",{cx:fmt(dv[0]),cy:fmt(dv[1]),r:"2.2",class:"site-prob"},s);
+  // labels (paper halo keeps them legible over lines and hatching)
+  const T=(x,y,str,cls,anchor,extra)=>{ const a=Object.assign({x:fmt(x),y:fmt(y),class:cls,"text-anchor":anchor||"start"},extra||{}); const t=el("text",a,s); t.textContent=str; return t; };
+  T(cr[0]+8.5,cr[1]-9.5,"Pepper Mill, 1844","site-lbl"); T(cr[0]+8.5,cr[1]-4.6,"probable spot, within a few","site-sub"); T(cr[0]+8.5,cr[1]-0.2,"hundred feet of the crossing","site-sub");
+  T(cr[0]+5,cr[1]+19,"Steam flouring mill","site-lbl"); T(cr[0]+5,cr[1]+23.8,"\u201cGrist Mill\u201d on the 1880 atlas;","site-sub"); T(cr[0]+5,cr[1]+28.2,"Shaffer & Shinower, 1880\u201381","site-sub");
+  T(sw[0]-2,sw[1]+11,"Steam saw mill","site-lbl","middle"); T(sw[0]-2,sw[1]+15.6,"W. Ferrier, by 1880","site-sub","middle");
+  T(dv[0],dv[1]-9.2,"David Ferrier","site-sub","middle"); T(dv[0],dv[1]-4.8,"farm, 1849","site-sub","middle");
+  const mz=mp(-84.8374,41.6181); T(mz[0],mz[1],"METZ","twp","middle",{style:"fill:var(--ink)"});
+  T(6,14,"YORK TWP.  T37N R15E","twp");
+  T(6,186,"RICHLAND TWP.  T36N R15E","twp");
+  const oh=mp(-84.8051,41.5990); T(oh[0]+1,oh[1],"OHIO","twp","start",{transform:"rotate(-90 "+fmt(oh[0]+3)+" "+fmt(oh[1])+")"});
+  T(4,137.5,"township line","road-lbl"); T(4,151.5,"E Metz Rd","road-lbl");
+  const ul=mp(-84.8478,41.6305); T(ul[0],ul[1]-2.2,"US 20","road-lbl");
+  const sl=mp(-84.8390,41.6060); T(sl[0],sl[1],"S 800 E","road-lbl","end",{transform:"rotate(-90 "+fmt(sl[0])+" "+fmt(sl[1])+")"});
+  const fc=mp(-84.8150,41.6045); T(fc[0]+3,fc[1],"Fish Creek","creek-lbl");
+  const wb=mp(-84.8262,41.6324); T(wb[0]-2.5,wb[1],"West Branch","creek-lbl","end");
+  T(122,104.5,"W. Ferrier 62.5 ac","parcel-lbl","end");
+  const p286=mp(-84.8123,41.6262); T(p286[0],p286[1],"W. Ferrier 286 ac","parcel-lbl","middle"); T(p286[0],p286[1]+5,"within Sec. 33","site-sub","middle",{style:"fill:var(--hatch)"});
+  T(116,203,"W. Ferrier, 32 ac and 123 ac","parcel-lbl"); T(116,208,"south of the road (1880 atlas);","site-sub","start",{style:"fill:var(--hatch)"}); T(116,212.6,"parcels not yet located","site-sub","start",{style:"fill:var(--hatch)"});
+  T(133.5,121,"LiDAR channel","site-sub","end",{style:"fill:var(--prob)"}); T(133.5,125.6,"race or pit drain?","site-sub","end",{style:"fill:var(--prob)"});
+  // north arrow and scale
+  const na=[W-14, 18];
+  el("path",{d:"M"+na[0]+" "+(na[1]-9)+" L"+(na[0]+3.2)+" "+(na[1]+3)+" L"+na[0]+" "+(na[1]+0.8)+" L"+(na[0]-3.2)+" "+(na[1]+3)+" Z",style:"fill:var(--ink)"},s);
+  T(na[0],na[1]-11,"N","twp","middle",{style:"font-size:6px;fill:var(--ink)"});
+  const sbx=8, sby=Hh-9, half=0.5*100;
+  el("rect",{x:sbx,y:sby,width:fmt(half/2),height:"2",style:"fill:var(--ink)"},s);
+  el("rect",{x:fmt(sbx+half/2),y:sby,width:fmt(half/2),height:"2",style:"fill:var(--paper);stroke:var(--ink);stroke-width:.4"},s);
+  T(sbx,sby-2,"0","road-lbl","middle"); T(sbx+half,sby-2,"½ mile","road-lbl","middle");
+}
+function buildPlat(){
+  const s=document.getElementById("plat-svg"); s.innerHTML='<title id="plat-t">'+document.getElementById("plat-t").textContent+'</title>';
+  const L0=-84.8402, L1=-84.8318, A0=41.6178, A1=41.6122, kx=50000, ky=50000*69.05/51.73;
+  const q=(lon,lat)=>[(lon-L0)*kx, (A0-lat)*ky];
+  const W=q(L1,A1)[0], H=q(L1,A1)[1];
+  s.setAttribute("viewBox","0 0 "+fmt(W)+" "+fmt(H));
+  const defs=el("defs",null,s);
+  const pat=el("pattern",{id:"hatch2",width:"6",height:"6",patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("line",{x1:"0",y1:"0",x2:"0",y2:"6",style:"stroke:var(--hatch);stroke-width:1.4;opacity:.7"},pat);
+  el("rect",{x:0,y:0,width:fmt(W),height:fmt(H),style:"fill:var(--paper)"},s);
+  const R=(a,b,c,d,style)=>{ const p=q(a,b), r=q(c,d); return el("rect",{x:fmt(p[0]),y:fmt(p[1]),width:fmt(r[0]-p[0]),height:fmt(r[1]-p[1]),style},s); };
+  const line=(pts,style)=>el("path",{d:pts.map((p,i)=>{const z=q(p[0],p[1]);return (i?"L":"M")+fmt(z[0])+" "+fmt(z[1]);}).join(" "),style},s);
+  const T=(lon,lat,str,style,anchor)=>{ const z=q(lon,lat); const t=el("text",{x:fmt(z[0]),y:fmt(z[1]),style:"font-family:var(--f-label);"+style,"text-anchor":anchor||"start"},s); t.textContent=str; return t; };
+  // additions
+  R(-84.83790,41.61560,-84.83610,41.61478,"fill:url(#hatch2);stroke:var(--hatch);stroke-width:1.2");
+  R(-84.83790,41.61462,-84.83630,41.61370,"fill:var(--panel);stroke:var(--prob);stroke-width:1.2;stroke-dasharray:5 3");
+  // section lines
+  line([[-84.8402,41.61572],[-84.8318,41.61589]],"stroke:var(--sec-line);stroke-width:1;stroke-dasharray:6 3;fill:none");
+  line([[-84.83806,41.6178],[-84.83806,41.6122]],"stroke:var(--sec-line);stroke-width:1;stroke-dasharray:6 3;fill:none");
+  // streets
+  const st="fill:none;stroke:var(--road);stroke-width:5;stroke-linecap:round";
+  line([[-84.8402,41.61562],[-84.83806,41.61567],[-84.8323,41.61578],[-84.8318,41.61579]],st);
+  line([[-84.83804,41.6178],[-84.83804,41.61566],[-84.83796,41.6122]],st);
+  line([[-84.83800,41.61469],[-84.83601,41.61474]],st);
+  line([[-84.83601,41.61474],[-84.83300,41.61478]],"fill:none;stroke:var(--road);stroke-width:3;stroke-dasharray:6 4");
+  line([[-84.83690,41.61471],[-84.83698,41.61568]],"fill:none;stroke:var(--road);stroke-width:2.5");
+  line([[-84.83628,41.61571],[-84.83621,41.6164],[-84.83658,41.61666],[-84.83754,41.61668]],"fill:none;stroke:var(--road);stroke-width:2.5");
+  // creek? none here. saw mill site
+  const smc=q(-84.83525,41.61405);
+  el("circle",{cx:fmt(smc[0]),cy:fmt(smc[1]),r:"22",style:"fill:none;stroke:var(--prob);stroke-width:1.6;stroke-dasharray:5 3"},s);
+  el("rect",{x:fmt(smc[0]-9),y:fmt(smc[1]-5),width:"18",height:"10",style:"fill:var(--prob);opacity:.85"},s);
+  // labels
+  T(-84.8335,41.61605,"Main St. (E Metz Rd)","font-size:11px;fill:var(--ink-2)","middle");
+  T(-84.8399,41.61545,"township line","font-size:9.5px;fill:var(--ink-3)");
+  T(-84.83585,41.61455,"Mill St. (prob. E 207 S)","font-size:10px;fill:var(--ink-2)");
+  T(-84.8374,41.61530,"Ferrier's","font-size:11px;fill:var(--ink);font-weight:600","middle");
+  T(-84.8374,41.61508,"Addition","font-size:11px;fill:var(--ink);font-weight:600","middle");
+  T(-84.83710,41.61425,"Barcalow's","font-size:10.5px;fill:var(--ink-2)","middle");
+  T(-84.83710,41.61405,"Addition","font-size:10.5px;fill:var(--ink-2)","middle");
+  T(-84.83710,41.61385,"(placement probable)","font-size:9px;fill:var(--prob)","middle");
+  T(-84.83525,41.61350,"Steam saw mill","font-size:11px;fill:var(--ink);font-weight:600","middle");
+  T(-84.83525,41.61330,"probable site","font-size:9.5px;fill:var(--prob)","middle");
+  T(-84.8399,41.6172,"YORK","font-size:9.5px;letter-spacing:.14em;fill:var(--ink-3)");
+  T(-84.8399,41.6127,"RICHLAND","font-size:9.5px;letter-spacing:.14em;fill:var(--ink-3)");
+  T(-84.83835,41.6175,"S 800 E","font-size:9.5px;fill:var(--ink-2)","end");
+  // scale 500 ft
+  const ftPerUnit = 51.73*5280/kx;
+  const len=500/ftPerUnit; const x0=W-len-12, y0=H-12;
+  el("rect",{x:fmt(x0),y:fmt(y0),width:fmt(len),height:"3",style:"fill:var(--ink)"},s);
+  const t1=el("text",{x:fmt(x0+len/2),y:fmt(y0-4),"text-anchor":"middle",style:"font-family:var(--f-label);font-size:9.5px;fill:var(--ink-2)"},s); t1.textContent="500 ft";
+}
+function mapLegend(){
+  const ul=document.getElementById("map-legend");
+  const sw=(svg)=>'<svg width="28" height="14" viewBox="0 0 28 14" aria-hidden="true">'+svg+'</svg>';
+  const rows=[
+    [sw('<rect x="9" y="2" width="10" height="10" style="fill:var(--ink)"/>'), 'Mill site drawn in the 1880 atlas'],
+    [sw('<circle cx="14" cy="7" r="6" style="fill:none;stroke:var(--prob);stroke-width:1.6;stroke-dasharray:3 2"/>'), 'Probable location'],
+    [sw('<rect x="2" y="2" width="24" height="10" style="fill:url(#hatch);stroke:var(--hatch)"/>'), 'Ferrier land on the 1880 atlas; outlines schematic'],
+    [sw('<line x1="2" y1="7" x2="26" y2="7" style="stroke:var(--water);stroke-width:3"/>'), 'Fish Creek and West Branch'],
+    [sw('<line x1="2" y1="7" x2="26" y2="7" style="stroke:var(--prob);stroke-width:2;stroke-dasharray:3 2"/>'), 'Straight channel seen in LiDAR, approximate'],
+    [sw('<line x1="2" y1="7" x2="26" y2="7" style="stroke:var(--road);stroke-width:2.6"/>'), 'Roads today; E Metz Rd follows the township line'],
+    [sw('<rect x="2" y="2" width="24" height="10" style="fill:none;stroke:var(--sec-line);stroke-width:1.2"/>'), 'Survey sections, 1 mile square (Sec. 33 and 4 are cut short by the Ohio line)']
+  ];
+  ul.innerHTML=rows.map(r=>'<li>'+r[0]+'<span>'+r[1]+'</span></li>').join("");
+}
+
+/* =====================================================================
+   PLATE 4: TIMELINE
+   ===================================================================== */
+function buildTimeline(){
+  const s=document.getElementById("tl-svg"); s.innerHTML='<title id="tl-t">'+document.getElementById("tl-t").textContent+'</title>';
+  const W=1100, H=250, x0=190, x1=W-24, Y0=1838, Y1=1893;
+  s.setAttribute("viewBox","0 0 "+W+" "+H);
+  const X=y=>x0+(y-Y0)/(Y1-Y0)*(x1-x0);
+  for(let y=1840;y<=1890;y+=10){ el("line",{x1:X(y),y1:14,x2:X(y),y2:H-30,class:"grid"},s); const t=el("text",{x:X(y),y:H-10,class:"axis-t"},s); t.textContent=y; }
+  const defs=el("defs",null,s);
+  const txt=(x,y,str,anchor,style)=>{ const t=el("text",{x:fmt(x),y:fmt(y),"text-anchor":anchor||"start",style:"font-family:var(--f-label);font-size:12px;fill:var(--ink-2);"+(style||"")},s); t.textContent=str; return t; };
+  const lanes=[
+    {y:44, name:"Pepper Mill", sub:"water grist mill on Fish Creek", col:"var(--lane-pepper)", segs:[[1844,1856,"doc"],[1856,1860,"prob"]],
+      notes:[[1844,"1844: built by the Ferriers","start"],[1860.6,"runs \u201ctwelve years or more\u201d","start",1]]},
+    {y:112, name:"Steam flouring mill", sub:"at the creek crossing", col:"var(--lane-flour)", segs:[[1856,1880,"prob"],[1880,1885,"doc"],[1885,1892,"fade"]],
+      notes:[[1868,"built by 1880; year unknown","middle",1],[1885,"Shaffer & Shinower, then J. B. Shaffer","end"]]},
+    {y:180, name:"Steam saw mill", sub:"W. Ferrier, on the Metz plat", col:"var(--lane-saw)", segs:[[1872,1880,"prob"],[1880,1885,"doc"],[1885,1892,"fade"]],
+      notes:[[1876,"start unknown","middle",1],[1885,"W. Ferrier, then William Reeks (1882)","end"]]}
+  ];
+  lanes.forEach((L,i)=>{
+    const t=el("text",{x:10,y:L.y-2,class:"lane-lbl"},s); t.textContent=L.name;
+    const t2=el("text",{x:10,y:L.y+14,class:"lane-sub"},s); t2.textContent=L.sub;
+    L.segs.forEach(([a,b,k])=>{
+      if(k==="doc") el("rect",{x:X(a),y:L.y-9,width:X(b)-X(a)-2,height:18,rx:3,style:"fill:"+L.col},s);
+      else if(k==="prob") el("rect",{x:X(a)+1,y:L.y-8,width:X(b)-X(a)-3,height:16,rx:3,style:"fill:none;stroke:"+L.col+";stroke-width:2;stroke-dasharray:6 4"},s);
+      else { const gid="fade"+i; const lg=el("linearGradient",{id:gid,x1:"0",x2:"1",y1:"0",y2:"0"},defs); el("stop",{offset:"0",style:"stop-color:"+L.col+";stop-opacity:.5"},lg); el("stop",{offset:"1",style:"stop-color:"+L.col+";stop-opacity:0"},lg);
+        el("rect",{x:X(a),y:L.y-9,width:X(b)-X(a),height:18,rx:3,style:"fill:url(#"+gid+")"},s); }
+    });
+    L.notes.forEach(([yr,str,anc,prob])=>{ const yy = prob ? L.y+4 : (i===0 ? L.y-14 : L.y+28); txt(X(yr),yy,str,anc,prob?"fill:var(--prob)":""); });
+  });
+  txt(W-6,H-34,"no record found after 1885","end","font-style:italic");
+}
+function buildEvents(){
+  const ev=[
+    [1836,"fam","Fayette Barron builds the first cabin on the Metz site; Richard Peters makes York Township's first land entry.",0],
+    [1844,"pepper","Andrew and Catherine Ferrier settle in York Twp. The Pepper Mill is built on Fish Creek, credited to Andrew in most accounts and to David in one.",0],
+    [1846,"fam","George Peters builds York Township's first steam saw mill, on Sec. 4.",0],
+    [1849,"fam","David Ferrier's family moves from Williams Co., Ohio, to a farm half a mile east of Metz. David opens a small store.",0],
+    [1854,"fam","David Ferrier dies, June 27.",0],
+    [1855,"fam","The York side of Metz, surveyed in August 1854, is platted. The Richland side, Ferrier's Addition, follows \"a little later.\"",0],
+    ["c. 1856","pepper","The Pepper Mill stops, after \"twelve years or more.\"",1],
+    ["1856–80","flour","A steam flouring mill is built \"near its site.\" Year unknown.",1],
+    [1872,"fam","William Ferrier retires from business. He moves to Angola in 1875.",0],
+    [1880,"saw","The atlas prints \"W. Ferrier, Steam Saw Mill\" on the Metz plat and \"Grist Mill\" at the creek crossing.",0],
+    ["1880–81","flour","Gazetteer: Shaffer & Shinower, flour mill; Ferrier Wm, saw mill.",0],
+    ["1882–83","saw","Gazetteer: William Reeks, saw mill; J. B. Shaffer, flour mill.",0],
+    [1885,"flour","County history: J. B. Shaffer, flouring mill; William \"Keek\" (Reeks), saw-mill. The last record found.",0]
+  ];
+  document.getElementById("tl-events").innerHTML = ev.map(([y,l,t,p])=>'<li><span class="yr">'+y+'</span><span><span class="chip '+l+'"></span>'+t+'</span></li>').join("");
+}
+
+/* ---------- wiring ---------- */
+segGroup("pm-wheel", v=>{ PM.wheel=v; buildPepper(); pmUpdate(); });
+segGroup("pm-season", v=>{ PM.season=v; pmUpdate(); });
+document.getElementById("pm-gate").addEventListener("input", e=>{ PM.gate=+e.target.value/100; buildPepper(); pmUpdate(); });
+document.getElementById("pm-head").addEventListener("input", e=>{ PM.head=+e.target.value; buildPepper(); pmUpdate(); });
+document.getElementById("sm-psi").addEventListener("input", e=>{ SM.psi=+e.target.value; smUpdate(); });
+document.getElementById("sm-rpm").addEventListener("input", e=>{ SM.rpm=+e.target.value; smUpdate(); });
+function motionBtn(id, obj, after){
+  const b=document.getElementById(id);
+  const sync=()=>{ b.textContent = obj.running ? "Pause motion" : "Play motion"; b.setAttribute("aria-pressed", obj.running?"false":"true"); };
+  b.addEventListener("click", ()=>{ obj.running=!obj.running; sync(); after(); }); sync();
+}
+motionBtn("pm-motion", PM, ()=>pmUpdate());
+motionBtn("sm-motion", SM, ()=>{});
+
+buildPepper(); pmUpdate();
+buildSaw(); smUpdate();
+buildMap(); buildPlat(); mapLegend(); buildTimeline(); buildEvents();
+
+const land=()=>{ const t=location.hash.length>1 && document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); };
+land(); addEventListener("load", land);
+
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now;
+  if(PM.running && pmL.calc){
+    const c=pmL.calc;
+    PM.theta += (c.wrpm/60)*2*Math.PI*dt;
+    PM.stoneA += (c.srpm/60)*2*Math.PI*dt*0.25;
+    drawPepperDynamic();
+  }
+  if(SM.running && smL.calc){
+    const c=smL.calc;
+    SM.ang += (c.n/60)*2*Math.PI*dt*0.05;
+    SM.sawA += (SM.rpm/60)*2*Math.PI*dt*0.02;
+    SM.carT += dt*(c.bf/3000)/9;
+    drawSawDynamic();
+  }
+  requestAnimationFrame(tick);
+}
+if(!reduceMotion) requestAnimationFrame(tick);
+if(window.ResizeObserver){ let rt; const ro=new ResizeObserver(()=>{ clearTimeout(rt); rt=setTimeout(()=>{ pmMarkers(); smMarkers(); },120); }); ro.observe(pmSvg); ro.observe(smSvg); }
+})();
+</script>
+</body>
+</html>
