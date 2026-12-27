@@ -4,6 +4,7 @@
 // From the postcard, the 1952 front and air photographs, and the cover of Metz School Memoirs (src/lib/school-shape.js): wings, parapets, shields, raised centre, window bands, belt course,
 // skylights, vents, chimney, flagpole, and the gym's banks of windows. Footprints and the gym's eave and ridge are measured on
 // today's buildings (2017 laser survey). Rooms, desks, court and bleachers are probable (not found).
+// The gym's stage: Mohawk yearbook, 1952 to 1953, band photograph, and two people who stood on it.
 // Wording lives in src/cases/metz/text/<version>.json; facts in src/cases/metz/case.json.
 import { loadCase, fill } from './lib/text.js';
 import { SCH, FRONT, SIDE, wingTop, centerTop, shield, roofArc as arc } from './lib/school-shape.js';
@@ -140,8 +141,30 @@ async function main() {
     // the floor, boards laid the long way
     poly(G, [[X0, Y0, F0], [X1, Y0, F0], [X1, Y1, F0], [X0, Y1, F0]], 'plank f');
     for (let x = X0 + 2; x < X1; x += 2) ln(G, [x, Y0, F0], [x, Y1, F0], 'thin', 0.03);
-    // court, 74 by 42 ft, with the narrow keyhole lanes of the time
-    const CX = XM, CY = (Y0 + Y1) / 2, HL = 37, HW = 21, zf = F0 + 0.02;
+    // the stage across the east end, behind one basket: its place from the 1953 yearbook's band photograph and two people who
+    // stood on it, its opening scaled from the photograph, its depth (18 ft) a guess
+    const ST = Y0 + 18, SF = F0 + 3.6, O0 = XM - 16, O1 = XM + 16, OT = 16.4;
+    const flat = (pts, fill, cls = 'f') => poly(G, pts, cls).setAttribute('style', 'fill:' + fill);
+    const onS = (x0, x1, z0, z1, d = 0) => [[x0, ST + d, z0], [x1, ST + d, z0], [x1, ST + d, z1], [x0, ST + d, z1]];
+    flat([[X0, Y0, SF], [X1, Y0, SF], [X1, ST, SF], [X0, ST, SF]], '#b98f5c');
+    for (let x = X0 + 3; x < X1; x += 3) ln(G, [x, Y0, SF], [x, ST, SF], 'thin', 0.04);
+    poly(G, [[X1, Y0, F0], [X1, ST, F0], [X1, ST, SF], [X1, Y0, SF]], 'brick-face-dk f');
+    // the curtain, drawn closed in two halves
+    for (const [a, b] of [[O0, XM], [XM, O1]]) {
+      flat(onS(a, b, SF, OT, -0.4), '#4c2226');
+      for (let x = a + 0.9; x < b; x += 0.9) ln(G, [x, ST - 0.4, SF], [x, ST - 0.4, OT], 'thin', 0.12);
+    }
+    // the wall around the opening, the stage front, and the two dark hangings with their championship banners
+    flat([[X0, F0], [O0, F0], [O0, OT], [O1, OT], [O1, F0], [X1, F0], [X1, EV - 0.6], [XM, RG - 0.9], [X0, EV - 0.6]].map(([x, z]) => [x, ST, z]), 'var(--plaster-dk)');
+    flat(onS(O0, O1, F0, SF), '#8a6237');
+    flat(onS(O0, O1, OT - 1.6, OT), '#3a191d');
+    pl(G, [[O0, ST, SF], [O0, ST, OT], [O1, ST, OT], [O1, ST, SF], [O0, ST, SF]], 'ln');
+    for (const x of [O0 - 5, O1 + 5]) {
+      flat(onS(x - 1.8, x + 1.8, 6.4, 16.4), '#3a191d');
+      flat([[x - 1.2, ST, 15.6], [x + 1.2, ST, 15.6], [x + 1.2, ST, 12.6], [x, ST, 11.8], [x - 1.2, ST, 12.6]], '#f3efe4');
+    }
+    // court, 70 by 42 ft in the floor that is left, with the narrow keyhole lanes of the time
+    const CX = XM, CY = (ST + Y1) / 2, HL = 35, HW = 21, zf = F0 + 0.02;
     const court = [[CX - HW, CY - HL, zf], [CX + HW, CY - HL, zf], [CX + HW, CY + HL, zf], [CX - HW, CY + HL, zf]];
     poly(G, court, '').setAttribute('style', 'fill:var(--court);stroke:none');
     for (let x = CX - HW + 2; x < CX + HW; x += 2) ln(G, [x, CY - HL, zf], [x, CY + HL, zf], 'thin', 0.03);
@@ -154,10 +177,10 @@ async function main() {
       poly(G, [[CX - 3, yb, zf], [CX + 3, yb, zf], [CX + 3, yf, zf], [CX - 3, yf, zf]], '').setAttribute('style', 'fill:var(--brick);fill-opacity:.55;stroke:none');
       mark([[CX - 3, yb, zf], [CX - 3, yf, zf], [CX + 3, yf, zf], [CX + 3, yb, zf]]); ring(yf, 6);
     }
-    const bleachers = (xa, dir) => { for (let i = 0; i < 4; i++) { const k = dir > 0 ? 3 - i : i; box(G, xa + i * 2.6, Y0 + 14, F0, 2.6, Y1 - Y0 - 28, 1.4 * (k + 1), 'wood'); } };
+    const bleachers = (xa, dir) => { for (let i = 0; i < 4; i++) { const k = dir > 0 ? 3 - i : i; box(G, xa + i * 2.6, ST + 8, F0, 2.6, Y1 - ST - 16, 1.4 * (k + 1), 'wood'); } };
     const basket = (s) => {
       const yb = CY + s * (HL - 4);
-      for (const dx of [-2, 2]) if (s < 0) ln(G, [CX + dx, Y0, F0 + 12.5], [CX + dx, yb, F0 + 12], 'ln', 0.25); else ln(G, [CX + dx, CY + HL + 3, F0], [CX + dx, yb, F0 + 12], 'ln', 0.3);
+      for (const dx of [-2, 2]) if (s < 0) ln(G, [CX + dx, ST, F0 + 17.4], [CX + dx, yb, F0 + 12.6], 'ln', 0.25); else ln(G, [CX + dx, CY + HL + 3, F0], [CX + dx, yb, F0 + 12], 'ln', 0.3);
       poly(G, [[CX - 3, yb, F0 + 9], [CX + 3, yb, F0 + 9], [CX + 3, yb, F0 + 13], [CX - 3, yb, F0 + 13]], 'white f');
       const c = [CX, yb - s * 1.25, F0 + 10], rim = ringPts('z', c, 0.8, 20), net = ringPts('z', [c[0], c[1], c[2] - 1.5], 0.5, 20);
       for (let i = 0; i < 20; i += 4) ln(G, rim[i], net[i], 'thin', 0.06);
@@ -268,6 +291,7 @@ async function main() {
   marker(M, [24, 71, ZF + 5], 8, true);
   marker(M, [-42, 137, 1], 9, true);
   marker(M, [-8, 121.5, 13.4], 10, false);
+  marker(M, [-26, 65.5, 21.4], 11, false);
   // scale bar: 20 ft along x on the ground
   const sb = g(svg, 'scale');
   for (let i = 0; i < 4; i++) poly(sb, [[10 + i * 5, 97, 0], [15 + i * 5, 97, 0], [15 + i * 5, 98.2, 0], [10 + i * 5, 98.2, 0]], i % 2 ? 'walk f' : 'f');

@@ -814,6 +814,12 @@ archive.org and tnmaccess.nationalmap.gov are blocked from the shell. Neither st
 |---|---|---|---|---|
 | Yearbooks found | 1922 (*The Goldenrod*), 1952 and 1953 (*Mohawk*), all on archive.org; an index of holdings also lists 1946, not seen and not confirmed as this Metz | documented (three); reported (1946) | GR22; MH52; MH53 | read 2026-12-27 |
 | A yearbook to leave out | a 1954 Metz High School yearbook on archive.org (classmates-yearbook-51988) is from Metz, Missouri | documented | its staff page names Missouri colleges | 1954 |
+| The gym's stage | a raised stage across one end of the gym, with a closed curtain, a dark hanging and a championship banner on each side, and the band seated in front of it | documented | MH53, band photograph | 1952 to 1953 |
+| Which end the stage was on | the east end; seen by two people who knew the building, one of whom later poured concrete where it had been | reported | Spencer, 2026-12-27; an acquaintance's message to him | seen by the 1990s; year removed not found |
+| Basket at the stage end | a painted circle with a line across it lies on the floor in front of the stage, read as a free-throw circle, so one basket stood at the stage | inferred | MH53, band photograph | 1952 to 1953 |
+| Court length | full, with two baskets; about 70 x 42 ft as drawn, in about 79 ft of floor left west of a stage drawn 18 ft deep; no measurement of the court or stage found | inferred | gym footprint less the stage | drawn 2026-12-27 |
+| Home games | the 1952 to 1953 team "came home to face the Orland Tigers" and lost 69 to 50; the 1951 to 1952 book lists 17 dated games and scores but not where they were played; the program for Metz vs. Hamilton, Nov. 21, 1950, does not name the gym | documented | MH53; MH52, p. 36; 1950 program | 1950 to 1953 |
+| Where to look for home games | Angola newspapers on microfilm by the 1951 to 1952 game dates; Fremont, Hamilton and Angola yearbooks | lead | not yet checked | 2026-12-27 |
 | No gym in the 1921 to 1922 season | the teams practiced in an old rural school a mile from town that had stored fertilizer and could not be heated, then in the high school auditorium with the seats moved out, about six weeks before the season closed | documented | GR22, pp. 31 to 32 | 1921 to 1922 |
 | "New gym" in the school calendar | November 16, 1921, "Practice basket ball in the new gym"; probably that old rural school | inferred | GR22 | Nov 1921 |
 | Gym built | 1936; not yet built in spring 1922 (GR22), standing by 1938 (US38) | reported | H1955 p. 46 | 1936 |

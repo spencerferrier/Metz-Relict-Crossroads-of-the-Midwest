@@ -126,13 +126,14 @@
    {
     "n": 9,
     "prob": true,
-    "t": "Basketball court and bleachers in the gym, home court of the Mohawks. The layout inside is not known."
+    "t": "Full-length basketball court with a basket at each end, and bleachers, home court of the Mohawks. The court’s size and the seating are not known."
    },
    {
     "n": 10,
     "prob": false,
     "t": "Gym, about 98 x 66 ft, added in 1936 (Morley 1956, 46). Its banks of large windows are closed up today."
-   }
+   },
+   {"n": 11, "prob": false, "t": "Stage across the gym’s east end, behind one basket, with a curtain. The band sat in front of it for a yearbook photograph in 1953. Its depth is not known."}
   ],
   "legendCut": "Cut away"
  },
@@ -476,7 +477,7 @@
    "M53": {
     "name": "School gym",
     "cutaway": true,
-    "use": "Basketball gym, part of the school",
+    "use": "Basketball gym, part of the school, with a stage at its east end",
     "built": "1936 (Morley 1956, 46)",
     "gone": "Standing",
     "note": "Home court of the Mohawks. Before it was built, the teams practiced in an old schoolhouse a mile away and then in the school auditorium. It stands behind the school and was already joined to it in 1938."
