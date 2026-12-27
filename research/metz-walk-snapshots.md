@@ -58,7 +58,9 @@ Added December 27, 2026. `scripts/build-cover.py` makes `src/cases/metz/geo/cove
 
 **Fields.** Today's come from the USDA Cropland Data Layer for 2025 (public domain). Before 1994 the fields are typical shapes on the quarter-quarter lines of the federal survey, and what grew in each is made up. Wet ground, which steers the kinds of trees and the last land cleared, is from the USDA soil survey (SSURGO, public domain).
 
-**Trees.** Outside the 2017 survey every single tree is placed by rule. So are the one or two trees beside each house from 1870 to 1993. The school grounds are kept bare before 1994, as in the 1919 postcard. The kinds are typical in every year.
+**Trees.** Outside the 2017 survey every single tree is placed by rule. So are the one or two trees beside each house from 1870 to 1993. The school grounds are kept bare before 1994, as in the 1919 postcard. The kinds are typical in every year. Before 1994, oak and hickory lead on dry ground, because the state map of the forest about 1820 puts the whole square in that type. The map is a generalized one for all of Indiana, and it does not rule out beech and maple nearby.
+
+- Lindsey, Alton A., W. B. Crankshaw, and S. A. Qadir. 1965. "Soil Relations and Distribution Map of the Vegetation of Presettlement Indiana." *Botanical Gazette* 126: 155–63. Read from the Indiana DNR layer "Presettlement Land Cover IDNR 2016."
 
 **Roads** keep their old places, widths and years. They are now drawn in the ground, not laid on it. All follow today's lines.
 

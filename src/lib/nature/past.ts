@@ -2,8 +2,8 @@
 import { Cover, PERIODS } from './ground';
 
 const h2 = (x: number, z: number) => { const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return s - Math.floor(s); };
-/** Kinds on wet ground (elm, silver maple, box elder, cottonwood, sycamore) and on dry (beech and maple, oak, hickory, elm). Few elms after Dutch elm disease. */
-const WET: [number, number][] = [[.38, 9], [.68, 0], [.80, 6], [.90, 2], [1, 1]], DRY: [number, number][] = [[.46, 5], [.76, 3], [.92, 4], [1, 9]];
+/** Kinds on wet ground (elm, silver maple, box elder, cottonwood, sycamore) and on dry (oak, hickory, beech and maple, elm). The state map of the forest about 1820 puts all this land in oak and hickory. Few elms after Dutch elm disease. */
+const WET: [number, number][] = [[.38, 9], [.68, 0], [.80, 6], [.90, 2], [1, 1]], DRY: [number, number][] = [[.44, 3], [.72, 4], [.92, 5], [1, 9]];
 const pick = (T: [number, number][], v: number) => T.find(([a]) => v < a)![1];
 
 /** Woods of one period (or, with -1, today's woods past the lidar's single trees) as x, z, height, crown radius, kind. Closer together near the village, where a walker can come. */
