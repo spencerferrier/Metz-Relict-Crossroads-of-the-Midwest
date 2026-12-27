@@ -62,6 +62,10 @@ Added December 27, 2026. `scripts/build-cover.py` makes `src/cases/metz/geo/cove
 
 - Lindsey, Alton A., W. B. Crankshaw, and S. A. Qadir. 1965. "Soil Relations and Distribution Map of the Vegetation of Presettlement Indiana." *Botanical Gazette* 126: 155–63. Read from the Indiana DNR layer "Presettlement Land Cover IDNR 2016."
 
+**New fields, 1851 to 1869.** Stumps and standing dead trees are drawn in the open land. They are typical of the practice, and no record places one at Metz. Rose describes it for the wider region: small trees were cut, large ones were killed by a ring cut through the bark, and crops were planted among them (102-4). They stand thickest within 150 m of the woods, and they are taken away bit by bit until 1870. How many there were and how long they lasted are drawing choices. The town site is left clear, because the caption says that the ground is empty. Crop rows are fainter in these years. The code is `src/lib/nature/clearing.ts`.
+
+- Rose, Gregory Steven. 1977. "Frontier Perception and Settlement in Northeastern Indiana, 1820-1850." Master's thesis, Michigan State University. https://d.lib.msu.edu/etd/14762
+
 **Roads** keep their old places, widths and years. They are now drawn in the ground, not laid on it. All follow today's lines.
 
 ## Measured heights worth checking on the map

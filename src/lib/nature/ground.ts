@@ -15,6 +15,8 @@ export class Cover {
   private at(x: number, z: number) { const N = Cover.N, i = Math.floor((x + Cover.HALF) / 10), j = Math.floor((z + Cover.HALF) / 10); return i < 0 || j < 0 || i >= N || j >= N ? -1 : (j * N + i) * 4; }
   wood(p: number, x: number, z: number) { const k = this.at(x, z); return k >= 0 && (p < 0 ? this.now(x, z) : (this.d[k] & PERIODS[p].wood) > 0); }
   wet(x: number, z: number) { const k = this.at(x, z); return k >= 0 && (this.d[k] & 16) > 0; }
+  /** What a field of a past period held: 0 none, 1 corn, 2 hay, 3 another crop. */
+  field(p: number, x: number, z: number) { const k = this.at(x, z); return k < 0 ? 0 : (this.d[k + 2] >> PERIODS[p].shift) & 3; }
   /** Woods, corn, other crops and hay as one picture. */
   picture(p: number, out: Uint8Array) {
     const N = Cover.N, H = Cover.HALF; for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++, k += 4) {
@@ -34,7 +36,7 @@ function edges(ways: Way[], half: number, n: number, slot: (ch: number) => numbe
 }
 
 const HEAD = /* glsl */`
-varying vec3 vG; uniform sampler2D uCov, uNear4, uFar4; uniform highp sampler2DArray uGnd, uGndN; uniform float uMown; vec3 gEm; vec2 gDn;
+varying vec3 vG; uniform sampler2D uCov, uNear4, uFar4; uniform highp sampler2DArray uGnd, uGndN; uniform float uMown, uRow; vec3 gEm; vec2 gDn;
 void layer(float k, vec2 p, out vec3 c, out vec3 n){ vec3 a=texture(uGnd,vec3(p,k)).rgb, b=texture(uGnd,vec3(p.yx*.37+.31,k)).rgb, t=texture(uGndN,vec3(p,k)).rgb; float m=smoothstep(.35,.65,vn(p*.21)); c=mix(a,b,m*.55); n=vec3((t.xy*2.-1.)*(1.-m*.35),t.z); }
 vec3 waterCol(vec3 p, out vec3 em){ vec3 V=normalize(uCam-p), R=reflect(-V,vec3(0.,1.,0.)); R.xz+=(vec2(vn(p.xz*.9+uTime*.35),vn(p.xz*.9-uTime*.3+9.))-.5)*.10; R=normalize(vec3(R.x,abs(R.y)+.02,R.z)); em=skyBase(R)*(.03+.8*pow(1.-max(V.y,0.),4.)); return vec3(.050,.052,.034); }`;
 const BODY = /* glsl */`
@@ -44,7 +46,7 @@ float yard=uMown*(1.-smoothstep(215.,300.,length(P-vec2(-40.,10.))+med*30.));
 vec3 grass=mix(vec3(.108,.128,.044),vec3(.150,.140,.062),smoothstep(.45,.75,big)*.8)*(.78+.44*med); grass=mix(grass,vec3(.078,.128,.032)*(.86+.28*med),yard);
 vec3 cornC=mix(vec3(.098,.120,.034),vec3(.190,.160,.060),smoothstep(.35,.7,big)), otherC=mix(vec3(.205,.175,.062),vec3(.150,.150,.045),smoothstep(.4,.65,big)), hayC=vec3(.082,.140,.034);
 vec3 col=mix(grass,hayC*(.88+.24*med),hay); col=mix(col,cornC*(.85+.3*med),cv.g*(1.-wood)); col=mix(col,otherC*(.88+.24*med),cv.b*(1.-wood)); col=mix(col,mix(vec3(.135,.096,.055),vec3(.080,.090,.034),.5)*(.75+.6*med),wood);
-if(crop>.2){ float f=px/.9; float s=cos(P.x/.9*6.28318)*(1.-smoothstep(.18,.5,f)); col*=1.+.22*s*crop; gDn.x+=sin(P.x/.9*6.28318)*.3*crop*(1.-smoothstep(.18,.5,f)); }
+if(crop>.2){ float f=px/.9; float s=cos(P.x/.9*6.28318)*(1.-smoothstep(.18,.5,f)); col*=1.+.22*s*crop*uRow; gDn.x+=sin(P.x/.9*6.28318)*.3*uRow*crop*(1.-smoothstep(.18,.5,f)); }
 if(near>.004){ vec3 c1,c2,c3,n1,n2,n3; layer(0.,P/1.5,c1,n1); vec3 det=mix(c1,c1/vec3(.10,.125,.042)*col,.72), dn=n1;
   if(wood>.01){ layer(1.,P/1.9+.5,c2,n2); float k=smoothstep(.25,.75,wood+(n2.z-n1.z)*.4); det=mix(det,mix(c2,c2/vec3(.135,.085,.046)*col,.6),k); dn=mix(dn,n2,k); }
   if(crop>.01){ layer(2.,P/1.9+.3,c3,n3); float k=smoothstep(.3,.8,crop)*.6; det=mix(det,mix(c3,c3/vec3(.21,.145,.085)*col,.6),k); dn=mix(dn,n3,k); }
@@ -62,20 +64,21 @@ diffuseColor.rgb=col;`;
 export async function makeGround(cover: Cover, ways: Way[], stack: (url: string, srgb: boolean) => Promise<THREE.DataArrayTexture>, touch: boolean) {
   const [gnd, gndN] = await Promise.all([stack('./tex/ground.webp', true), stack('./tex/ground_n.webp', false)]);
   const tex = (n: number, mip: boolean) => { const t = new THREE.DataTexture(new Uint8Array(n * n * 4).fill(255), n, n, THREE.RGBAFormat); t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = mip; t.anisotropy = mip ? 8 : 1; return t; };
+  const row = { value: 1 };   // rows were rough among the roots and stumps of new fields
   const cov = tex(Cover.N, true), inner = tex(1024, true), outer = tex(touch ? 1280 : 1536, true);
-  const mat = patch(new THREE.MeshLambertMaterial(), 'ground', { uCov: { value: cov }, uNear4: { value: inner }, uFar4: { value: outer }, uGnd: { value: gnd }, uGndN: { value: gndN }, uMown: { value: 1 } }, (s) => {
+  const mat = patch(new THREE.MeshLambertMaterial(), 'ground', { uCov: { value: cov }, uNear4: { value: inner }, uFar4: { value: outer }, uGnd: { value: gnd }, uGndN: { value: gndN }, uMown: { value: 1 }, uRow: row }, (s) => {
     mown = s.uniforms.uMown; s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vG;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=position;');
     s.fragmentShader = s.fragmentShader.replace('void main() {', HEAD + '\nvoid main() {').replace('#include <color_fragment>', BODY).replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(gDn.x,0.,gDn.y,0.)).xyz*.55);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gEm;');
   });
   const pond = patch(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), 'pond', {}, (s) => {
     s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vG;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=(modelMatrix*vec4(position,1.)).xyz;');
-    s.fragmentShader = s.fragmentShader.replace('void main() {', HEAD.replace(/uniform sampler2D[^;]*;|uniform highp[^;]*;|uniform float uMown;/g, '').replace(/void layer[^\n]*\n/, '') + '\nvoid main() {').replace('#include <color_fragment>', 'diffuseColor.rgb=waterCol(vG,gEm);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gEm;');
+    s.fragmentShader = s.fragmentShader.replace('void main() {', HEAD.replace(/uniform sampler2D[^;]*;|uniform highp[^;]*;|uniform float uMown, uRow;/g, '').replace(/void layer[^\n]*\n/, '') + '\nvoid main() {').replace('#include <color_fragment>', 'diffuseColor.rgb=waterCol(vG,gEm);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gEm;');
   });
   let mown: THREE.IUniform = { value: 1 }, was = -9, key = '', m = 1;
   return {
     mat, pond, ways, setYear(y: number) {
       const p = periodOf(y); if (p !== was) { was = p; cover.picture(p, cov.image.data as Uint8Array); cov.needsUpdate = true; }
-      m = Math.min(1, Math.max(0, (y - 1880) / 70)); mown.value = m;
+      m = Math.min(1, Math.max(0, (y - 1880) / 70)); mown.value = m; row.value = p === 0 ? .3 : 1;
       const live = ways.filter((w) => w.on(y)), k = live.map((w) => ways.indexOf(w)).join(); if (k === key) return; key = k;
       edges(live, 256, 1024, (c) => (c === 4 ? 3 : c === 3 ? -1 : c), inner.image.data as Uint8Array); edges(live, 2300, outer.image.width, (c) => (c === 4 ? -1 : c), outer.image.data as Uint8Array); inner.needsUpdate = outer.needsUpdate = true;
     }, sync() { mown.value = m; },

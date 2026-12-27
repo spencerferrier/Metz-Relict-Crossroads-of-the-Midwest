@@ -325,7 +325,7 @@ async function main() {
     if (dirty) {
       dirty = false; camera.position.set(me.x, me.y, me.z); camera.rotation.set(me.pitch, me.yaw, 0);
       const R = me.fly ? clamp((me.y - g) * 2.2, 90, 330) : 75, sc = sun.shadow.camera, snap = R / 512, fx = me.x - Math.sin(me.yaw) * R * .6, fz = me.z - Math.cos(me.yaw) * R * .6;
-      if (sc.right !== R) { Object.assign(sc, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 1400 }); sc.updateProjectionMatrix(); }
+      if (sc.right !== R) { Object.assign(sc, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 1400 }); sc.updateProjectionMatrix(); sun.shadow.bias = -R * 2.2e-6; }
       sun.target.position.set(Math.round(fx / snap) * snap, g, Math.round(fz / snap) * snap); sun.position.copy(sun.target.position).addScaledVector(SUN, 600);
       camera.updateMatrixWorld(); land.before(camera, year, dt); renderer.render(scene, camera); if (moved && !Q.has('shot') && land.pace(gap)) size(); moved = true; if (now - aimAt > 140) { aimAt = now; look(); } else setTimeout(() => { look(); }, 160);
     } else moved = false;

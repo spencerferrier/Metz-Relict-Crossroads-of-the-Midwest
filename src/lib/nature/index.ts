@@ -6,6 +6,7 @@ import { Trees } from './trees';
 import type { Slot } from './data';
 import { Cover, makeGround, periodOf, type Way } from './ground';
 import { woods } from './past';
+import { Clearing } from './clearing';
 
 const loader = new THREE.TextureLoader();
 async function strip(url: string, size: number, alpha?: string, srgb = true, aniso = 4) {
@@ -32,7 +33,7 @@ export async function ground(url: string, ways: Way[], now: (x: number, z: numbe
 
 /** list holds x, z, height and crown radius for every tree the lidar found. past gives the yard trees of a period and says where no tree can stand. */
 export async function nature(gl: THREE.WebGLRenderer, scene: THREE.Scene, list: number[][], hAt: (x: number, z: number) => number, touch: boolean, base: Awaited<ReturnType<typeof ground>>, past: { yard: (p: number) => number[][]; free: (p: number, x: number, z: number, r: number) => boolean }) {
-  const sky = new Sky(), trees = new Trees(await joinBark(), touch), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sky = new Sky(), [bark, clearing] = await Promise.all([joinBark(), Clearing.make(touch)]), trees = new Trees(bark, touch), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   season(DAY); sky.set(DAY, HOUR); G.uHaze.value = 1 / 1500; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = .93 * sky.exposure; trees.init();
   let keys = 0; const hash = (t: number[]) => Math.abs(Math.sin(t[0] * 12.9898 + t[1] * 78.233) * 43758.5453) % 1;
   /** One set of trees, cut into squares. A fifth number, when there is one, is the kind. */
@@ -52,9 +53,9 @@ export async function nature(gl: THREE.WebGLRenderer, scene: THREE.Scene, list: 
   // from 1994 the tall trees of the lidar, with the woods past its reach, and from 2010 the others. The four earlier sets are made when first needed.
   const today = [slot(0, 0, [...list.filter((t) => t[2] > TALL), ...woods(base.cover, -1, (x, z, r) => past.free(-1, x, z, r))]), slot(1, 1, list.filter((t) => t[2] <= TALL))], older: (Slot | undefined)[] = [];
   const sets = (year: number): (Slot | null)[] => { const p = periodOf(year); return p < 0 ? [today[0], year >= 2010 ? today[1] : null] : [older[p] ??= slot(2 + p, 0, [...woods(base.cover, p, (x, z, r) => past.free(p, x, z, r)), ...past.yard(p)]), null]; };
-  trees.bake(gl); const sun = sky.light; sun.castShadow = true; sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; scene.add(sky.dome, sky.probe, sun, sun.target, trees.group);
+  trees.bake(gl); const sun = sky.light; sun.castShadow = true; sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; scene.add(sky.dome, sky.probe, sun, sun.target, trees.group, clearing.group);
   // every other material takes the same haze
-  const done = new Set<THREE.Material>([base.mat, base.pond]), own = new Set<THREE.Object3D>([sky.dome]); trees.group.traverse((o) => own.add(o));
+  const done = new Set<THREE.Material>([base.mat, base.pond, ...clearing.mats]), own = new Set<THREE.Object3D>([sky.dome]); trees.group.traverse((o) => own.add(o));
   // leaf edges are partly clear, and the canvas would let the page show through them: keep the canvas solid
   trees.group.traverse((o: any) => { if (o.material) Object.assign(o.material, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); });
   const haze = (m: THREE.Material) => { if (done.has(m)) return m; done.add(m); patch(m, 'metz', {}, () => { }); m.needsUpdate = true; return m; };
@@ -62,12 +63,12 @@ export async function nature(gl: THREE.WebGLRenderer, scene: THREE.Scene, list: 
   const setLevel = (l: number) => { level = l; fresh = true; gl.setPixelRatio(Math.min(devicePixelRatio || 1, (touch ? RATIO_TOUCH : RATIO)[l])); sun.shadow.map?.dispose(); (sun.shadow as any).map = null; sun.shadow.mapSize.setScalar(LEVELS[l].shadow); };
   setLevel(level);
   return {
-    sun, dir: G.uSun.value as THREE.Vector3, haze, get level() { return level; }, counts: () => trees.counts,
+    sun, dir: G.uSun.value as THREE.Vector3, haze, get level() { return level; }, counts: () => trees.counts, cleared: () => clearing.counts(),
     hazeAll() { scene.traverse((o: any) => { if (o.material && !own.has(o)) for (const m of [o.material].flat()) haze(m); }); },
     /** Call before each drawing. dt is the time since the last one, in seconds. */
     before(cam: THREE.Camera, year: number, dt: number) {
       const q = LEVELS[level]; if (!still) G.uTime.value += Math.min(dt, .05); G.uCam.value.copy(cam.position); base.sync(); const now = sets(year);
-      trees.gather(cam.position, q, now, fresh); fresh = false; trees.range(cam.position, q.woods); trees.stage(0, 0, 1);
+      trees.gather(cam.position, q, now, fresh); fresh = false; trees.range(cam.position, q.woods); trees.stage(0, 0, 1); clearing.update(cam, year, level, base.cover, hAt, (x, z, r) => past.free(0, x, z, r));
       for (const S of [...today, ...older]) if (S) for (const s of S.squares.values()) if (s.mesh) s.mesh.visible = now.includes(S) && s.mesh.userData.near;
     },
     /** Step down a level when moving stays below about 30 frames a second. Returns true when it did. */
