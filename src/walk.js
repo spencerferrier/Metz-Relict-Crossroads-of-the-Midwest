@@ -136,7 +136,7 @@ async function main() {
     if (b.at) { const [w, l, e, r] = b.form.map((v) => v * FT); return { parts: [{ c: b.at, ang: rot + (b.turn || 0), w, l, along: 'v', roof: 'gable', eave: e, ridge: r }], fit: b.id[0] === 'S' ? 'shop' : b.id[0] === 'H' ? (b.text === 'home36' ? 'guess36' : 'guess') : b.id === 'M17' ? 'mill' : /^M\d+$/.test(b.id) && +b.id.slice(1) > 60 ? 'symbol' : 'plat' }; }
     const h = b.h * FT, o = b.obb; return { parts: [{ c: o.c, ang: o.ang, w: o.w, l: o.l, along: o.w >= o.l ? 'u' : 'v', roof: b.roof === 'flat' ? 'flat' : 'gable', eave: b.roof === 'flat' ? h : h - 2.4, ridge: h }], fit: b.old === 'M40' ? 'old' : b.old ? 'oldPlain' : 'traced' };
   };
-  // the school wore flat roofs behind parapets on the 1919 postcard; its pitched roof and metal walls are drawn from 1994
+  // the school wore flat roofs behind parapets on the early postcard; its pitched roof and metal walls are drawn from 1994
   const cut = (sp, a, z) => sp.map(([f, t, s]) => [Math.max(f, a), Math.min(t, z), s]).filter(([f, t]) => f < t);
   const list = town.buildings.flatMap((b) => (b.id === 'M40' || b.id === 'M53' ? [{ ...b, old: b.id, spans: cut(b.spans, 0, 1994) }, { ...b, spans: cut(b.spans, 1994, 3000) }] : [b]));
   const FAM = [['M12', 'M12a', 'M12t'], ['M48', 'M48w'], ['M40', 'M53'], ['M62', 'M63']], built = list.map((b) => ({ b, ...partsOf(b) }));
@@ -146,7 +146,7 @@ async function main() {
     const { b, parts } = B, look = b.old === 'M40' ? { wall: 'orangebrick' } : b.old === 'M53' ? { wall: 'orangebrick', banks: 'open' } : walk.looks[b.id] || {}, W = new Faces(), R = new Faces(), X = new Faces(), kin = FAM.find((f) => f.includes(b.id)) || [b.id], near = built.filter((o) => kin.includes(o.b.id)).flatMap((o) => o.parts);
     if (B.base === undefined) { const hs = parts.flatMap((p) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => hAt(p.c[0] + s * p.w / 2, p.c[1] + t * p.l / 2))); B.base = hs.reduce((a, v) => a + v, 0) / hs.length; }
     const small = b.text === 'osm_garage' || (b.text === 'osm_building' && parts[0].w * parts[0].l < 95);
-    if (b.old === 'M40') {   // the school in its 1919 form, from photographs
+    if (b.old === 'M40') {   // the school in its first form, from photographs
       const at = toPlate(b.obb);
       for (const q of schoolParts(-4)) {
         const P = (a, z, k) => (q.axis === 'x' ? at(k, a, z) : at(a, k, z)), F = q.m === 'brick' ? W : q.m === 'roof' ? R : X, col = F === X ? C[q.m] : null, V = q.pts.map(([a, z]) => new THREE.Vector2(a, z)), n = q.pts.length;

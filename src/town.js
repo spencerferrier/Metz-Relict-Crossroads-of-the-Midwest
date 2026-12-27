@@ -177,7 +177,7 @@ async function main() {
     roofG.setIndex(idx); roofG.computeVertexNormals();
     return [walls, roofG];
   };
-  // the school kept its 1919 form until its roof was replaced, first seen in the 1990s, so it is drawn as two buildings in turn
+  // the school kept its first form until its roof was replaced, first seen in the 1990s, so it is drawn as two buildings in turn
   const cutSpans = (sp, a, z) => sp.map(([f, t, s]) => [Math.max(f, a), Math.min(t, z), s]).filter(([f, t]) => f < t);
   const inTurn = geo.buildings.flatMap((b) => (b.id === 'M40' ? [{ ...b, old: true, all: b.spans, spans: cutSpans(b.spans, 0, 1994) }, { ...b, all: b.spans, spans: cutSpans(b.spans, 1994, 3000) }] : [b]));
   const buildings = inTurn.map((b) => {

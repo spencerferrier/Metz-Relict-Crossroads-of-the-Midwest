@@ -133,8 +133,8 @@ SITES = [
     ("ferrierstore", (2997, -34), [[1849, 1873, 'probable']], 'store'),
     ("letcher", (764, -4020), [[1841, 1854, 'probable']], 'store'),
     ("ubchurch", (2790, -607), [[1861, 1880, 'probable'], [1880, NOW, 'solid']], 'church'),
-    ("schoolYork", (-512, 4854), [[1880, 1919, 'solid']], 'school'),
-    ("schoolRichland", (1921, -4976), [[1880, 1919, 'solid']], 'school'),
+    ("schoolYork", (-512, 4854), [[1880, 1916, 'solid']], 'school'),
+    ("schoolRichland", (1921, -4976), [[1880, 1916, 'solid']], 'school'),
 ]
 sites = []
 for sid, (E, N), spans, kind in SITES:

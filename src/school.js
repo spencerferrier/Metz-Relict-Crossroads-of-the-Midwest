@@ -1,4 +1,4 @@
-// Showcase cutaway: the Metz Consolidated School (1919) and its gym, isometric, in the style of the Ferrier mills graphic.
+// Showcase cutaway: the Metz Consolidated School (1915-16) and its gym, isometric, in the style of the Ferrier mills graphic.
 // Units are feet. x runs south toward the front (right-front), y runs west (left-front), z up; the school's grade is z = 0.
 // The school: front at x = 92 between two wings, windowed long side at y = 85. The gym: north of it, behind and to the left.
 // From the postcard, the 1952 front and air photographs, and the cover of Metz School Memoirs (src/lib/school-shape.js): wings, parapets, shields, raised centre, window bands, belt course,
@@ -103,6 +103,8 @@ async function main() {
     return `<div class="tile"><span class="k">${t.k}</span><span class="v">${F(t.v)}</span></div>`;
   }).join('');
   document.getElementById('key').innerHTML = T.key.map((it) => `<li class="${it.prob ? 'prob' : ''}"><span class="n">${it.n}</span><span>${F(it.t)}</span></li>`).join('');
+
+  document.getElementById('refs').innerHTML = ['engineering-record-1915', 'morley-1956'].map((id) => text.references.find((r) => r.id === id)).filter(Boolean).map((r) => `<p>${r.text}</p>`).join('');
 
   const svg = document.getElementById('draw');
   const style = document.createElementNS(NS, 'style');

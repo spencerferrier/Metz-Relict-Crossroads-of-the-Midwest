@@ -228,11 +228,11 @@ for i, b in enumerate(osm):
             extra={"obb": {"c": P((e0 + e1) / 2, (nadd + ntop) / 2), "w": round((e1 - e0) * FT, 2), "l": round((ntop - nadd) * FT, 2), "ang": 0.0}})
         kept += 1
         continue
-    if i == 59:   # the 1919 school: the south building, flat roofs behind parapets (postcard; cover of Metz School Memoirs)
-        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 23, "gable"
+    if i == 59:   # the 1915-16 school: the south building, flat roofs behind parapets (postcard; cover of Metz School Memoirs)
+        spans = [[1916, NOW, "solid"]]; h, roof = 23, "gable"
     elif i == 58:  # the gym, behind the school: a long pitched roof (Metz School Memoirs); the north arm of the L on the 1938 sheet
-        # built after spring 1922: the 1922 yearbook says the teams had no gym and used the auditorium
-        spans = [[1922, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 26, "gable"
+        # added in 1936 (Morley 1956, 46); the 1922 yearbook says the teams had no gym and used the auditorium
+        spans = [[1936, NOW, "solid"]]; h, roof = 26, "gable"
     elif i == 1:   # the Christian church: building 1864 (reported); on the 1880 plat; today's form
         spans = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = None, "church"
     elif i == 2:   # firehouse: today's building from the 2003 view

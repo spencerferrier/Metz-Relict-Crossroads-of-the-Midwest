@@ -7,12 +7,12 @@
 <title>Metz Interactive · school cutaway</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Metz Consolidated School">
-<meta property="og:description" content="Look inside the 1919 school and its gym in Metz, Indiana.">
+<meta property="og:description" content="Look inside the school built in 1915–16 and its 1936 gym in Metz, Indiana.">
 <meta property="og:url" content="https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/public/school.html">
 <meta property="og:image" content="https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/preview/metz-school-1951.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The 1919 Metz school and its gym, drawn in 3D">
+<meta property="og:image:alt" content="The Metz school and its gym, drawn in 3D">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Alfa Slab One';font-weight:400;src:url('./fonts/alfa-slab-one-400.woff2') format('woff2')}
@@ -30,7 +30,7 @@
   --prob:#8B5E0E;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1200px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif}
+html,body{width:1080px;height:1250px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Source Serif 4',serif}
 .sheet{position:absolute;inset:34px 44px 30px}
 .titleblock{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px 28px;border:2px solid var(--ink);padding:16px 20px;align-items:end}
 .eyebrow{font-family:'IBM Plex Sans Condensed';font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
@@ -80,6 +80,7 @@ h1{font-family:'Alfa Slab One';font-weight:400;font-size:46px;line-height:1.02;m
 .glass-in{fill:#9FB3BA;stroke:var(--ink-2);stroke-width:.08;opacity:.7}
 .board{fill:var(--slate)}
 .white{fill:var(--stone-lt)}
+.refs{margin-top:10px;font-size:.8em;line-height:1.4;color:var(--ink-2)}.refs p{margin:0 0 3px}
 .mk circle{fill:var(--ink);stroke:var(--paper)}
 .mk text{fill:var(--paper);font-weight:600;text-anchor:middle;dominant-baseline:central}
 .mk.prob circle{fill:var(--paper);stroke:var(--prob)}
@@ -121,7 +122,7 @@ h1{font-family:'Alfa Slab One';font-weight:400;font-size:46px;line-height:1.02;m
   <svg id="draw" role="img"></svg>
   <div class="lower">
     <div class="tiles" id="tiles"></div>
-    <div><div class="keyhead" id="keyhead"></div><ol class="key" id="key"></ol></div>
+    <div><div class="keyhead" id="keyhead"></div><ol class="key" id="key"></ol><div class="refs" id="refs"></div></div>
   </div>
   <div class="foot"><span id="caption"></span><span class="credit" id="credit2"></span></div>
 </div>

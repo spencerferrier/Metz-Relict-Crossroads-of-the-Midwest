@@ -57,7 +57,7 @@
  "schoolCutaway": {
   "eyebrow": "Metz Interactive · Showcase cutaway · Rendering D, 1936 to 1958",
   "title": "Metz Consolidated School",
-  "deck": "In {school_consolidated} the York and Richland Township schools were gathered into one school at Metz, {school_grades}. It closed in {school_closed}, and its students went to {school_split}. The building still stands, and today it is {school_today}.",
+  "deck": "In {school_consolidated} the York and Richland Township schools were gathered into one school at Metz, {school_grades}. The building went up in {school_built} (Engineering Record 1915, 49; Morley 1956, 417, 421), and the gym was added in {gym_built} (Morley 1956, 46). It closed in {school_closed}, and its students went to {school_split}. The building still stands, and today it is {school_today}.",
   "caption": "Cutaway from the front corner seen on the postcard, with part of the school’s roof and the gym’s roof and near walls lifted away. Dashed ink marks what was removed. The outside follows the postcard and later photographs of the school. The scale is in feet, and most heights are estimated.",
   "statusDoc": "documented",
   "statusProb": "probable",
@@ -66,8 +66,8 @@
   "keyTitle": "Key",
   "tiles": [
    {
-    "k": "Consolidated",
-    "v": "{school_consolidated}"
+    "k": "Built",
+    "v": "{school_built}"
    },
    {
     "k": "Closed",
@@ -131,7 +131,7 @@
    {
     "n": 10,
     "prob": false,
-    "t": "Gym, about 98 x 66 ft, built after 1922 and standing by 1938. Its banks of large windows are closed up today."
+    "t": "Gym, about 98 x 66 ft, added in 1936 (Morley 1956, 46). Its banks of large windows are closed up today."
    }
   ],
   "legendCut": "Cut away"
@@ -250,7 +250,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were combined into one new brick school on the rise north of the village, teaching kindergarten through twelfth grade, and a gym for the Metz Mohawks came later, after 1922. School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The pale buildings are ones that only one of the two maps shows, or neither.",
+    "caption": "In 1915 the York and Richland Township schools were combined, and one new brick school was built in 1915–16 on the rise north of the village, teaching kindergarten through twelfth grade (Engineering Record 1915, 49; Morley 1956, 417, 421). A gym for the Metz Mohawks was added in 1936 (Morley 1956, 46). School buses and mail routes ran through Metz, and US 20 passed a mile to the north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, with no exit near Metz. Government maps made in 1938 and again in 1960 and 1961 mark the houses in the village, so a building on both maps is shown standing here. There are about fifty, including the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The pale buildings are ones that only one of the two maps shows, or neither.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -290,7 +290,7 @@
     "button": "Today",
     "name": "Relict crossroads",
     "range": "today",
-    "caption": "Today a church, a firehouse with a pop machine, the Metz Apartments, and a few dozen houses and outbuildings stand on the 1854 streets, and a small family recycling business rents the 1919 school. Main Street still follows the township line, which now divides two school districts. Turn on “Show what’s gone” to see what used to stand here.",
+    "caption": "Today a church, a firehouse with a pop machine, the Metz Apartments, and a few dozen houses and outbuildings stand on the 1854 streets, and a small family recycling business rents the old school. Main Street still follows the township line, which now divides two school districts. Turn on “Show what’s gone” to see what used to stand here.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -467,8 +467,8 @@
    },
    "M40": {
     "name": "Metz Consolidated School",
-    "use": "School from kindergarten through grade twelve, 1919 to 1957, and the elementary grades to 1959, then freight storage, and since 2017 a small family electronics recycling business",
-    "built": "1919",
+    "use": "School from kindergarten through grade twelve, 1916 to 1957, and the elementary grades to 1959, then freight storage, and since 2017 a small family electronics recycling business",
+    "built": "1915–16 (Engineering Record 1915, 49; Morley 1956, 417, 421)",
     "gone": "Standing. The high school closed in 1957 and the grade school in 1959",
     "note": "Students went to Angola and Hamilton after each closing.",
     "cutaway": true
@@ -477,7 +477,7 @@
     "name": "School gym",
     "cutaway": true,
     "use": "Basketball gym, part of the school",
-    "built": "After 1922, standing by 1938",
+    "built": "1936 (Morley 1956, 46)",
     "gone": "Standing",
     "note": "Home court of the Mohawks. Before it was built, the teams practiced in an old schoolhouse a mile away and then in the school auditorium. It stands behind the school and was already joined to it in 1938."
    },
@@ -521,7 +521,7 @@
     "use": "School",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "North of Washington Street, about 160 feet from where the 1919 school stands. It may be the old district school that still stood on the school grounds in 1922, repaired by the students for farm shop classes."
+    "note": "North of Washington Street, about 160 feet from where the brick school of 1915–16 stands. It may be the old district school that still stood on the school grounds in 1922, repaired by the students for farm shop classes."
    },
    "hotel1880": {
     "name": "Hotel, 1880",
@@ -819,7 +819,7 @@
    "S05": {
     "name": "General store in the Odd Fellows block",
     "use": "Probably general store",
-    "note": "Waller and Somerlott’s “mammoth general store” stood next to the hotel in 1902, in the Odd Fellows block. The Metz Store, run by C. D. Killinger, sold dry goods, shoes, and groceries in 1922, probably from the same place. Its size and shape are a best guess.",
+    "note": "Waller and Somerlott’s “mammoth general store” stood next to the hotel in 1902, in the Odd Fellows block. The Metz Store, run by C. D. Killinger, advertised dry goods, shoes, and groceries in 1922, probably from the same building. When it was built is not known. Its size and shape are a best guess.",
     "built": "Not known, open by 1902",
     "gone": "Not known, before 1951"
    },
@@ -900,10 +900,12 @@
    "brenner-ghosh-2025",
    "brenner-katsikis-2020",
    "cochrane-1958",
+   "engineering-record-1915",
    "fischer-kowalski-haberl-2007",
    "friedmann-mcmichael-1989",
    "gottdiener-1985",
    "malm-2016",
+   "morley-1956",
    "pred-1984"
   ],
   "method": [
@@ -941,14 +943,14 @@
     "use": "District schoolhouse",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "The district schools around Metz were consolidated into the Metz school in 1919."
+    "note": "The district schools around Metz were consolidated into the Metz school in 1915 (Morley 1956, 417)."
    },
    "schoolRichland": {
     "name": "School District No. 1, Richland Township",
     "use": "District schoolhouse",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "The district schools around Metz were consolidated into the Metz school in 1919."
+    "note": "The district schools around Metz were consolidated into the Metz school in 1915 (Morley 1956, 417)."
    },
    "town_Angola": {
     "name": "Angola",
@@ -1062,7 +1064,9 @@
    },
    "method": [
     "The ground, the roofs, and the trees come from an airborne laser survey flown in March and April 2017. About two-thirds of the buildings standing today carry a measured roof, and the others keep an estimated one.",
-    "From 1994 the trees near the village stand where the survey found them, the tall ones first. Before that, no record of single trees has been traced. The woods from 1951 to 1993 follow a map of 1961, and those from 1900 to 1950 follow a map surveyed in 1938. Each tree within them is placed by rule.", "No map of the woods of 1854 or 1880 has been found. Their amount follows the farm census of the whole county, and their places are imagined, with the land by the roads cleared first. The trees beside the houses before 1994 are imagined as well.", "The fields of today follow a crop map of 2025. The fields of earlier years are typical, laid out on the lines of the federal land survey. Ponds are drawn from 1994. Streams follow their present lines in every year.",
+    "From 1994 the trees near the village stand where the survey found them, the tall ones first. Before that, no record of single trees has been traced. The woods from 1951 to 1993 follow a map of 1961, and those from 1900 to 1950 follow a map surveyed in 1938. Each tree within them is placed by rule.",
+    "No map of the woods of 1854 or 1880 has been found. Their amount follows the farm census of the whole county, and their places are imagined, with the land by the roads cleared first. The trees beside the houses before 1994 are imagined as well.",
+    "The fields of today follow a crop map of 2025. The fields of earlier years are typical, laid out on the lines of the federal land survey. Ponds are drawn from 1994. Streams follow their present lines in every year.",
     "The survey gives each tree a place, a height, and a width, but not its kind. In every year the trees are drawn as a mix common in this area, in early September light.",
     "Roads turn from dirt to gravel in 1919 and to pavement in 1994. Those two years are drawing choices, since the dates of the work are not known.",
     "A pale building is inferred for the year shown, because only one of two records has it, because the year falls between records, or because it is a home placed on a lot where a later map marks a building."

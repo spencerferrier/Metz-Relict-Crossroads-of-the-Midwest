@@ -67,7 +67,7 @@ No number is estimated to fill a gap. Positions are in feet east (E) and north (
 7. **State roads came within a mile.** US 20 crosses S 800 E exactly 5,288 ft north of the corner. TIGER names the road continuing north from that junction "Old State Rd 1"; State Road 1 today ends at US 20 about 3.5 miles further west. The Indiana Toll Road (I-80/90) passes 1.45 miles northeast of the corner at its nearest point, where it crosses US 20 about a mile east and a mile north of Metz.
 8. **The 1959 school split runs down Main St.** Metz students were split between Angola and Hamilton, with Edon, Ohio also open (Spencer). The Census school district map puts the Hamilton and Steuben County MSD line exactly on the E Metz Rd centerline through the village, along the York and Richland township line. The township line the 1854 plat straddled now divides the village's children between two districts. That the 1959 split followed the same line is inferred.
 9. **The OCR is wrong on two Ferrier dates.** The archive.org text layer reads the marriage as 1860 and David Ferrier's death as 1864; the printed page reads 14 March 1850 and June 1854. The plan's dates stand.
-10. **The 1919 school building still stands** (conflict 11). Spencer identifies the orange-brick building east of the village as the Metz school, with the gym beside it. On the aerials they are the two large buildings on the rise east of the Washington St loop: the school at about E 570, N 312 (roof about 87 x 92 ft) and the gym behind it at about E 518, N 402 (about 100 x 67 ft). Which is which was corrected on 2026-12-27 from the cover of Metz School Memoirs (MSM); earlier versions had them the other way around. The school stands about 250 ft southeast of the 1880 school symbol, so the 1919 building went up beside the old school lot. The largest relict at Metz is not the church but the school that closed in 1959.
+10. **The 1915-16 school building still stands** (conflict 11). Spencer identifies the orange-brick building east of the village as the Metz school, with the gym beside it. On the aerials they are the two large buildings on the rise east of the Washington St loop: the school at about E 570, N 312 (roof about 87 x 92 ft) and the gym behind it at about E 518, N 402 (about 100 x 67 ft). Which is which was corrected on 2026-12-27 from the cover of Metz School Memoirs (MSM); earlier versions had them the other way around. The school stands about 250 ft southeast of the 1880 school symbol, so the 1919 building went up beside the old school lot. The largest relict at Metz is not the church but the school that closed in 1959.
 
 ## Era 1. Entry, 1835 to 1849
 
@@ -314,7 +314,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 | Fact | Value | Unit | Status | Source | Date |
 |---|---|---|---|---|---|
 | Alonzo Williams, blacksmith, "of Metz," with wife and 14 children | household | persons | reported | SR1912 | 1912 |
-| Metz Consolidated School | long two-story brick building, curved Mission-style parapets with shields, taller centre block, end pavilions; about 150 students and staff in front | building | documented | PC1920 | about 1919 to 1920 |
+| Metz Consolidated School | long two-story brick building, curved Mission-style parapets with shields, taller centre block, end pavilions; about 150 students and staff in front | building | documented | PC1920 | about 1916 to 1920 |
 | Metz Consolidated School, site | the south building of the two on the rise east of the Washington St loop, about E 570, N 312, about 250 ft SE of the 1880 school symbol; roof about 87 x 92 ft (corrected 2026-12-27) | building | documented (standing); inferred (which of the two, from MSM and SV; size from GE, +/- 10 ft) | MSM; SF2026; SV; GE | today |
 | School gymnasium | the basketball gym, always part of the school; the north building, behind the school, about E 518, N 402; roof about 100 x 67 ft (corrected 2026-12-27); built after the 1921 to 1922 season (GR22) and standing by 1938 (US38) | building | reported (use, Spencer); inferred (which of the two, from MSM and SV; size) | GR22; MH52; MSM; SF2026; SV; GE; US38 | before 1959 |
 | Village houses, when built | most of the houses in the village were built between 1880 and 1950; year built for each not found (assessor) | houses | reported (Spencer) | SF2026 | 1880 to 1950 |
@@ -324,7 +324,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 
 | Fact | Value | Unit | Status | Source | Date |
 |---|---|---|---|---|---|
-| School consolidation | York and Richland township schools consolidated into Metz; kindergarten to grade 12 | school | reported | WIKI | 1919 |
+| School consolidation | York and Richland township schools consolidated into Metz; kindergarten to grade 12. The date was 1919 here until 2026-12-27; see "School and gym dates" | school | reported | H1955 pp. 46, 417 | 1915 |
 | US 20 | runs on the Sec. 30/31 line, 1 mi north (5,288 ft at S 800 E) | highway | documented | MAP1936; TIGER | by 1936 |
 | Former State Road 1 | TIGER names the road north from US 20 at the 800 E line "Old State Rd 1"; SR 1 today ends at US 20 about 3.5 mi further west | road | documented (names); dates not found | TIGER | not found |
 | Post office | closed July 31, 1943; 1944 (Blevins and Helbock) is probably the recorded discontinuance; 1959 (Forte) not supported | year | reported | MCC1993; plan Part 8; WIKI | 1943 |
@@ -344,7 +344,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 
 | Fact | Value | Unit | Status | Source | Date |
 |---|---|---|---|---|---|
-| School functions move in | district schools gathered into the Metz school | pattern | reported | WIKI | 1919 |
+| School functions move in | district schools gathered into the Metz school | pattern | reported | H1955 | 1915 |
 | District schoolhouses round Metz | 4 symbols within about a mile on the later atlas (Secs. 29, 31, 5, 8); dates of closing not found | symbols | documented | AT16 | year of atlas not found |
 | Mail moves out | to Angola Rural Route 4 | | reported | MCC1993 | 1943 |
 
@@ -362,7 +362,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 |---|---|---|---|
 | Building symbols in the village core (from 0.36 mi west of the corner to the half-mile road east) | about 16 dwellings, 13 "small store or business" symbols, 6 "row or group of dwellings" bars, 1 church, 1 school or hotel symbol, 1 cemetery (about 37 symbols; a bar stands for several dwellings, so this is not a building count) | documented (map); counts approximate, from a low-resolution screenshot | MAP1936 and legend |
 | Building symbols at the half-mile road east | about 9 dwellings, 1 church, 1 cemetery (the UB church site of 1880) | documented (map); approximate | MAP1936 |
-| Institutions | consolidated school (from 1919); a church symbol at the NE corner of the crossroads; the Christian church on its 1864 site (not drawn as a church in the NW quarter in 1936; see conflict 28); a school or hotel symbol at the NW corner; a cemetery in the SE quarter; the church and cemetery at the half-mile road east; post office to 1944 or 1959 | documented / reported | PC1920; MAP1936; WIKI |
+| Institutions | consolidated school (from 1916); a church symbol at the NE corner of the crossroads; the Christian church on its 1864 site (not drawn as a church in the NW quarter in 1936; see conflict 28); a school or hotel symbol at the NW corner; a cemetery in the SE quarter; the church and cemetery at the half-mile road east; post office to 1944 or 1959 | documented / reported | PC1920; MAP1936; WIKI |
 | Businesses | 13 "small store or business" symbols in the village core; more than the 1885 list of 14 suggests could still be running, so the symbol may also cover shops at houses | documented (map); approximate | MAP1936 |
 | Businesses, 1886 to 1935 | not found (gazetteers 1884 to 1917 not gathered) | unknown | |
 | Plats | not found (1898 plat book not in the bundle) | unknown | |
@@ -595,7 +595,7 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 | 8 | Pepper Mill builder | **Andrew Ferrier as the builder named in the sources, medium-high.** Three passages name Andrew (B80-Yh; H1885 pp. 606-607 and p. 617); one names David (H1885 p. 607), and ING repeats David. The mills report's reading (a family mill on Andrew's land, David as the working builder) remains possible, medium-low. Who ran it after Andrew's death: not found | B80-Yh; MILLS |
 | 9 | Saw mill owner after William's retirement | **Flagged.** "W. Ferrier" on the 1880 plat and "Ferrier Wm" in 1880-81, Reeks by 1882. New lead: a small Sec. 4 parcel marked "W.W.F." near the creek crossing (reading to check), which may mean the son William W. held local property | GAZ1880; GAZ1882; B80-R; deeds |
 | 10 | Was the Chicago and Canada Southern ever built along the south edge | **Flagged, not verified.** The 1880 county map marks it "Proposed"; the Hudson plat on p. 33 also draws it | B80-cty; B80-plat (Hudson) |
-| 11 | School site 1880 and 1919 | **Resolved.** 1880 site placed at E 374, N 450 (documented). The 1919 school still stands about 250 ft SE of it, at about E 570, N 312, with its gym behind it at about E 518, N 402 (Spencer's identification of the school and gym, 2026-12-20; which is which corrected 2026-12-27 from MSM; positions from GE). What it was used for after 1959, and when the gym was built, not found | B80-plat; MSM; SF2026; SV; GE |
+| 11 | School site 1880 and 1915-16 | **Resolved.** 1880 site placed at E 374, N 450 (documented). The school of 1915-16 still stands about 250 ft SE of it, at about E 570, N 312, with its gym behind it at about E 518, N 402 (Spencer's identification of the school and gym, 2026-12-20; which is which corrected 2026-12-27 from MSM; positions from GE). The gym was added in 1936 (H1955) | B80-plat; MSM; SF2026; SV; GE |
 | 12 | The four symbols on the later atlas | **Resolved in part.** The Sec. 31 and Sec. 8 symbols fall on the 1880 School District No. 1 sites of York and Richland; the Sec. 5 symbol falls at the half-mile road, where 1880 draws the UB church; the Sec. 29 symbol fits the Powers church or school. Closing dates not found; the atlas's title and year are still unknown | AT16; B80-R; B80-Y |
 | 13 | US 20: when routed and paved | **Flagged.** Documented 1 mi north by 1936; route and paving dates not found | INDOT history; MAP1936 |
 | 14 | The 1936 legend | **Resolved in part** (legend panel, Spencer, 2026-12-20). Solid lines are school bus and mail routes; dashed-block lines school bus only; finely dashed lines mail only. Long bars are rows or groups of dwellings, not single long buildings (so M42 is not the school). Stepped L shapes are small stores or businesses. Still open: the hatching and chevrons, and a sharper reading of the two corner symbols (conflict 28) | MAP1936 legend; the full-resolution download from Indiana Memory |
@@ -638,7 +638,7 @@ The 1880 plat and the 1936 map count different things (the plat skips buildings 
 | Buildings in both surveys | drawn as standing in 1951, about fifty with the school and church | inferred for 1951 | US38; US60 | 1951 |
 | School and gym | one L-shaped symbol with a pennant in 1938, its south arm on the school and its north arm on the gym, so the gym stood by 1938; two open squares with no school pennant in 1960 to 1961, after the 1959 closing | documented | US38; US60 | 1938; 1961 |
 | The school and gym as drawn in the school cutaway | school 85 ft wide and 92 ft deep: a wing on each side of a raised centre, blank brick panels on the wing fronts, two floors of windows in the centre, skylights, vents and chimney (MSM), with the band of five windows and the parapet on the west side (PC1920); gym 98 x 66 ft, eave about 18.7 ft and ridge about 26 ft, six banks of windows on each long side (MSM, SV). Rooms, use of the centre, court (74 x 42 ft), markings, baskets and bleachers not found | form | documented (outside form, footprints, gym heights); inferred (school heights, interior) | MSM; PC1920; 3DEP 2017; SV | drawn as in the 1950 season |
-| Which way the school's front faced | south, toward the township road: MSM shows the gym behind the front and to the viewer's left, and today the building with brick ends and a wide middle bay stands south of the long building with closed-up window banks (replaces the earlier reading, west) | orientation | inferred | MSM; SV; GE; 3DEP 2017 | about 1919 to today |
+| Which way the school's front faced | south, toward the township road: MSM shows the gym behind the front and to the viewer's left, and today the building with brick ends and a wide middle bay stands south of the long building with closed-up window banks (replaces the earlier reading, west) | orientation | inferred | MSM; SV; GE; 3DEP 2017 | 1916 to today |
 | Houses lost by 1951 | M84, M86 and M95 | documented (1938 symbol; open ground in 1951) | US38; AE1951 | 1938 to 1951 |
 | Buildings lost after 1961 | twelve houses or shops and two outbuildings, probably gone (M60, M83, M85, M88 to M92, M94, M96 to M100) | documented to 1961; inferred after | US38; US60; GE 1994; OSM | after 1961 |
 | M60, the slab on Main | a building stood here in 1938 and 1960 | documented | US38; US60 | 1938 to 1961 |
@@ -791,7 +791,7 @@ Not found, and where to look:
 
 - **Dates of the three additions** (Goodale's; Ferrier & Barcalow's) and the plat's recording date: County Recorder.
 - **Footprints and heights** for every building except the Pepper Mill (20 x 20 ft, reported) and the inferred saw mill: Sanborn maps (none known for Metz), the IHAPI aerials, assessor data, photographs.
-- **The 1919 school's site, size and demolition**, and a 1959 record of the Angola and Hamilton split (and of any Edon transfers): State Archives, newspapers, Historical Society.
+- A 1959 record of the Angola and Hamilton split (and of any Edon transfers): State Archives, newspapers, Historical Society.
 - **The brick block, frame store and garage**: their location, uses and dates gone, and whether the frame store is today's Metz Apartments; Spencer's memory sketch is the quickest source.
 - **When the hotel came to the NE corner** (conflict 27), and how many stories the apartments building has.
 - **The date of the oblique photo** (1970s to about 1990). The 1985 Google Earth image will not load (Spencer, 2026-12-20), so the nearest dated views are the IHAPI aerials, the 1970s Rockford plat books and the 1994 Google Earth image.
@@ -816,7 +816,7 @@ archive.org and tnmaccess.nationalmap.gov are blocked from the shell. Neither st
 | A yearbook to leave out | a 1954 Metz High School yearbook on archive.org (classmates-yearbook-51988) is from Metz, Missouri | documented | its staff page names Missouri colleges | 1954 |
 | No gym in the 1921 to 1922 season | the teams practiced in an old rural school a mile from town that had stored fertilizer and could not be heated, then in the high school auditorium with the seats moved out, about six weeks before the season closed | documented | GR22, pp. 31 to 32 | 1921 to 1922 |
 | "New gym" in the school calendar | November 16, 1921, "Practice basket ball in the new gym"; probably that old rural school | inferred | GR22 | Nov 1921 |
-| Gym built | after spring 1922 and by 1938; exact year not found | inferred | GR22; US38 | 1922 to 1938 |
+| Gym built | 1936; not yet built in spring 1922 (GR22), standing by 1938 (US38) | reported | H1955 p. 46 | 1936 |
 | Rooms named | auditorium, assembly room, library, domestic science room, grade rooms; floor plan not found | documented | GR22 | 1921 to 1922 |
 | Old district school on the school grounds | still standing, repaired by the students as a separate room for the vocational course (farm shop); probably the school on the 1880 plat (M14) | documented (standing); inferred (which building) | GR22 | 1921 to 1922 |
 | School life | first hot lunch served November 29, 1921; new lighting plant installed December 1, 1921 | documented | GR22 | 1921 |
@@ -828,7 +828,7 @@ archive.org and tnmaccess.nationalmap.gov are blocked from the shell. Neither st
 
 ## Main Street businesses located (added 2026-12-27)
 
-Sources added: **SR1902**, "Metz in 1902," *Steuben Republican*, May 14, 1902, p. 4, col. 3, transcribed in *Steuben County Genealogical Society Quarterly* 8, no. 4 (Winter 2003). **H1955**, Harvey W. Morley, ed., *The 1955 History of Steuben County, Indiana*. **GCD1897**, *Gazetteer and Complete Directory of Steuben County, Ind.*, 1897. **ENR1915**, *Engineering Record*, December 25, 1915. **CFC1935**, *Commercial and Financial Chronicle*, November 30, 1935. All read on archive.org.
+Sources added: **SR1902**, "Metz in 1902," *Steuben Republican*, May 14, 1902, p. 4, col. 3, transcribed in *Steuben County Genealogical Society Quarterly* 8, no. 4 (Winter 2003). **H1955**, Harvey W. Morley, ed., *The 1955 History of Steuben County, Indiana*. **GCD1897**, *Gazetteer and Complete Directory of Steuben County, Ind.*, 1897. **ENR1915**, *Engineering Record*, July 3, 1915, 8 (bids desired) and July 31, 1915, 49 (contract awarded), read in the bound volume 72. **CFC1935**, *Commercial and Financial Chronicle*, November 30, 1935. All read on archive.org.
 
 The 1902 walk is the full text of the column reprinted in the church history. It adds two shops that copy left out (the feed store and the furniture store) and names the Odd Fellows block.
 
@@ -861,7 +861,20 @@ How the sites were chosen: the order is recorded, the lots are not. The south si
 
 - **Business count, 1902**: 19 (was 17), counting the doctor, both barbers and the clock mender, not the warehouse. The velocity line uses 19.
 - **Post office**: it closed July 31, 1943, but H1955 lists Metz as a fourth-class post office with Weir Williams as postmaster. So it reopened, and the 1959 closing in Forte is the final one. Reopening date and site not found. This settles conflict 1.
-- **School date (new conflict, not yet changed on screen)**: the site says 1919. ENR1915 reports the contract for a grade and high school at Metz awarded to J. C. Bontrager, Elkhart, at $25,000 (architects Ellwood and Ellwood). H1955 gives the consolidation vote and construction as 1915, a program in the new building in 1916, and a principal hired for "a new consolidated school" in 1916. The school was very likely built in 1915 and 1916.
-- **Gym date (new, not yet changed on screen)**: H1955, "A gymnasium was added to the school in 1936." CFC1935 reports Richland School Township construction bonds dated November 25, 1935.
 - **1880 school**: H1955 says a small frame schoolhouse was built in the village in the early 1870s on the site of the present school and was a dwelling by 1955.
 
+## School and gym dates (resolved 2026-12-27, approved by Spencer)
+
+| Finding | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Bids desired | until July 15, by the school trustees of Richland and York Townships, for a "one and two story centralized school"; architects Ellwood & Ellwood, Elkhart; cost $30,000 | documented | ENR1915, July 3, 1915, 8 | July 1915 |
+| Contract awarded | "grade and high school," to J. C. Bontrager, Elkhart, at $25,000 | documented | ENR1915, July 31, 1915, 49 (page image read) | July 1915 |
+| Consolidation and construction | citizens of both townships voted to consolidate; school built at Metz in 1915 at about $20,000 | reported | H1955, 46, 417 | 1915 |
+| In use | "the new York-Richland Consolidated School" with a principal and a vocational agriculture program | reported | H1955, 421 | 1916 |
+| Gym added | 1936 | reported | H1955, 46 | 1936 |
+| Bonds, probably for the gym | Richland School Township (P. O. Metz), $6,682.50 school construction bonds, dated November 25, 1935; the notice does not name the gym | documented (bonds); inferred (purpose) | CFC1935 | 1935 |
+
+- **Where 1919 came from**: Wikipedia, "Metz, Indiana" and "York Township," which cite Colleen Anspaugh, "Old Towns," *Steuben Herald-Republican*, 1997, A3. The article itself has not been read here, so whether 1919 is Anspaugh's date or a slip in copying is not known. A forty-year run ending in 1959 also counts back to 1919. Two sources from the time or closer to it outweigh it.
+- **Correction**: an earlier version of this file dated the contract notice December 25, 1915. That is the date archive.org gives the bound volume. The notice is in the issue of July 31.
+- **The Metz Store**: 1922 is the year of its yearbook advertisement (GR22), not a building date. No separate earlier building is drawn on that lot.
+- **Citizens Bank**: stays off the map until a deed or photograph places it.

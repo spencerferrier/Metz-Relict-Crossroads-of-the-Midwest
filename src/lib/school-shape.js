@@ -1,6 +1,6 @@
-// The Metz Consolidated School as it stood from 1919, one shape for the map, the walk and the cutaway.
+// The Metz Consolidated School as it stood from 1916, one shape for the map, the walk and the cutaway.
 // Units are feet. x runs south to the front (front of the wings at x = 92), y runs west across the building, z is up.
-// Form from the 1919 postcard, the 1952 front and air photographs, and the cover of Metz School Memoirs. The footprint is
+// Form from the early postcard, the 1952 front and air photographs, and the cover of Metz School Memoirs. The footprint is
 // measured on today's building. Heights are scaled from the 1952 front photograph (inferred, about 2 ft either way).
 export const SCH = { L: 92, D: 85, W1: 24.5, W2: 60.5, XC: 86, ZROOF: 19.8, ZTOP: 21.6, ZC: 23.5, ZR: 26, BELT: [16, 16.7], PC: [23.5, 24.1] };
 const arc = (c, r, z, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = Math.PI - i / n * Math.PI; return [c + r * Math.cos(t), z + r * Math.sin(t)]; });

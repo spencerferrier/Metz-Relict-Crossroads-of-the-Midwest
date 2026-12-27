@@ -294,12 +294,12 @@
   },
   "school_consolidated": {
    "label": "York and Richland schools consolidated at Metz",
-   "value": "1919",
+   "value": "1915",
    "status": "reported",
-   "source": "Wikipedia, Metz, Indiana, citing Morley 1955 and Anspaugh 1997 (leads only)",
-   "date": "1919",
+   "source": "Morley, The 1955 History of Steuben County, Indiana (1956), 46, 417",
+   "date": "1915",
    "refs": [
-    "wiki-metz"
+    "morley-1956"
    ]
   },
   "school_grades": {
@@ -307,7 +307,7 @@
    "value": "kindergarten through grade twelve",
    "status": "reported",
    "source": "Wikipedia, Metz, Indiana (leads only)",
-   "date": "1919 to 1959",
+   "date": "1916 to 1959",
    "refs": [
     "wiki-metz"
    ]
@@ -364,6 +364,27 @@
    "date": "about 1920",
    "refs": [
     "postcard3591"
+   ]
+  },
+  "school_built": {
+   "label": "School built",
+   "value": "1915–16",
+   "status": "documented",
+   "source": "Engineering Record, July 31, 1915, 49 (contract awarded); Morley, The 1955 History of Steuben County, Indiana (1956), 46, 417, 421 (built 1915, open in 1916)",
+   "date": "1915 to 1916",
+   "refs": [
+    "engineering-record-1915",
+    "morley-1956"
+   ]
+  },
+  "gym_built": {
+   "label": "Gym added",
+   "value": "1936",
+   "status": "reported",
+   "source": "Morley, The 1955 History of Steuben County, Indiana (1956), 46",
+   "date": "1936",
+   "refs": [
+    "morley-1956"
    ]
   }
  },
