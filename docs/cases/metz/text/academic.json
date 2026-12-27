@@ -58,7 +58,7 @@
   "eyebrow": "Metz Interactive · Showcase cutaway · Rendering D, 1936 to 1958",
   "title": "Metz Consolidated School",
   "deck": "In {school_consolidated} the York and Richland Township schools were gathered into one school at Metz, {school_grades}. It closed in {school_closed}, and its students went to {school_split}. The building still stands, and today it is {school_today}.",
-  "caption": "Cutaway from the front corner seen on the postcard, with the roof and most of the long wall removed. The gym’s roof and near walls are lifted away too. Dashed ink marks the wall taken away for the cutaway. The scale is in feet, and heights are scaled from the postcard, which has no ruler.",
+  "caption": "Cutaway from the front corner seen on the postcard, with part of the school’s roof and the gym’s roof and near walls lifted away. Dashed ink marks what was removed. The outside follows the postcard and a later drawing of the school. The scale is in feet, and most heights are estimated.",
   "statusDoc": "documented",
   "statusProb": "probable",
   "legendDoc": "Documented",
@@ -86,12 +86,12 @@
    {
     "n": 1,
     "prob": false,
-    "t": "Curved Mission-style parapets with stone shields, on the front and the long side"
+    "t": "Curved Mission-style parapets with stone shields, on both wings, the center and the long side"
    },
    {
     "n": 2,
     "prob": false,
-    "t": "Taller central entrance block, with a door at grade, a name panel, and three windows above"
+    "t": "Center with two floors of windows, set back between the wings, with name panels and a canopied door in each corner"
    },
    {
     "n": 3,
@@ -101,37 +101,37 @@
    {
     "n": 4,
     "prob": false,
-    "t": "White stone belt course and coping, with a flat roof hidden behind the parapets"
+    "t": "Blank brick panels in place of windows on the front of each wing"
    },
    {
     "n": 5,
     "prob": false,
-    "t": "Graded bare ground and a new concrete walk, so the school was new when photographed"
+    "t": "Bare graded ground and a new concrete walk, so the school was new when photographed"
    },
    {
     "n": 6,
-    "prob": true,
-    "t": "Footprint {school_footprint}, measured on today’s roof. Whether all of it dates from 1919 is not found."
+    "prob": false,
+    "t": "Low arched roof over the center, with two skylights"
    },
    {
     "n": 7,
     "prob": true,
-    "t": "Main floor raised half a story over a lower floor, with the windowsills above the heads of the people in front"
+    "t": "School footprint {school_footprint}, measured on today’s building, with the front facing south toward the road"
    },
    {
     "n": 8,
     "prob": true,
-    "t": "Classrooms on each side of a corridor from the entrance, with desks in rows. The floor plan is not found."
+    "t": "Classrooms in the wings, with desks in rows. The floor plan and the use of the center are not found."
    },
    {
     "n": 9,
     "prob": true,
-    "t": "Heating plant in the lower floor, probably a coal-fired boiler. Not found."
+    "t": "Basketball court and bleachers in the gym, home court of the Mohawks. The layout inside is not found."
    },
    {
     "n": 10,
-    "prob": true,
-    "t": "The gym, home court of the Mohawks, stood by 1938. It measures about 85 x 92 ft on today’s roof. The court and bleachers are not found."
+    "prob": false,
+    "t": "Gym, about 98 x 66 ft, standing by 1938. Its banks of large windows are closed up today."
    }
   ],
   "legendCut": "Cut away"
@@ -466,7 +466,7 @@
     "use": "Basketball gym, part of the school",
     "built": "Not found, standing by 1938",
     "gone": "Standing",
-    "note": "Home court of the Mohawks. It forms the south arm of the L-shaped school in the 1938 survey."
+    "note": "Home court of the Mohawks. It stands behind the school and forms the north arm of the L-shaped school in the 1938 survey."
    },
    "M47": {
     "name": "Metz Volunteer Fire Department",
@@ -997,7 +997,7 @@
     "traced": "Place and outline are documented. Height and look are inferred.",
     "old": "Place, outline, brick walls, and flat roof are documented. The height and the spacing of the windows are inferred. When the pitched roof of today was added is not found.",
     "probable": "Whether it stood in this year is inferred.",
-    "oldPlain": "Place and outline are documented. The walls, windows, and height of that time are not found.",
+    "oldPlain": "Place, outline, brick walls, pitched roof, and large windows are documented. The height and the spacing of the windows are inferred.",
     "guess": "The lot is documented. The home itself, its date, size, and look are inferred.",
     "guess36": "That more homes stood in this quarter is documented. The spot, date, size, and look of this one are inferred."
    },

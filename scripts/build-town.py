@@ -183,7 +183,7 @@ SEEN60 = {3, 4, 13, 15, 16, 19, 20}
 MAP38 = {4, 6, 7, 9, 11, 15, 16, 18, 19, 20, 21, 25, 26, 30, 35, 49, 50, 51, 52, 55, 56, 57, 61}
 # osm54 is a metal garage in the street photographs, so the 1938 and 1960 symbol there is a building before it (M104).
 MAP60 = {3, 5, 14, 24, 38, 41, 45}   # on the 1960 sheet and not on the 1938 one
-NAMED = {1: "M12", 2: "M47", 7: "M56", 9: "M48", 10: "M48w", 40: "M54", 58: "M40", 59: "M53"}
+NAMED = {1: "M12", 2: "M47", 7: "M56", 9: "M48", 10: "M48w", 40: "M54", 58: "M53", 59: "M40"}
 # Build years judged from Spencer's street photographs (images of 2019 to 2024): form, windows, porch. Each is a guess good to
 # perhaps fifteen years, and the house is drawn pale from that year until the 1938 survey records it.
 EST = {50: 1890, 51: 1885, 11: 1890, 16: 1890, 18: 1885, 56: 1890, 57: 1890, 12: 1900, 21: 1905, 35: 1905, 52: 1910, 55: 1915, 7: 1890}
@@ -228,10 +228,10 @@ for i, b in enumerate(osm):
             extra={"obb": {"c": P((e0 + e1) / 2, (nadd + ntop) / 2), "w": round((e1 - e0) * FT, 2), "l": round((ntop - nadd) * FT, 2), "ang": 0.0}})
         kept += 1
         continue
-    if i == 58:   # the 1919 school: two stories with parapets
-        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 30, "flat"
-    elif i == 59:  # the gym: part of the school (reported); the south arm of the L-shaped school on the 1938 sheet
-        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 26, "flat"
+    if i == 59:   # the 1919 school: the south building, flat roofs behind parapets (postcard; cover of Metz School Memoirs)
+        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 20, "flat"
+    elif i == 58:  # the gym, behind the school: a long pitched roof (Metz School Memoirs); the north arm of the L on the 1938 sheet
+        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 26, "gable"
     elif i == 1:   # the Christian church: building 1864 (reported); on the 1880 plat; today's form
         spans = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = None, "church"
     elif i == 2:   # firehouse: today's building from the 2003 view

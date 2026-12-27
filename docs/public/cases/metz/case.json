@@ -344,11 +344,11 @@
   },
   "school_footprint": {
    "label": "Footprint",
-   "value": "100 x 67",
+   "value": "85 x 92",
    "approx": true,
    "unit": "ft",
    "status": "inferred",
-   "source": "measured on the roof, Google Earth, 26 Oct 2015 (plus or minus 10 ft)",
+   "source": "outline of the south building of the two, the one with the brick wings, Google Earth, 26 Oct 2015 (plus or minus 10 ft)",
    "date": "2015",
    "refs": [
     "ge2015"

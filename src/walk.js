@@ -161,15 +161,14 @@ async function main() {
     if (b.at) { const [w, l, e, r] = b.form.map((v) => v * FT); return { parts: [{ c: b.at, ang: rot + (b.turn || 0), w, l, along: 'v', roof: 'gable', eave: e, ridge: r }], fit: b.id[0] === 'H' ? (b.text === 'home36' ? 'guess36' : 'guess') : b.id === 'M17' ? 'mill' : /^M\d+$/.test(b.id) && +b.id.slice(1) > 60 ? 'symbol' : 'plat' }; }
     const h = b.h * FT, o = b.obb; return { parts: [{ c: o.c, ang: o.ang, w: o.w, l: o.l, along: o.w >= o.l ? 'u' : 'v', roof: b.roof === 'flat' ? 'flat' : 'gable', eave: b.roof === 'flat' ? h : h - 2.4, ridge: h }], fit: b.old === 'M40' ? 'old' : b.old ? 'oldPlain' : 'traced' };
   };
-  // the school wore flat roofs behind parapets on the 1919 postcard; the pitched roof of 2017 is drawn from 1994
-  // and the gym's metal walls are known only from recent photographs, so before 1994 it is a plain block
+  // the school wore flat roofs behind parapets on the 1919 postcard; its pitched roof and metal walls are drawn from 1994
   const cut = (sp, a, z) => sp.map(([f, t, s]) => [Math.max(f, a), Math.min(t, z), s]).filter(([f, t]) => f < t);
-  const list = town.buildings.flatMap((b) => (b.id === 'M40' || b.id === 'M53' ? [{ ...b, old: b.id, h: b.id === 'M40' ? 27 : b.h, roof: b.id === 'M40' ? 'flat' : b.roof, spans: cut(b.spans, 0, 1994) }, { ...b, spans: cut(b.spans, 1994, 3000) }] : [b]));
+  const list = town.buildings.flatMap((b) => (b.id === 'M40' || b.id === 'M53' ? [{ ...b, old: b.id, spans: cut(b.spans, 0, 1994) }, { ...b, spans: cut(b.spans, 1994, 3000) }] : [b]));
   const FAM = [['M12', 'M12a', 'M12t'], ['M48', 'M48w'], ['M40', 'M53'], ['M62', 'M63']], built = list.map((b) => ({ b, ...partsOf(b) }));
   const inside = (p, x, z, m) => { const dx = x - p.c[0], dz = z - p.c[1], ca = Math.cos(p.ang), sa = Math.sin(p.ang); return Math.abs(dx * ca - dz * sa) < p.w / 2 + m && Math.abs(dx * sa + dz * ca) < p.l / 2 + m; };
   const picks = [];
   for (const B of built) {
-    const { b, parts } = B, look = b.old === 'M53' ? { wall: 'plain' } : walk.looks[b.id] || {}, W = new Faces(), R = new Faces(), X = new Faces(), kin = FAM.find((f) => f.includes(b.id)) || [b.id], near = built.filter((o) => kin.includes(o.b.id)).flatMap((o) => o.parts);
+    const { b, parts } = B, look = b.old ? { wall: 'orangebrick', bays: 1 } : walk.looks[b.id] || {}, W = new Faces(), R = new Faces(), X = new Faces(), kin = FAM.find((f) => f.includes(b.id)) || [b.id], near = built.filter((o) => kin.includes(o.b.id)).flatMap((o) => o.parts);
     if (B.base === undefined) { const hs = parts.flatMap((p) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => hAt(p.c[0] + s * p.w / 2, p.c[1] + t * p.l / 2))); B.base = hs.reduce((a, v) => a + v, 0) / hs.length; }
     const small = b.text === 'osm_garage' || (b.text === 'osm_building' && parts[0].w * parts[0].l < 95);
     parts.forEach((p, pi) => {
