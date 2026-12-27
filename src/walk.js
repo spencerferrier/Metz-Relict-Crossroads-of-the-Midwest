@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { loadJSON, loadCase } from './lib/text.js';
 import { schoolParts, toPlate } from './lib/school-shape.js';
+import { nature } from './lib/nature/index.ts';
 
 const FT = 0.3048, $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,18 +53,9 @@ async function main() {
   const coarse = matchMedia('(pointer:coarse)').matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, preserveDrawingBuffer: Q.has('shot') });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, coarse ? 1.6 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  const scene = new THREE.Scene(), HAZE = 0xcfdde6; scene.fog = new THREE.Fog(HAZE, 500, 2300);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xcfdde6, 500, 2300);   // lib/nature replaces how it looks
   const camera = new THREE.PerspectiveCamera(62, 1, .25, 6000); camera.rotation.order = 'YXZ';
-  scene.add(new THREE.HemisphereLight(0xeaf3ff, 0x9aa384, 2.15));
-  const sun = new THREE.DirectionalLight(0xfff1da, 2.3), SUN = new THREE.Vector3(-.55, .72, .5).normalize(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; sun.shadow.normalBias = .06; scene.add(sun, sun.target);
-
-  // ---------- sky ----------
-  const sky = canvasTex(1024, 512, 1, 1, (g, w, h) => {
-    const s = g.createLinearGradient(0, 0, 0, h / 2); s.addColorStop(0, '#5f94c9'); s.addColorStop(.7, '#a9c8e0'); s.addColorStop(1, '#cfdde6'); g.fillStyle = s; g.fillRect(0, 0, w, h); g.fillStyle = '#cfdde6'; g.fillRect(0, h / 2, w, h / 2);
-    for (let i = 0; i < 46; i++) { const x = rnd() * w, y = h * (.12 + .32 * rnd()), r = 16 + 36 * rnd(); for (let k = 0; k < 16; k++) for (const o of [-w, 0, w]) { const a = x + o + (rnd() - .5) * r * 4, b = y + (rnd() - .5) * r * .6, q = r * (.3 + .5 * rnd()) * (y / h * 1.1 + .3), f = g.createRadialGradient(a, b, 0, a, b, q); f.addColorStop(0, 'rgba(255,255,255,.2)'); f.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = f; g.fillRect(a - q, b - q, q * 2, q * 2); } }
-  });
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(4500, 32, 20), new THREE.MeshBasicMaterial({ map: sky, side: THREE.BackSide, fog: false, depthWrite: false })); dome.renderOrder = -1; scene.add(dome);
 
   // ---------- ground: the village at 2 m, the land around it at 20 m ----------
   const D = town.dem, H = town.frame.size_ft * FT / 2, O = walk.outer;
@@ -133,27 +125,19 @@ async function main() {
   const stakeM = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, 1.1, .07), new THREE.MeshLambertMaterial({ color: 0xe2cf9f }), stakes.length), M4 = new THREE.Matrix4();
   stakes.forEach(([x, z], i) => stakeM.setMatrixAt(i, M4.makeTranslation(x, hAt(x, z) + .4, z))); stakeM.castShadow = true; scene.add(stakeM); T_((y) => y >= 1854 && y < 1860, stakeM);
 
-  // ---------- trees where the lidar found them ----------
+  // ---------- sky, sun, and trees where the lidar found them ----------
   const unpack = (a) => Array.from({ length: a.length / 4 }, (_, i) => a.slice(i * 4, i * 4 + 4)).filter((t) => !(t[2] > 6.5 && t[3] < 1.75))   // tall and thin is a pole or a wire, not a crown
     .sort((p, q) => q[2] - p[2]).reduce((keep, t) => {   // one crown per tree: drop peaks inside a taller neighbour
       const near = (keep.g[Math.round(t[0] / 8) + ',' + Math.round(t[1] / 8)] ||= []), r = Math.min(6.4, Math.max(t[3], t[2] * .21));
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of keep.g[(Math.round(t[0] / 8) + i) + ',' + (Math.round(t[1] / 8) + j)] || []) if (Math.hypot(q[0] - t[0], q[1] - t[1]) < q[3] * .8) return keep;
       const n = [t[0], t[1], t[2], r]; near.push(n); keep.push(n); return keep;
     }, Object.assign([], { g: {} }));
-  const crownGeo = (blobs, det) => { const F = new Faces(); for (const [x, y, z, r] of blobs) { const g = new THREE.IcosahedronGeometry(r, det), p = g.attributes.position; for (let i = 0; i < p.count; i += 3) { const v = [0, 1, 2].map((k) => { const a = [p.getX(i + k), p.getY(i + k), p.getZ(i + k)], n = 1 + .16 * Math.sin(a[0] * 19 + a[1] * 31 + a[2] * 23); return [x + a[0] * n, y + a[1] * n, z + a[2] * n]; }); F.tri(...v, [0, 0], [0, 0], [0, 0]); } } return F.geo(); };
-  const leaf = new THREE.MeshLambertMaterial({ color: 0xffffff }), bark = new THREE.MeshLambertMaterial({ color: 0x6d5f50 }), forest = [];
-  const plant = (list, geo, trunk, shade) => {
-    const C = new THREE.InstancedMesh(geo, leaf, list.length), B = trunk && new THREE.InstancedMesh(new THREE.CylinderGeometry(.5, 1, 1, 6), bark, list.length), q = new THREE.Quaternion(), col = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);
-    list.forEach(([x, z, h, r], i) => { const y = hAt(x, z), f = h < 6 ? .12 : .2; q.setFromAxisAngle(up, i * 2.4); C.setMatrixAt(i, M4.compose(new THREE.Vector3(x, y + h * (1 + f) / 2, z), q, new THREE.Vector3(r, h * (1 - f) / 2, r))); C.setColorAt(i, col.setHSL(.26 + .035 * Math.sin(i * 7.1), .33, .3 + .05 * Math.sin(i * 3.7))); if (B) B.setMatrixAt(i, M4.compose(new THREE.Vector3(x, y + h * .24, z), q, new THREE.Vector3(.09 + h * .013, h * .5, .09 + h * .013))); });
-    const tall = list.filter((t) => t[2] > 40 * FT).length; for (const m of [C, B]) if (m) { m.castShadow = shade; m.frustumCulled = false; scene.add(m); forest.push({ m, tall, all: list.length }); }
-  };
-  plant(unpack(walk.trees), crownGeo([[0, -.1, 0, .82], [.36, .3, .12, .6], [-.34, .26, -.2, .62], [.02, .52, .28, .48], [-.1, -.35, .42, .5]], 1), true, true);
-  plant(unpack(walk.farTrees), crownGeo([[0, 0, 0, 1]], 0), false, false);
+  const land = await nature(renderer, scene, [...unpack(walk.trees), ...unpack(walk.farTrees)], hAt, coarse), { sun, dir: SUN } = land;   // sky, sun and trees
 
   // ---------- buildings ----------
   const TEX = { plain: ground('#cfc9bd', 3, .08, 3000), white: siding('#f1efe8'), tan: siding('#cdbb9b'), board: upright('#9b8f80', 10), metal: upright('#dcdedd', 16), redbrick: brick('#8f4a3a'), stone: brick('#8b7768'), orangebrick: brick('#b5673f') };
   const ROOF = { gray: shingle('#77736e'), red: shingle('#8d3b30'), board: upright('#8c8072', 14) };
-  const mats = {}; const matFor = (key, map, ghost) => (mats[key + ghost] ||= new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, vertexColors: key === 'detail', ...(ghost ? { transparent: true, opacity: .42, depthWrite: false } : {}) }));
+  const mats = {}; const matFor = (key, map, ghost) => (mats[key + ghost] ||= land.haze(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, vertexColors: key === 'detail', ...(ghost ? { transparent: true, opacity: .42, depthWrite: false } : {}) })));
   const C = { trim: rgb(0xfaf9f4), glass: rgb(0x33424c), door: rgb(0x6b5442), big: rgb(0xc9cbc8), stone: rgb(0x9a958b), stain: rgb(0x8a4a3c), brick: rgb(0x8f4a3a), iron: rgb(0x3b3b3d), panel: rgb(0x9c5736), sky: rgb(0xb9c6c9) };
   const roadPts = walk.roads.flatMap((r) => r.pts.slice(1).flatMap((b, i) => { const a = r.pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); return Array.from({ length: n }, (_, k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }));
   const rot = Math.atan2(town.transform.b, town.transform.a);
@@ -256,7 +240,6 @@ async function main() {
   function setYear(y, jump) {
     year = y; $('year').value = y; $('yearout').textContent = y; $('yearbig').textContent = y; $('year').setAttribute('aria-valuetext', y);
     for (const { on, o } of timed) for (const m of o) m.visible = !!on(y);
-    for (const F of forest) { F.m.count = y >= 2010 ? F.all : y >= 1994 ? F.tall : 0; F.m.visible = F.m.count > 0; }
     outCol.array.set(y >= 1994 ? wooded : plain); outCol.needsUpdate = true;
     for (const B of built) { const s = stateAt(B.b.spans, y), show = s === 'solid' || s === 'probable'; B.state = s; B.to = show ? 1 : 0; if (jump) B.k = B.to; if (show) for (const m of B.m) { m.material = matFor(m.userData.key, m.userData.map, s === 'probable'); m.castShadow = s === 'solid'; } }
     [...$('shots').children].forEach((b, i) => b.setAttribute('aria-selected', String(K.shots[i].year === y)));
@@ -320,28 +303,28 @@ async function main() {
   // ---------- drawing ----------
   const foot = document.querySelector('footer'), size = () => { const w = innerWidth, h = innerHeight - foot.offsetHeight; document.documentElement.style.setProperty('--foot', foot.offsetHeight + 'px'); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 74 : 62; camera.updateProjectionMatrix(); dirty = true; };
   addEventListener('resize', size); size();
-  let last = performance.now(), aimAt = 0;
+  let last = performance.now(), aimAt = 0, moved = false;
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const gap = (now - last) / 1000, dt = Math.min(.05, gap); last = now;
     const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - joy.y, s = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + joy.x, turn = (keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0), v = (keys.has('KeyE') || keys.has('Space') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0) + lift;
     const run = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.6 : 1, sp = (me.fly ? clamp((me.y - hAt(me.x, me.z)) * .5, 9, 70) : 4) * run * dt;
     if (turn) { me.yaw += turn * 1.5 * dt; dirty = true; } if (f || s) { step(s * sp, f * sp); dirty = true; } if (me.fly && v) { me.y += v * sp; dirty = true; }
     const g = hAt(me.x, me.z); if (me.fly) me.y = clamp(me.y, g + 1.65, g + 900); else { const y = g + EYE; if (Math.abs(y - me.y) > .002) { me.y += (y - me.y) * Math.min(1, dt * 12); dirty = true; } }
     for (const B of built) { if (B.k !== B.to) { B.k = B.to > B.k ? Math.min(1, B.k + dt * 1.6) : Math.max(0, B.k - dt * 1.6); dirty = true; } B.grp.visible = B.k > 0; B.grp.scale.y = Math.max(.001, B.k * B.k * (3 - 2 * B.k)); }
     if (dirty) {
-      dirty = false; camera.position.set(me.x, me.y, me.z); camera.rotation.set(me.pitch, me.yaw, 0); dome.position.set(me.x, me.y - 40, me.z);
+      dirty = false; camera.position.set(me.x, me.y, me.z); camera.rotation.set(me.pitch, me.yaw, 0);
       const R = me.fly ? clamp((me.y - g) * 2.2, 90, 330) : 75, sc = sun.shadow.camera, snap = R / 512, fx = me.x - Math.sin(me.yaw) * R * .6, fz = me.z - Math.cos(me.yaw) * R * .6;
       if (sc.right !== R) { Object.assign(sc, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 1400 }); sc.updateProjectionMatrix(); }
       sun.target.position.set(Math.round(fx / snap) * snap, g, Math.round(fz / snap) * snap); sun.position.copy(sun.target.position).addScaledVector(SUN, 600);
-      camera.updateMatrixWorld(); renderer.render(scene, camera); if (now - aimAt > 140) { aimAt = now; look(); } else setTimeout(() => { look(); }, 160);
-    }
+      camera.updateMatrixWorld(); land.before(camera, year, dt); renderer.render(scene, camera); if (moved && !Q.has('shot') && land.pace(gap)) size(); moved = true; if (now - aimAt > 140) { aimAt = now; look(); } else setTimeout(() => { look(); }, 160);
+    } else moved = false;
     requestAnimationFrame(frame);
   }
   goto(K.places.find((p) => p.id === (Q.get('at') || 'mainwest')) || K.places[0]);
   if (Q.get('pos')) { const [x, z, yaw, pitch, alt] = Q.get('pos').split(',').map(Number); Object.assign(me, { x, z, yaw: yaw * Math.PI / 180, pitch: (pitch || 0) * Math.PI / 180 }); me.y = hAt(x, z) + (alt || EYE); setMode(!!alt); me.pitch = (pitch || 0) * Math.PI / 180; }
   setYear(clamp(+(Q.get('year') || 2026), 1851, 2026), true);
   if (Q.get('card')) openCard(built.find((B) => B.b.id === Q.get('card') && stateAt(B.b.spans, year)));
-  requestAnimationFrame(frame);
-  window.__walk = { me, built, setYear, step, hAt, renderer, inside, get year() { return year; } }; window.__ready = true;
+  land.hazeAll(); requestAnimationFrame(frame);
+  window.__walk = { me, land, built, setYear, step, hAt, renderer, inside, get year() { return year; } }; window.__ready = true;
 }
 main().catch((e) => { console.error(e); window.__error = String(e); window.__ready = true; });

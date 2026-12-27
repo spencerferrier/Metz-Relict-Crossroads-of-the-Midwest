@@ -1,6 +1,6 @@
 # Metz: Relict Crossroads of the Midwest
 
-An interactive about Metz, a crossroads village in Steuben County, Indiana. It draws the village on its real ground, at true scale, at six moments from before the village (about 1849) to today. A year slider adds and removes buildings by their dates, and you can step back from the village to the countryside around it and to the county. You can also [walk or fly through the village](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/walk.html) in 1854, 1880, today or any year between. The walk is a first pass with placeholder buildings.
+An interactive about Metz, a crossroads village in Steuben County, Indiana. It draws the village on its real ground, at true scale, at six moments from before the village (about 1849) to today. A year slider adds and removes buildings by their dates, and you can step back from the village to the countryside around it and to the county. You can also [walk or fly through the village](https://spencerferrier.github.io/Metz-Relict-Crossroads-of-the-Midwest/walk.html) in 1854, 1880, today or any year between. The walk is a first pass with placeholder buildings. Its trees stand where the 2017 laser survey found them, but their kinds are typical of the area, not recorded.
 
 Metz was once a busy small town with stores, mills, a post office, churches and a school. Most of that is gone. What is left, the streets, the church, the school building and some old houses, are layers from earlier times, like writing on a page that has been scraped and written over. Today Metz is a quiet place inside a busy working landscape of big farms and highways, run on oil and gas.
 
@@ -46,4 +46,4 @@ GitHub Pages serves the `docs/` folder of `main` at https://spencerferrier.githu
 
 ## Credits
 
-The 3D engine and drawing style come from Spencer's earlier series, Where the Cloud Lands.
+The 3D engine and drawing style come from Spencer's earlier series, Where the Cloud Lands. The walk's trees, sky, and light (`src/lib/nature/` and `src/tex/`) come from his [Fish Creek through time](https://github.com/spencerferrier/Watersheds-3D).
