@@ -289,6 +289,13 @@ for k, ring, h, roof, spans in LOST:
     bld(k, k, spans, ring=ring, h=h, roof=roof,
         extra={"obb": {"c": [round(sum(xs) / 4, 2), round(sum(zs) / 4, 2)], "w": round(max(xs) - min(xs), 2), "l": round(max(zs) - min(zs), 2), "ang": 0.0}})
 
+# The ball field backstop, remembered by Spencer Ferrier from the 1990s at the corner of the school lane and Main Street. Metz had a
+# baseball team by 1921 (yearbooks of 1922, 1952 and 1953), so it is drawn pale before the 1980s. Position good to about 30 ft.
+# ang is the way it faces, northeast across the open field. First and last years not found.
+bx, bz = P(512, 62)
+bld("M105", "M105", [[1950, 1980, "probable"], [1980, 2000, "solid"]], ring=[[round(bx + a, 2), round(bz + b, 2)] for a, b in ((-4, -4), (4, -4), (4, 4), (-4, 4), (-4, -4))],
+    h=17, roof="backstop", extra={"obb": {"c": [round(bx, 2), round(bz, 2)], "w": 2.1, "l": 8.4, "ang": 0.7854}})
+
 # Mapped buildings with no outline today, placed from the two sheets (local ft). A symbol gives a position, not a size, so
 # they take the schematic forms used for the 1880 plat symbols. Each position is corrected by the offset of the matched
 # symbols beside it; good to about 25 ft. After the 1961 field check their fate is not found, except where noted.

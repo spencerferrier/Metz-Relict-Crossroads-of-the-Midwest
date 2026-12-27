@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { loadJSON, loadCase } from './lib/text.js';
 import { schoolParts, toPlate } from './lib/school-shape.js';
+import { bars, panels, place, POST } from './lib/backstop.js';
 import { nature, ground as makeLand } from './lib/nature/index.ts';
 
 const FT = 0.3048, $ = (id) => document.getElementById(id);
@@ -126,9 +127,10 @@ async function main() {
 
   // ---------- buildings ----------
   const TEX = { plain: ground('#cfc9bd', 3, .08, 3000), white: siding('#f1efe8'), tan: siding('#cdbb9b'), board: upright('#9b8f80', 10), metal: upright('#dcdedd', 16), redbrick: brick('#8f4a3a'), stone: brick('#8b7768'), orangebrick: brick('#b5673f') };
+  TEX.fence = canvasTex(64, 64, .3, .3, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#c3c9cb'; g.lineWidth = 7; for (const [a, b] of [[0, 1], [1, 0]]) for (const d of [-1, 0, 1]) { g.beginPath(); g.moveTo(d * w, a * h); g.lineTo((d + 1) * w, b * h); g.stroke(); } });
   const ROOF = { gray: shingle('#77736e'), red: shingle('#8d3b30'), board: upright('#8c8072', 14) };
-  const mats = {}; const matFor = (key, map, ghost) => (mats[key + ghost] ||= land.haze(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, vertexColors: key === 'detail', ...(ghost ? { transparent: true, opacity: .42, depthWrite: false } : {}) })));
-  const C = { trim: rgb(0xfaf9f4), glass: rgb(0x33424c), door: rgb(0x6b5442), big: rgb(0xc9cbc8), stone: rgb(0x9a958b), stain: rgb(0x8a4a3c), brick: rgb(0x8f4a3a), iron: rgb(0x3b3b3d), panel: rgb(0x9c5736), sky: rgb(0xb9c6c9) };
+  const mats = {}; const matFor = (key, map, ghost) => (mats[key + ghost] ||= land.haze(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, vertexColors: key === 'detail', ...(key === 'fence' ? { transparent: true, depthWrite: false } : {}), ...(ghost ? { transparent: true, opacity: .42, depthWrite: false } : {}) })));
+  const C = { trim: rgb(0xfaf9f4), glass: rgb(0x33424c), door: rgb(0x6b5442), big: rgb(0xc9cbc8), stone: rgb(0x9a958b), stain: rgb(0x8a4a3c), brick: rgb(0x8f4a3a), iron: rgb(0x3b3b3d), panel: rgb(0x9c5736), pipe: rgb(0x9da4a7), sky: rgb(0xb9c6c9) };
   const roadPts = walk.roads.flatMap((r) => r.pts.slice(1).flatMap((b, i) => { const a = r.pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); return Array.from({ length: n }, (_, k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }));
   const rot = Math.atan2(town.transform.b, town.transform.a);
   const partsOf = (b) => {
@@ -146,7 +148,13 @@ async function main() {
     const { b, parts } = B, look = b.old === 'M40' ? { wall: 'orangebrick' } : b.old === 'M53' ? { wall: 'orangebrick', banks: 'open' } : walk.looks[b.id] || {}, W = new Faces(), R = new Faces(), X = new Faces(), kin = FAM.find((f) => f.includes(b.id)) || [b.id], near = built.filter((o) => kin.includes(o.b.id)).flatMap((o) => o.parts);
     if (B.base === undefined) { const hs = parts.flatMap((p) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => hAt(p.c[0] + s * p.w / 2, p.c[1] + t * p.l / 2))); B.base = hs.reduce((a, v) => a + v, 0) / hs.length; }
     const small = b.text === 'osm_garage' || (b.text === 'osm_building' && parts[0].w * parts[0].l < 95);
-    if (b.old === 'M40') {   // the school in its first form, from photographs
+    if (b.roof === 'backstop') {   // chain link on pipe
+      const at = place(b.obb), D = (p, q) => Math.hypot(...p.map((v, i) => v - q[i])) * FT;
+      for (const [p, q] of bars) { const a = new THREE.Vector3(...at(p)), c = new THREE.Vector3(...at(q)), d = c.clone().sub(a).normalize(), s = new THREE.Vector3().crossVectors(d, Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).normalize(), t = new THREE.Vector3().crossVectors(d, s), r = POST * FT * .9, z = [0, 0];
+        const ring = (o) => [0, 1, 2, 3, 4, 5].map((i) => o.clone().addScaledVector(s, Math.cos(i * Math.PI / 3) * r).addScaledVector(t, Math.sin(i * Math.PI / 3) * r).toArray()), A = ring(a), E = ring(c);
+        for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; X.quad(A[i], A[j], E[j], E[i], z, z, z, z, C.pipe); } }
+      for (const [p, q, r, s] of panels) { const l = D(p, q), h = D(p, s); W.quad(at(p), at(q), at(r), at(s), [0, 0], [l, 0], [l, h], [0, h]); }
+    } else if (b.old === 'M40') {   // the school in its first form, from photographs
       const at = toPlate(b.obb);
       for (const q of schoolParts(-4)) {
         const P = (a, z, k) => (q.axis === 'x' ? at(k, a, z) : at(a, k, z)), F = q.m === 'brick' ? W : q.m === 'roof' ? R : X, col = F === X ? C[q.m] : null, V = q.pts.map(([a, z]) => new THREE.Vector2(a, z)), n = q.pts.length;
@@ -219,7 +227,7 @@ async function main() {
       }
     });
     B.grp = new THREE.Group(); B.grp.position.y = B.base; B.k = 0; B.to = 0;
-    B.m = [[W, look.wall || 'white', TEX], [R, look.roof || 'gray', ROOF], [X, 'detail', null]].filter(([f]) => f.p.length).map(([f, key, set]) => { const m = new THREE.Mesh(f.geo()); m.userData = { B, key: (set === ROOF ? 'r' : '') + key, map: set ? set[key] : null }; m.receiveShadow = true; B.grp.add(m); picks.push(m); return m; });
+    B.m = [[W, b.roof === 'backstop' ? 'fence' : look.wall || 'white', TEX], [R, look.roof || 'gray', ROOF], [X, 'detail', null]].filter(([f]) => f.p.length).map(([f, key, set]) => { const m = new THREE.Mesh(f.geo()); m.userData = { B, key: (set === ROOF ? 'r' : '') + key, map: set ? set[key] : null }; m.receiveShadow = true; B.grp.add(m); picks.push(m); return m; });
     B.box = new THREE.Box3().setFromObject(B.grp); scene.add(B.grp);
   }
 
@@ -304,7 +312,7 @@ async function main() {
     const b = B.b, t = wording(b), R = T.builtRules, seen = b.est ? R.est.replace('{y}', b.est) : b.osm != null && !T.buildings[b.id]?.built ? (b.map38 ? R.map38 : b.map60 ? (b.seen51 ? R.map60by51 : R.map60) : b.seen51 ? R.seen51 : b.seen60 ? R.seen60 : b.seen94 ? R.seen94 : b.spans[0][0] >= 1995 ? R.after94 : R.unknown) : t.built;
     $('info').hidden = true; $('cname').textContent = t.name;
     $('cfields').innerHTML = [[U.use, t.use], [U.built, seen], [U.gone, t.gone ?? (b.osm != null ? R.gone : null)]].filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-    const known = walk.looks[b.id] && ['measured', 'outline'].includes(B.fit) && b.id !== 'M54'; $('cbasis').textContent = K.basis[b.roof === 'tower' ? 'tower' : B.fit + (known ? 'Look' : '')] + (B.state === 'probable' && B.b.id[0] !== 'H' ? ' ' + K.basis.probable : ''); $('cnote').textContent = t.note || '';
+    const known = walk.looks[b.id] && ['measured', 'outline'].includes(B.fit) && b.id !== 'M54'; $('cbasis').textContent = K.basis[b.roof === 'tower' ? 'tower' : b.roof === 'backstop' ? 'memory' : B.fit + (known ? 'Look' : '')] + (B.state === 'probable' && B.b.id[0] !== 'H' ? ' ' + K.basis.probable : ''); $('cnote').textContent = t.note || '';
     const L = $('clink'); L.hidden = !(t.cutaway || t.mills); L.textContent = t.mills ? U.mills : U.cutaway; L.href = t.mills ? './mills.html#' + t.mills : './school.html';
     $('card').hidden = false; $('card').scrollTop = 0;
   }

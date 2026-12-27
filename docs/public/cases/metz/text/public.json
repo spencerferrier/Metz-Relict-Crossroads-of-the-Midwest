@@ -615,6 +615,13 @@
     "gone": "After 1994, year not known",
     "note": "East of the side lane, traced from a 1960s aerial photograph. A roof is still there in 1994, and nothing stands there today."
    },
+   "M105": {
+    "name": "Baseball backstop",
+    "use": "Ball field backstop",
+    "built": "Not known, standing in the 1990s",
+    "gone": "Not known, not standing today",
+    "note": "It stood at the corner of the school lane and Main Street and faced the open field. Metz had a baseball team by 1921. The 1951–52 team went 3–4, won a playoff, and reached the county finals. Whether a backstop stood here that early is not known, so it is drawn pale before the 1980s. Its size and exact spot are a best guess."
+   },
    "M66": {
     "name": "House",
     "use": "House",
@@ -1057,6 +1064,7 @@
     "symbol": "The place is documented to within about 25 feet. Size, height, and look are inferred.",
     "traced": "Place and outline are documented. Height and look are inferred.",
     "old": "Place, outline, brick walls, curved tops, windows, and chimney follow photographs. The heights are estimated. When the pitched roof of today was added is not known.",
+    "memory": "The place comes from memory. The exact spot, size, and look are inferred.",
     "probable": "Whether it stood in this year is inferred.",
     "oldPlain": "Place, outline, brick walls, pitched roof, and large windows are documented. The height and the spacing of the windows are inferred.",
     "guess": "The lot is documented. The home itself, its date, size, and look are inferred.",

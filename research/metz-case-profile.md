@@ -884,3 +884,15 @@ How the sites were chosen: the order is recorded, the lots are not. The south si
 - **Correction**: an earlier version of this file dated the contract notice December 25, 1915. That is the date archive.org gives the bound volume. The notice is in the issue of July 31.
 - **The Metz Store**: 1922 is the year of its yearbook advertisement (GR22), not a building date. No separate earlier building is drawn on that lot.
 - **Citizens Bank**: stays off the map until a deed or photograph places it.
+
+## Baseball at Metz (added 2026-12-27)
+
+| Fact | Value | Status | Source |
+|---|---|---|---|
+| Backstop | stood at the corner in the 1990s, and "through when I was a kid." Read as the northeast corner of the school lane and Main Street, from the picture sent with the note | reported | Spencer Ferrier, 2026-12-27 |
+| First and last years of the backstop | not found. Drawn pale from 1950, solid from 1980 to 2000, a choice for the slider and not a record | inferred | |
+| The open field | the ground east of the lane and north of Main is open in 1994 and in 1951. In 1951 a light, rounded patch about 120 ft across lies near E 700, N 250. It could be a worn infield, which is not proved | documented (field), inferred (use) | GE 1994; 1951 aerial |
+| The game | played by the 1921-22 school year, when the domestic science class sewed the suits | documented | GR22 |
+| 1951-52 season | 3-4 in seven games, then a 9-5 playoff win over Salem, a 6-4 tourney win over Flint, and a 15-5 loss to Orland in the county finals | documented | MH52, p. 36 |
+| 1952-53 season | runner-up to Flint in the county tourney | documented | MH53 |
+| Where home games were played | not found | | |

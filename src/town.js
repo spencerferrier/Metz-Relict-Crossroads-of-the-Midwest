@@ -15,6 +15,7 @@ import { terrainModel } from './lib/terrain.js';
 import { COLORS } from './lib/parts.js';
 import { buildLinePlate } from './levels.js';
 import { schoolParts, toPlate } from './lib/school-shape.js';
+import { bars, panels, place, POST } from './lib/backstop.js';
 
 const FT = 0.3048;
 const $ = (id) => document.getElementById(id);
@@ -221,6 +222,13 @@ async function main() {
         box(10.4, 0, 25); box(11.4, 25, 25.6); box(9.9, 25.6, 35); box(11.6, 35, 35.7); box(9.3, 35.7, 46); box(12.6, 46, 47);
         const sg = new THREE.ConeGeometry(3.9 * FT, 18 * FT, 8); sg.rotateY(Math.PI / 8); sg.translate(tx, base + 56 * FT, tz); parts.push(sg);
         top = base + 65 * FT;
+      } else if (b.roof === 'backstop') {
+        // pipe and a coarse lattice for the chain link, in one mesh
+        const at = place(b.obb), pos = [], lerp = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+        const rod = (p, q, r) => { const a = new THREE.Vector3(...at(p)), c = new THREE.Vector3(...at(q)), n = a.distanceTo(c), gm = new THREE.BoxGeometry(r, n, r).toNonIndexed(); gm.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.clone().sub(a).normalize())); gm.translate((a.x + c.x) / 2, base + (a.y + c.y) / 2, (a.z + c.z) / 2); pos.push(...gm.attributes.position.array); };
+        for (const [p, q] of bars) rod(p, q, POST * 1.6);
+        for (const [p, q, r, s] of panels) for (let i = 1; i < 6; i++) { rod(lerp(p, q, i / 6), lerp(s, r, i / 6), 0.05); rod(lerp(p, s, i / 6), lerp(q, r, i / 6), 0.05); }
+        const gm = new THREE.BufferGeometry(); gm.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gm.computeVertexNormals(); parts.push(gm); top = base + 17 * FT;
       } else if (b.roof === 'flat') {
         const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
         const gm = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
@@ -255,6 +263,9 @@ async function main() {
       grp.add(m, solidE, dashE);
       return { m, solidE, dashE };
     });
+    if (b.roof === 'backstop') {   // a wire fence is hard to tap, so an unseen box answers for it
+      const m = new THREE.Mesh(new THREE.BoxGeometry(8, 6, 8), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); m.position.set(b.obb.c[0], base + 3, b.obb.c[1]); m.userData = { bid: b.id, grp }; pickables.push(m); grp.add(m);
+    }
     // rise and fall from the building's base
     grp.position.y = base; grp.children.forEach((o) => { o.position.y -= base; });
     g.add(grp);
@@ -582,6 +593,8 @@ async function main() {
       st.el.style.display = v.z > 1 || x < 0 || x > w || y < 0 || y > h ? 'none' : '';
       st.el.style.left = x + 'px'; st.el.style.top = y + 'px';
     }
+    // the year, the compass and the buttons keep clear space, and nothing on the map may touch them
+    const box = labelsEl.getBoundingClientRect(), keep = ['yearbig', 'compass', 'compassN', 'reset', 'walklink'].map((id) => $(id)).filter((e) => e && e.offsetParent !== null).map((e) => { const r = e.getBoundingClientRect(); return { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }; });
     for (const grp of Object.values(chipGroups)) {
       const live = level === 'place' ? grp.filter((c) => stateAt(c.spans, year) === 'solid') : [];
       grp.forEach((c) => { if (!live.includes(c)) c.el.style.display = 'none'; });
@@ -593,13 +606,15 @@ async function main() {
         const bw = c.el.offsetWidth || 120;
         x = Math.max(bw / 2 + 4, Math.min(w - bw / 2 - 4, x));
         y = Math.max(14, Math.min(h - 30, y));
+        const bh = (c.el.offsetHeight || 22) / 2;
+        for (const k of keep) if (x - bw / 2 < k.right + 5 && x + bw / 2 > k.left - 5 && y - bh < k.bottom + 4 && y + bh > k.top - 4) y = (k.top + k.bottom) / 2 < h / 2 ? k.bottom + bh + 5 : k.top - bh - 5;
         c.el.style.display = v.z > 1 ? 'none' : '';
         c.el.style.left = x + 'px'; c.el.style.top = y + 'px';
       });
     }
     // no doubled or overlapping labels: chips and sites keep their place, a label that would touch
     // one already shown, or run off the view, is hidden for this frame
-    const box = labelsEl.getBoundingClientRect(), placed = [];
+    const placed = keep.map((k) => ({ left: k.left + box.left, right: k.right + box.left, top: k.top + box.top, bottom: k.bottom + box.top }));
     const chipEls = level === 'place' ? Object.values(chipGroups).flat().map((c) => c.el) : LV[level].sites.map((st) => st.el);
     const lbEls = LB.filter((L) => L.lvl === level).map((L) => L.el);
     for (const el of [...chipEls, ...lbEls]) {
