@@ -270,7 +270,7 @@
     "button": "1985",
     "name": "After the school",
     "range": "1970s to about 1990",
-    "caption": "The high school closed in 1957 and the grade school in 1959, and the students went to Angola and Hamilton. The post office had already closed in 1943, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which stood from at least 1938 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
+    "caption": "The high school closed in 1957 and the grade school in 1959, and the students went to Angola and Hamilton. The post office, which had closed once in 1943, closed for good in 1959, and mail came out from Angola on a rural route. A photograph from the 1970s or 1980s shows a two-story brick store building in two joined parts, a frame store, and a garage. The brick building was probably the two-part block on the southeast corner, which stood from at least 1938 until it was gone by 1994. The frame store and garage have not been placed yet. By the 1990s the school building was being used for freight storage.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -345,21 +345,29 @@
     },
     {
      "name": "Mount Pleasant Lodge No. 239, IOOF",
-     "note": "Chartered in 1865. Its hall is not found."
+     "note": "Chartered in 1865. By 1902 it had the Odd Fellows block, on the north side of Main Street, with a general store in it."
+    },
+    {
+     "name": "Main Street in 1902",
+     "note": "Slide to 1902 to see the shops a newspaper named that May, walking down East Main Street. Thirteen of its nineteen businesses are placed, in the order it gives. The other six have no known place. They are a second blacksmith, a sawmill, a shoe repair shop, a doctor, a milliner, and a photographer somewhere to the west."
     }
    ],
    "D": [
     {
-     "name": "Main Street in 1902",
-     "note": "A newspaper walk down East Main Street names seventeen businesses. On the south side, from east to west, were a blacksmith, a barber who sold a few groceries, a harness shop, a drugstore, a meat market, the old Ferrier store building, a hardware store, and a photographer. On the north side were the Metz hotel and, east of it, a big general store and a farm implement store. The town also had a second blacksmith, a sawmill, a shoe repair shop, a doctor, a hat maker, two churches, and two schoolhouses. Which lot each stood on is not known."
+     "name": "Shops of the 1910s to the 1930s",
+     "note": "The Citizens Bank opened in 1919 and lasted until about 1935. A small power plant served about a dozen customers from 1915, and Shirley Fee, who later owned it, ran the feed mill for many years. Ted and Don Hand kept an ice cream parlor. Where these stood is not known."
     },
     {
      "name": "Shops among the houses, 1936",
      "note": "A 1936 highway survey marks thirteen small stores or businesses in the village, along with single houses and rows of houses. The 1938 survey places the buildings but does not say which ones were shops."
     },
     {
+     "name": "Shops of the 1950s",
+     "note": "Yearbooks and a county history name the Metz Hardware, the Metz General Store, the Metz Dairy Barr with groceries and meats, a Sinclair gas station run by Will Harris, a tire repair shop, and a painter and roofer. Only the hardware store is placed, on the southeast corner, and that is a best guess."
+    },
+    {
      "name": "Post office",
-     "note": "Closed July 31, 1943, when the postmaster resigned and no one took his place. For its last forty-eight years or so it was in the same building as the drugstore on the south side of Main Street."
+     "note": "It shared the drugstore building on the south side of Main Street from about 1895 until July 31, 1943, when the postmaster resigned and no one took his place. It was open again by 1955, with Weir Williams as postmaster, and closed for good in 1959. Where it stood after 1943 is not known."
     }
    ],
    "E": [
@@ -492,7 +500,7 @@
     "use": "Apartments, once Hunter Grocery and Department Store",
     "built": "Not known, standing by 1938",
     "gone": "Standing",
-    "note": "Two stories, frame, with a low hipped roof, on the northeast corner. It was Hunter Grocery and Department Store before it became apartments. Dates not known."
+    "note": "Two stories, frame, with a low hipped roof, on the northeast corner. A newspaper of 1902 puts the Metz hotel here, so the building may have begun as the hotel. It was Hunter Grocery and Department Store before it became apartments. Dates not known."
    },
    "M48w": {
     "name": "Metz Apartments, east wing",
@@ -579,25 +587,25 @@
     "use": "Not found"
    },
    "M62": {
-    "name": "Store block, west part",
-    "use": "Probably stores",
+    "name": "Metz Hardware",
+    "use": "Probably hardware store",
     "built": "Not known, standing by 1938",
     "gone": "Gone by April 1994",
-    "note": "Half of a two-part block on the southeast corner, traced from a 1960s aerial photograph. It is probably the two-story brick building in a photograph from the 1970s or 1980s. Today the corner is an empty lot with old sidewalks."
+    "note": "A newspaper named the shops on this side of Main Street in order in 1902, which puts it about here. Brady Swift had the first hardware store, by 1897. H. C. Allman kept it in 1902, when Nathaniel Pettit fixed clocks in the same building. Claire Wisner and Dwight Haughey followed, and it was still open in the 1950s, when it also sold gasoline. The outline is the west half of a two-part block traced from a 1960s aerial photograph. It is probably the two-story brick building in a photograph from the 1970s or 1980s. An empty lot with old walks marks the corner today."
    },
    "M63": {
-    "name": "Store block, east part",
-    "use": "Probably stores",
+    "name": "The Ferrier block",
+    "use": "Probably store and warehouse",
     "built": "Not known, standing by 1938",
     "gone": "Gone by April 1994",
-    "note": "The east half of the block on the southeast corner, traced from a 1960s aerial photograph."
+    "note": "A newspaper named the shops on this side of Main Street in order in 1902, which puts it about here. The newspaper called it an old emporium of trade. In 1902 the general store across the street used it as a warehouse, and George Sutton kept a barbershop in its east room. Whether the block standing in 1938 is the same building is not known. The outline is traced from a 1960s aerial photograph."
    },
    "M64": {
-    "name": "Building east of the storefront",
-    "use": "Not known",
+    "name": "Gilbert’s store",
+    "use": "Probably farm implement store",
     "built": "Not known, standing by 1951",
     "gone": "Gone by April 1994",
-    "note": "Part of the row of buildings on the northeast corner, traced from a 1960s aerial photograph."
+    "note": "J. C. Gilbert sold farm machinery here in 1902, next east of the general store, and he later sold furniture. The outline is traced from a 1960s aerial photograph. Whether the building seen then is his is not known."
    },
    "M65": {
     "name": "Light-roofed building",
@@ -628,11 +636,11 @@
     "note": "A 20 by 50 foot addition on the north side, paid for partly by crops the church members raised on rented farms. The inside of the church was turned to face north at the same time."
    },
    "M60": {
-    "name": "House or shop",
-    "use": "House or shop",
+    "name": "The Burch store",
+    "use": "Probably harness shop, later a grocery",
     "built": "Not known, standing by 1938",
     "gone": "Between 1961 and 1994",
-    "note": "Standing in 1938 and in 1960. A concrete slab with a low stone wall marks the spot today. Its size and shape are a best guess."
+    "note": "A newspaper named the shops on this side of Main Street in order in 1902, which puts it about here. Martin Burch had a harness shop in 1902 and also repaired shoes. Leota Ferrier later moved her store into his old building, sold groceries and bought cream there, and closed it in 1942. A building stood here in 1938 and in 1960. A concrete slab with a low stone wall marks the spot today. Its size and shape are a best guess."
    },
    "M83": {
     "name": "House or shop",
@@ -807,6 +815,51 @@
     "built": "Not known, standing by 1938",
     "gone": "After 1961, by 1994",
     "note": "A metal garage stands on the spot today. Its size and shape are a best guess."
+   },
+   "S05": {
+    "name": "General store in the Odd Fellows block",
+    "use": "Probably general store",
+    "note": "Waller and Somerlott’s “mammoth general store” stood next to the hotel in 1902, in the Odd Fellows block. The Metz Store, run by C. D. Killinger, sold dry goods, shoes, and groceries in 1922, probably from the same place. Its size and shape are a best guess.",
+    "built": "Not known, open by 1902",
+    "gone": "Not known, before 1951"
+   },
+   "osm11": {
+    "name": "House where the meat market stood",
+    "use": "House. Probably the meat market in 1902",
+    "note": "A newspaper named the shops on this side of Main Street in order in 1902, which puts it about here. Ed Hand and his sons kept the meat market. Whether this house is the shop or came later is not known."
+   },
+   "osm12": {
+    "name": "The drugstore and post office",
+    "use": "Probably drugstore and post office",
+    "note": "A newspaper named the shops on this side of Main Street in order in 1902, which puts it about here. B. B. Goodale sold drugs, wallpaper, and paint here and was postmaster from 1896. J. L. Robinett ran the drugstore for many years and was postmaster from 1920 to 1943. The small building here today still has the false front of a shop. Whether it is the drugstore is not known."
+   },
+   "S01": {
+    "name": "Dally’s barbershop",
+    "use": "Barbershop with a few groceries",
+    "note": "Clyde Dally offered “a shave or a hair cut of the 1902 pattern.” The order of the shops is recorded. The exact spot, size, and shape are a best guess.",
+    "built": "Not known, open in 1902",
+    "gone": "Not known, before 1938"
+   },
+   "S02": {
+    "name": "Goodale’s furniture store",
+    "use": "Furniture store and undertaker",
+    "note": "John Goodale repaired furniture and buried the dead. The order of the shops is recorded. The exact spot, size, and shape are a best guess.",
+    "built": "Not known, open by 1897",
+    "gone": "Not known, before 1938"
+   },
+   "S03": {
+    "name": "Chandler’s feed store",
+    "use": "Feed store and grinder",
+    "note": "Winfield Chandler ground feed for farmers in 1902. The order of the shops is recorded. The exact spot, size, and shape are a best guess.",
+    "built": "Not known, open in 1902",
+    "gone": "Not known, before 1938"
+   },
+   "S04": {
+    "name": "Williams’s blacksmith shop",
+    "use": "Blacksmith",
+    "note": "Lon Williams, the son and grandson of blacksmiths, worked at the east end of the row in 1902. The order of the shops is recorded. The exact spot, size, and shape are a best guess.",
+    "built": "Not known, open by 1897",
+    "gone": "Not known, before 1938"
    }
   },
   "builtRules": {
@@ -1004,7 +1057,8 @@
     "probable": "Whether it stood in this year is inferred.",
     "oldPlain": "Place, outline, brick walls, pitched roof, and large windows are documented. The height and the spacing of the windows are inferred.",
     "guess": "The lot is documented. The home itself, its date, size, and look are inferred.",
-    "guess36": "That more homes stood in this quarter is documented. The spot, date, size, and look of this one are inferred."
+    "guess36": "That more homes stood in this quarter is documented. The spot, date, size, and look of this one are inferred.",
+    "shop": "The shop and its place in the row are documented. The exact spot, size, height, and look are inferred."
    },
    "method": [
     "The ground, the roofs, and the trees come from an airborne laser survey flown in March and April 2017. About two-thirds of the buildings standing today carry a measured roof, and the others keep an estimated one.",
@@ -1013,6 +1067,80 @@
     "Roads turn from dirt to gravel in 1919 and to pavement in 1994. Those two years are drawing choices, since the dates of the work are not known.",
     "A pale building is inferred for the year shown, because only one of two records has it, because the year falls between records, or because it is a home placed on a lot where a later map marks a building."
    ]
-  }
+  },
+  "shops": [
+   {
+    "b": "M62",
+    "name": "Hardware",
+    "from": 1897,
+    "to": 1955
+   },
+   {
+    "b": "M48",
+    "name": "Hotel",
+    "from": 1902,
+    "to": 1902
+   },
+   {
+    "b": "osm12",
+    "name": "Drugstore and post office",
+    "from": 1900,
+    "to": 1943
+   },
+   {
+    "b": "S05",
+    "name": "General store",
+    "from": 1902,
+    "to": 1922
+   },
+   {
+    "b": "M63",
+    "name": "Ferrier block",
+    "from": 1902,
+    "to": 1902
+   },
+   {
+    "b": "M64",
+    "name": "Farm implements",
+    "from": 1902,
+    "to": 1923
+   },
+   {
+    "b": "S04",
+    "name": "Blacksmith",
+    "from": 1897,
+    "to": 1902
+   },
+   {
+    "b": "M60",
+    "name": "Burch store",
+    "from": 1897,
+    "to": 1942
+   },
+   {
+    "b": "S02",
+    "name": "Furniture",
+    "from": 1897,
+    "to": 1902
+   },
+   {
+    "b": "osm11",
+    "name": "Meat market",
+    "from": 1897,
+    "to": 1902
+   },
+   {
+    "b": "S01",
+    "name": "Barber",
+    "from": 1902,
+    "to": 1902
+   },
+   {
+    "b": "S03",
+    "name": "Feed store",
+    "from": 1902,
+    "to": 1902
+   }
+  ]
  }
 }

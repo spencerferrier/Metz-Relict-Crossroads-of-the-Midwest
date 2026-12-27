@@ -825,3 +825,43 @@ archive.org and tnmaccess.nationalmap.gov are blocked from the shell. Neither st
 | Businesses at Metz in the advertisements, 1922 | The Metz Store (dry goods, shoes, groceries), Citizens Bank, J. L. Robinett (drugs and school supplies), S. D. Fee (feed ground) | documented | GR22 | 1922 |
 | Businesses at Metz in the advertisements, 1952 and 1953 | Metz Hardware, Metz General Store, a tire repair, a painter and roofer, Metz Dairy Barr (groceries and meats, 1953) | documented | MH52; MH53 | 1952; 1953 |
 | Other advertisers | most are from Angola, Edon and nearby towns in all three books | documented | GR22; MH52; MH53 | 1922 to 1953 |
+
+## Main Street businesses located (added 2026-12-27)
+
+Sources added: **SR1902**, "Metz in 1902," *Steuben Republican*, May 14, 1902, p. 4, col. 3, transcribed in *Steuben County Genealogical Society Quarterly* 8, no. 4 (Winter 2003). **H1955**, Harvey W. Morley, ed., *The 1955 History of Steuben County, Indiana*. **GCD1897**, *Gazetteer and Complete Directory of Steuben County, Ind.*, 1897. **ENR1915**, *Engineering Record*, December 25, 1915. **CFC1935**, *Commercial and Financial Chronicle*, November 30, 1935. All read on archive.org.
+
+The 1902 walk is the full text of the column reprinted in the church history. It adds two shops that copy left out (the feed store and the furniture store) and names the Odd Fellows block.
+
+| Shop, west to east | Site in the model | Status | Source | Date |
+|---|---|---|---|---|
+| Hardware, H. C. Allman; Nathaniel Pettit fixing clocks | M62, west half of the southeast corner block | documented (order); inferred (site) | SR1902 | 1902 |
+| Ferrier block, warehouse of Waller and Somerlott; George Sutton, barber, in the east room | M63, east half of that block | documented (order); inferred (site) | SR1902 | 1902 |
+| Meat market, Ed Hand | site of the house osm11 | documented (order); inferred (site) | SR1902 | 1902 |
+| Drugstore and post office, B. B. Goodale, later J. L. Robinett | osm12, a small false-front building still standing | documented (order); inferred (site) | SR1902; GCD1897; H1955 | 1897 to 1943 |
+| Harness shop, Martin Burch; later Leota Ferrier's grocery and cream station in "the old Martin Burch store building," closed 1942 | M60, on the 1938 and 1960 sheets | documented (order, reuse); inferred (site) | SR1902; H1955 | 1897 to 1942 |
+| Barber, Clyde Dally | S01 | documented (order); inferred (site) | SR1902 | 1902 |
+| Furniture and undertaking, John Goodale | S02 | documented (order); inferred (site) | SR1902; GCD1897 | 1897, 1902 |
+| Exchange and feed store, Winfield Chandler | S03 | documented (order); inferred (site) | SR1902 | 1902 |
+| Blacksmith, Lon Williams | S04 | documented (order); inferred (site) | SR1902; GCD1897 | 1897, 1902 |
+| North side: Metz Hotel, Melvin Gaskill (Marvin in the reprint) | M48, northeast corner | documented (order); inferred (same building) | SR1902 | 1902 |
+| North side: Waller and Somerlott general store in the Odd Fellows block; probably The Metz Store of C. D. Killinger in 1922 | S05, next east of the hotel | documented (order); inferred (site, 1922 link) | SR1902; GR22 | 1902, 1922 |
+| North side: J. C. Gilbert, farm implements, later furniture | M64 | documented (order); inferred (site) | SR1902; H1955 | 1902 |
+
+How the sites were chosen: the order is recorded, the lots are not. The south side was matched to buildings on the 1938 sheet and to today's outlines. The Burch building was in use until 1942, so it should be on the 1938 sheet, and M60 is the next building there after osm11 and osm12. S01 to S04 fill the open frontage east of it. No 1938 symbol marks them, so they are drawn pale until 1938. The side lane at about 292 ft east is kept clear. The start year 1897 is the year of the directory, not a building date.
+
+| Known, site not found | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Citizens Bank | "a bank in Metz from 1919 until about 1935"; site not found. The one-story brick storefront beside the apartments (8012) looks like a small bank, a lead only | reported | H1955; GR22 | 1919 to about 1935 |
+| Hardware owners | Brady Swift, H. Allman, Claire Wisner, Dwight Haughey, then Wall (G. R. in H1955, V. R. in MH52); sold Standard and Shell gasoline | reported | H1955 | 1897 to 1955 |
+| Feed mill | Shirley Fee "operated a grist and feed mill for many years"; S. D. Fee in the 1922 advertisement | reported | H1955; GR22 | 1922 |
+| Power plant | started 1915 by Merl J. Mortorff, 25 hp, about a dozen customers; sold to Shirley Fee after three years; Metz Light and Power Company sold to Lake Shore Power July 1925 | reported | H1955 | 1915 to 1925 |
+| Ice cream parlor | Ted and Don Hand, bought by Leota Ferrier after 1926 | reported | H1955 | 1920s |
+| 1950s | Metz Hardware, Metz General Store, Metz Dairy Barr, Will Harris (Sinclair), tire repair, painter and roofer | documented | MH52; MH53; H1955 | 1952 to 1955 |
+| Telephone switchboard | first operated by Mary Sutton, then others | reported | H1955 | not found |
+
+- **Business count, 1902**: 19 (was 17), counting the doctor, both barbers and the clock mender, not the warehouse. The velocity line uses 19.
+- **Post office**: it closed July 31, 1943, but H1955 lists Metz as a fourth-class post office with Weir Williams as postmaster. So it reopened, and the 1959 closing in Forte is the final one. Reopening date and site not found. This settles conflict 1.
+- **School date (new conflict, not yet changed on screen)**: the site says 1919. ENR1915 reports the contract for a grade and high school at Metz awarded to J. C. Bontrager, Elkhart, at $25,000 (architects Ellwood and Ellwood). H1955 gives the consolidation vote and construction as 1915, a program in the new building in 1916, and a principal hired for "a new consolidated school" in 1916. The school was very likely built in 1915 and 1916.
+- **Gym date (new, not yet changed on screen)**: H1955, "A gymnasium was added to the school in 1936." CFC1935 reports Richland School Township construction bonds dated November 25, 1935.
+- **1880 school**: H1955 says a small frame schoolhouse was built in the village in the early 1870s on the site of the present school and was a dwelling by 1955.
+

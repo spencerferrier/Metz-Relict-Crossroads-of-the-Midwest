@@ -164,6 +164,7 @@ LOOKS = {
     'M53': dict(wall='orangebrick', banks='shut'), 'M40': dict(wall='metal', wainscot=1, bigdoor='s'), 'M47': dict(wall='metal', bigdoor='e'),
     'M48': dict(wall='white'), 'M48w': dict(wall='orangebrick', shop='s'), 'M56': dict(wall='redbrick', chimney=1),
     'M54': dict(wall='white', roof='red'), 'M87': dict(wall='stone', roof='red'), 'osm12': dict(wall='board', shop='n', falsefront='n'),
-    'osm53': dict(wall='tan', bigdoor='s'), 'M17': dict(wall='board', shed=1, roof='board'), 'M62': dict(wall='redbrick', shop='n'), 'M63': dict(wall='redbrick', shop='n')}
+    'osm53': dict(wall='tan', bigdoor='s'), 'M17': dict(wall='board', shed=1, roof='board'), 'M62': dict(wall='redbrick', shop='n'), 'M63': dict(wall='redbrick', shop='n'),
+    **{k: dict(wall='board', shop='n', falsefront='n') for k in ('S01', 'S02', 'S03', 'S04')}, 'S05': dict(wall='white', shop='s', falsefront='s')}
 print('ponds', len(ponds), 'roads', [(r['name'], len(r['pts'])) for r in roads])
 json.dump(dict(looks=LOOKS, ponds=ponds, roads=roads, roofs=roofs, trees=pack(near), farTrees=pack(far), outer=outer, lines=lines), open('src/cases/metz/geo/walk.json', 'w'), separators=(',', ':'))
