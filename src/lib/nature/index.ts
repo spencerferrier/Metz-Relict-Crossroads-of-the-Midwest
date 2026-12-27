@@ -59,16 +59,18 @@ export async function nature(gl: THREE.WebGLRenderer, scene: THREE.Scene, list: 
   // leaf edges are partly clear, and the canvas would let the page show through them: keep the canvas solid
   trees.group.traverse((o: any) => { if (o.material) Object.assign(o.material, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); });
   const haze = (m: THREE.Material) => { if (done.has(m)) return m; done.add(m); patch(m, 'metz', {}, () => { }); m.needsUpdate = true; return m; };
-  let level = touch ? 1 : 2, fresh = true, slow = 0, n = 0;
+  let level = touch ? 1 : 2, fresh = true, slow = 0, n = 0, reach = 0;
   const setLevel = (l: number) => { level = l; fresh = true; gl.setPixelRatio(Math.min(devicePixelRatio || 1, (touch ? RATIO_TOUCH : RATIO)[l])); sun.shadow.map?.dispose(); (sun.shadow as any).map = null; sun.shadow.mapSize.setScalar(LEVELS[l].shadow); };
   setLevel(level);
   return {
+    /** For the map's view from the air: how far trees are drawn, and how soon the haze begins (1 / metres). */
+    set far(v: number) { reach = v; }, set haze3(v: number) { G.uHaze.value = v; },
     sun, dir: G.uSun.value as THREE.Vector3, haze, get level() { return level; }, counts: () => trees.counts, cleared: () => clearing.counts(),
     hazeAll() { scene.traverse((o: any) => { if (o.material && !own.has(o)) for (const m of [o.material].flat()) haze(m); }); },
     /** Call before each drawing. dt is the time since the last one, in seconds. */
     before(cam: THREE.Camera, year: number, dt: number) {
       const q = LEVELS[level]; if (!still) G.uTime.value += Math.min(dt, .05); G.uCam.value.copy(cam.position); base.sync(); const now = sets(year);
-      trees.gather(cam.position, q, now, fresh); fresh = false; trees.range(cam.position, q.woods); trees.stage(0, 0, 1); clearing.update(cam, year, level, base.cover, hAt, (x, z, r) => past.free(0, x, z, r));
+      trees.gather(cam.position, q, now, fresh); fresh = false; trees.range(cam.position, Math.max(q.woods, reach)); trees.stage(0, 0, 1); clearing.update(cam, year, level, base.cover, hAt, (x, z, r) => past.free(0, x, z, r));
       for (const S of [...today, ...older]) if (S) for (const s of S.squares.values()) if (s.mesh) s.mesh.visible = now.includes(S) && s.mesh.userData.near;
     },
     /** Step down a level when moving stays below about 30 frames a second. Returns true when it did. */

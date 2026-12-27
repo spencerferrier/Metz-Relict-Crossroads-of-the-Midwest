@@ -1,9 +1,9 @@
 // Metz Interactive, Session 2: the crossroads plate in time.
-// One true-scale model of the village on the 2017 LiDAR (no vertical exaggeration), with every
-// street, lot and building drawn from src/cases/metz/geo/town.json (scripts/build-town.py).
+// The village and its countryside are seen from the air in the same scene the walk uses (src/lib/village.js), at true scale on
+// the 2017 LiDAR. Lots, labels and cards come from src/cases/metz/geo/town.json (scripts/build-town.py).
 // A year control raises and removes features by their spans; the six renderings are six years.
 // How a feature is drawn follows its evidence at that year (STF honest-drawing rules):
-//   solid -> solid; probable -> pale ghost; unknown -> dashed wireframe; gone -> faint, only with the toggle.
+//   solid -> solid; probable -> pale; gone -> faint, only with the toggle.
 // All wording comes from the text files (src/text, src/cases/metz/text); none is held here.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -11,11 +11,9 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { loadJSON, loadCase } from './lib/text.js';
-import { terrainModel } from './lib/terrain.js';
 import { COLORS } from './lib/parts.js';
 import { buildLinePlate } from './levels.js';
-import { schoolParts, toPlate } from './lib/school-shape.js';
-import { bars, panels, place, POST } from './lib/backstop.js';
+import { makeVillage } from './lib/village.js';
 
 const FT = 0.3048;
 const $ = (id) => document.getElementById(id);
@@ -29,19 +27,12 @@ function stateAt(spans, year) {
   return year >= last[1] ? 'after' : 'before';
 }
 
-// ---------- materials ----------
-const M = {
-  solid: () => new THREE.MeshLambertMaterial({ color: 0xece9e2 }),
-  probable: () => new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x8a8a8a, transparent: true, opacity: 0.66, depthWrite: false }),
-  unknown: () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.06, depthWrite: false }),
-  gone: () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, depthWrite: false }),
-};
-const EDGE = { solid: [0x3a3a3c, 1, 1.2], probable: [0x8e8e8e, 0.85, 1], unknown: [0x3a3a3c, 0.95, 1.3], gone: [0x9d978c, 0.6, 1] };
-
 async function main() {
   const { data, text } = await loadCase('metz');
   const T = text.town, U = T.ui;
-  const geo = await loadJSON('./cases/metz/geo/town.json');
+  $('title').textContent = T.title; $('hint').textContent = U.loading; $('stage').dataset.level = 'place';
+  const [geo, walk] = await Promise.all([loadJSON('./cases/metz/geo/town.json'), loadJSON('./cases/metz/geo/walk.json')]);
+  const coarse = matchMedia('(pointer:coarse)').matches;
   const W = geo.frame.size_ft * FT, D = W;
   const NOWY = 2026;
   const printView = new URLSearchParams(location.search).has('print');
@@ -70,7 +61,6 @@ async function main() {
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(COLORS.sky);
-  scene.fog = new THREE.Fog(COLORS.sky, 1600, 3200);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d5cc, 1.75));
   const sun = new THREE.DirectionalLight(0xffffff, 1.5);
   sun.position.set(-260, 420, 150);
@@ -79,40 +69,20 @@ async function main() {
   Object.assign(sun.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300, near: 10, far: 1200 });
   sun.shadow.bias = -0.0006;
   scene.add(sun);
-  const table = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshBasicMaterial({ color: COLORS.sky }));
-  table.rotation.x = -Math.PI / 2; table.position.y = -18.2;
-  scene.add(table);
 
-  // ---------- terrain and plinth ----------
-  const g = new THREE.Group();
-  scene.add(g);
-  const { terrain, skirt, hAt } = terrainModel(geo.dem, W, D, 1);
-  g.add(terrain, skirt);
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(W, 18, D), new THREE.MeshLambertMaterial({ color: COLORS.plinth }));
-  plinth.position.y = -9; plinth.receiveShadow = true;
-  g.add(plinth);
-  const rot = Math.atan2(geo.transform.b, geo.transform.a);
+  // ---------- the village and its countryside from the air ----------
+  const air = new THREE.Scene(); air.fog = new THREE.Fog(0xcfdde6, 500, 2300);   // lib/nature replaces how it looks
+  const V = await makeVillage({ renderer, scene: air, town: geo, walk, coarse }), { hAt, picks } = V;
+  V.land.far = 9000;
+  {   // plain ground beyond the modeled land, so its edge does not show as a cliff
+    const h = walk.outer.half, w = 9000, m = new THREE.MeshLambertMaterial({ color: 0x5a5f2b }), lo = Math.min(...walk.outer.z) / 10;
+    for (const [x, z, a, b] of [[0, -(h + w / 2), 2 * (h + w), w], [0, h + w / 2, 2 * (h + w), w], [-(h + w / 2), 0, w, 2 * h], [h + w / 2, 0, w, 2 * h]]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(a, b).rotateX(-Math.PI / 2), m); q.position.set(x, lo + 4, z); air.add(q); }
+  }
+  const TONE = { map: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+  renderer.shadowMap.autoUpdate = false;
+  const g = new THREE.Group(); air.add(g);
 
-  // ---------- draped flats and lines ----------
-  const drapeRect = (ring, color, lift) => {
-    const [p0, p1, p2, p3] = ring;
-    const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), wid = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]);
-    const nu = Math.max(1, Math.ceil(len / 4)), nv = Math.max(1, Math.ceil(wid / 4));
-    const pos = [], idx = [];
-    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
-      const u = i / nu, v = j / nv;
-      const x = (1 - u) * (1 - v) * p0[0] + u * (1 - v) * p1[0] + u * v * p2[0] + (1 - u) * v * p3[0];
-      const z = (1 - u) * (1 - v) * p0[1] + u * (1 - v) * p1[1] + u * v * p2[1] + (1 - u) * v * p3[1];
-      pos.push(x, hAt(x, z) + lift, z);
-    }
-    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
-    const gm = new THREE.BufferGeometry();
-    gm.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    gm.setIndex(idx); gm.computeVertexNormals();
-    const m = new THREE.Mesh(gm, new THREE.MeshLambertMaterial({ color, transparent: true, opacity: 1, polygonOffset: true, polygonOffsetFactor: -1 - lift, polygonOffsetUnits: -1 }));
-    m.receiveShadow = true;
-    return m;
-  };
+  // ---------- draped lines ----------
   const lineMats = [];
   const drapeSegs = (polys, color, width, lift, dashed = false) => {
     const s = [];
@@ -131,162 +101,29 @@ async function main() {
     if (dashed) ls.computeLineDistances();
     return ls;
   };
-  const STYLE = {
-    street: (gm) => gm.map((r) => drapeRect(r, COLORS.graded, 0.12)),
-    alley: (gm) => gm.map((r) => drapeRect(r, 0xcac3b7, 0.1)),
-    block: (gm) => [...gm.map((r) => drapeRect(r, 0xd9d6cf, 0.06)), drapeSegs(gm, 0x6c6a66, 1.3, 0.3)],
-    lotline: (gm) => [drapeSegs(gm, 0x8d8a84, 0.8, 0.3)],
-    tract: (gm) => [drapeSegs(gm, 0x7d7a74, 1.0, 0.3, true)],
-    survey: (gm) => [drapeSegs(gm, 0x2a2a2c, 1.4, 0.4, true)],
+  // the platted lots are drawn while the plats were new, and give way to the grown village after that
+  const LOTS_TO = 1919, STYLE = {
+    block: (gm) => [drapeSegs(gm, 0xffffff, 1.7, 0.35)],
+    lotline: (gm) => [drapeSegs(gm, 0xffffff, 1, 0.35)],
+    tract: (gm) => [drapeSegs(gm, 0xffffff, 1.1, 0.35, true)],
+    survey: (gm) => [drapeSegs(gm, 0xffffff, 1.6, 0.45, true)],
   };
   const layers = geo.layers.map((L) => {
     const grp = new THREE.Group();
-    for (const o of STYLE[L.kind](L.geom)) grp.add(o);
+    for (const o of STYLE[L.kind]?.(L.geom) || []) grp.add(o);
     g.add(grp);
     return { ...L, grp };
   });
   const setLayerLook = (L, look) => {
     L.grp.visible = look > 0;
-    L.grp.traverse((o) => { if (o.material) { o.material.opacity = look; o.material.transparent = look < 1; o.material.depthWrite = look >= 1; } });
+    L.grp.traverse((o) => { if (o.material) { o.material.opacity = look * .85; } });
   };
 
   // ---------- buildings ----------
-  const pickables = [];
-  const minUnder = (pts) => Math.min(...pts.map(([x, z]) => hAt(x, z)));
-  const gableGeom = (w, l, eave, ridge) => {
-    const shape = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, eave], [0, ridge], [-w / 2, eave]].map(([a, b]) => new THREE.Vector2(a, b)));
-    const gm = new THREE.ExtrudeGeometry(shape, { depth: l, bevelEnabled: false });
-    gm.translate(0, 0, -l / 2);
-    return gm;
-  };
-  // gambrel: steep lower slopes, shallow upper slopes, extruded like the gable
-  const gambrelGeom = (w, l, eave, ridge) => {
-    const k = eave + (ridge - eave) * 0.68;
-    const shape = new THREE.Shape([[-w / 2, 0], [w / 2, 0], [w / 2, eave], [w * 0.3, k], [0, ridge], [-w * 0.3, k], [-w / 2, eave]].map(([a, b]) => new THREE.Vector2(a, b)));
-    const gm = new THREE.ExtrudeGeometry(shape, { depth: l, bevelEnabled: false });
-    gm.translate(0, 0, -l / 2);
-    return gm;
-  };
-  // hip: walls to the eave, four roof planes meeting on a short ridge along local z
-  const hipGeoms = (w, l, eave, ridge) => {
-    const walls = new THREE.BoxGeometry(w, eave, l); walls.translate(0, eave / 2, 0);
-    const r = Math.max(0, l / 2 - w / 2), x = w / 2, z = l / 2;
-    const v = [-x, eave, -z, x, eave, -z, x, eave, z, -x, eave, z, 0, ridge, -r, 0, ridge, r];
-    const idx = [0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 3, 3, 5, 4, 3, 4, 0];
-    const roofG = new THREE.BufferGeometry();
-    roofG.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-    roofG.setIndex(idx); roofG.computeVertexNormals();
-    return [walls, roofG];
-  };
-  // the school kept its first form until its roof was replaced, first seen in the 1990s, so it is drawn as two buildings in turn
-  const cutSpans = (sp, a, z) => sp.map(([f, t, s]) => [Math.max(f, a), Math.min(t, z), s]).filter(([f, t]) => f < t);
-  const inTurn = geo.buildings.flatMap((b) => (b.id === 'M40' ? [{ ...b, old: true, all: b.spans, spans: cutSpans(b.spans, 0, 1994) }, { ...b, all: b.spans, spans: cutSpans(b.spans, 1994, 3000) }] : [b]));
-  const buildings = inTurn.map((b) => {
-    const grp = new THREE.Group();
-    const parts = [];
-    let base = 0, top = 0;
-    if (b.at) {
-      const [w, l, eave, ridge] = b.form.map((v) => v * FT);
-      const ang = rot + (b.turn || 0), ca = Math.cos(ang), sa = Math.sin(ang);
-      const [x, z] = b.at;
-      base = minUnder([[-w / 2, -l / 2], [w / 2, -l / 2], [w / 2, l / 2], [-w / 2, l / 2]].map(([dx, dz]) => [x + dx * ca + dz * sa, z - dx * sa + dz * ca]));
-      const gm = gableGeom(w, l, eave, ridge);
-      gm.rotateY(ang); gm.translate(x, base, z);
-      parts.push(gm); top = base + ridge;
-      if (b.stack) {
-        const h = b.stack * FT, off = 18 * FT;
-        const cg = new THREE.CylinderGeometry(0.35, 0.45, h, 10);
-        cg.translate(x + off * Math.cos(rot), hAt(x, z) + h / 2, z - off * Math.sin(rot));
-        parts.push(cg);
-      }
-    } else {
-      const ring = b.ring.slice(0, -1);
-      base = minUnder(ring);
-      const h = b.h * FT;
-      const { c, w, l, ang } = b.obb;   // w along ang (counterclockwise from east), l across
-      if (b.old) {
-        const at = toPlate(b.obb);
-        for (const q of schoolParts(0).filter((o) => o.mass)) {
-          const gm = new THREE.ExtrudeGeometry(new THREE.Shape(q.pts.map(([a, z]) => new THREE.Vector2(a, z))), { depth: q.c1 - q.c0, bevelEnabled: false }), P = gm.attributes.position;
-          for (let i = 0; i < P.count; i++) { const a = P.getX(i), k = P.getZ(i) + q.c0, w = q.axis === 'x' ? at(k, a, P.getY(i)) : at(a, k, P.getY(i)); P.setXYZ(i, w[0], base + w[1], w[2]); }
-          if (q.axis === 'x') { const n = gm.attributes.position.array; for (let i = 0; i < n.length; i += 9) for (let j = 0; j < 3; j++) { const t = n[i + 3 + j]; n[i + 3 + j] = n[i + 6 + j]; n[i + 6 + j] = t; } }
-          gm.computeVertexNormals(); parts.push(gm);
-        }
-        top = base + 33 * FT;
-      } else if (b.roof === 'tower') {
-        // the 1901 steeple and entry at the church's southeast corner (church history, 1993). The flat belfry roof is about 47 ft up,
-        // measured in the 2017 lidar; the spire's tip, about 65 ft, is estimated from a street photograph. The tower stands at the east end of the entry.
-        const [ex, ez] = c, L = Math.max(w, l), S = Math.min(w, l), tx = ex + L / 2 - 5 * FT, tz = ez;
-        const box = (bw, y0, y1) => { const q = new THREE.BoxGeometry(bw * FT, (y1 - y0) * FT, bw * FT); q.translate(tx, base + (y0 + y1) / 2 * FT, tz); parts.push(q); };
-        const eg = new THREE.BoxGeometry(L, 14 * FT, S); eg.translate(ex, base + 7 * FT, ez); parts.push(eg);
-        box(10.4, 0, 25); box(11.4, 25, 25.6); box(9.9, 25.6, 35); box(11.6, 35, 35.7); box(9.3, 35.7, 46); box(12.6, 46, 47);
-        const sg = new THREE.ConeGeometry(3.9 * FT, 18 * FT, 8); sg.rotateY(Math.PI / 8); sg.translate(tx, base + 56 * FT, tz); parts.push(sg);
-        top = base + 65 * FT;
-      } else if (b.roof === 'backstop') {
-        // pipe and a coarse lattice for the chain link, in one mesh
-        const at = place(b.obb), pos = [], lerp = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
-        const rod = (p, q, r) => { const a = new THREE.Vector3(...at(p)), c = new THREE.Vector3(...at(q)), n = a.distanceTo(c), gm = new THREE.BoxGeometry(r, n, r).toNonIndexed(); gm.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.clone().sub(a).normalize())); gm.translate((a.x + c.x) / 2, base + (a.y + c.y) / 2, (a.z + c.z) / 2); pos.push(...gm.attributes.position.array); };
-        for (const [p, q] of bars) rod(p, q, POST * 1.6);
-        for (const [p, q, r, s] of panels) for (let i = 1; i < 6; i++) { rod(lerp(p, q, i / 6), lerp(s, r, i / 6), 0.05); rod(lerp(p, s, i / 6), lerp(q, r, i / 6), 0.05); }
-        const gm = new THREE.BufferGeometry(); gm.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gm.computeVertexNormals(); parts.push(gm); top = base + 17 * FT;
-      } else if (b.roof === 'flat') {
-        const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
-        const gm = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
-        gm.rotateX(-Math.PI / 2); gm.translate(0, base, 0);
-        parts.push(gm); top = base + h;
-      } else {
-        const church = b.roof === 'church';
-        const long = Math.max(w, l), short = Math.min(w, l);
-        const eave = church ? 18 * FT : Math.max(8 * FT, h - 8 * FT), ridge = church ? 34 * FT : h;
-        const hip = b.roof === 'hip';
-        const eaveH = hip ? h : eave, ridgeH = hip ? h + 7 * FT : ridge;
-        const gms = hip ? hipGeoms(short, long, eaveH, ridgeH) : [(b.roof === 'gambrel' ? gambrelGeom : gableGeom)(short, long, eaveH, ridgeH)];
-        // ridge along the long side: the roof's ridge runs along local z
-        const ridgeAng = w >= l ? ang : ang + Math.PI / 2;   // direction of the long side, CCW from east (x east, z south)
-        for (const gm of gms) {
-          gm.rotateY(ridgeAng - Math.PI / 2 + Math.PI);  // local z -> long direction
-          gm.translate(c[0], base, c[1]);
-          parts.push(gm);
-        }
-        top = base + ridgeH;
-      }
-    }
-    const meshes = parts.map((gm) => {
-      const m = new THREE.Mesh(gm, M.solid());
-      m.castShadow = true; m.receiveShadow = true; m.userData.bid = b.id; m.userData.grp = grp;
-      pickables.push(m);
-      const eg = new THREE.EdgesGeometry(gm, 20);
-      const solidE = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x3a3a3c, transparent: true }));
-      const dashE = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(eg), new LineMaterial({ color: 0x3a3a3c, linewidth: 1.3, dashed: true, dashSize: 1.4, gapSize: 1.0, transparent: true }));
-      dashE.computeLineDistances();
-      lineMats.push(dashE.material);
-      grp.add(m, solidE, dashE);
-      return { m, solidE, dashE };
-    });
-    if (b.roof === 'backstop') {   // a wire fence is hard to tap, so an unseen box answers for it
-      const m = new THREE.Mesh(new THREE.BoxGeometry(8, 6, 8), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); m.position.set(b.obb.c[0], base + 3, b.obb.c[1]); m.userData = { bid: b.id, grp }; pickables.push(m); grp.add(m);
-    }
-    // rise and fall from the building's base
-    grp.position.y = base; grp.children.forEach((o) => { o.position.y -= base; });
-    g.add(grp);
-    const cx = b.at ? b.at[0] : b.obb.c[0], cz = b.at ? b.at[1] : b.obb.c[1];
-    return Object.assign(grp.userData, { ...b, grp, meshes, look: null, k: 0, target: 0, anchor: new THREE.Vector3(cx, top + 2, cz) });
-  });
+  // the school kept its first form until its roof was replaced, so lib/village.js draws it as two buildings in turn
+  const whole = Object.fromEntries(geo.buildings.map((b) => [b.id, b.spans]));
+  const buildings = V.built.map((B) => ({ ...B.b, all: whole[B.b.id], B }));
   const byId = Object.fromEntries(buildings.map((b) => [b.id, b]));
-  const setBuildingLook = (b, look) => {
-    if (b.look === look) return;
-    b.look = look;
-    if (!look) return;
-    const [ec, eo] = EDGE[look];
-    for (const p of b.meshes) {
-      p.m.material.dispose(); p.m.material = M[look]();
-      p.m.castShadow = look === 'solid';
-      p.solidE.visible = look !== 'unknown';
-      p.solidE.material.color.setHex(ec); p.solidE.material.opacity = eo;
-      p.dashE.visible = look === 'unknown';
-      p.m.renderOrder = look === 'solid' ? 0 : 2;
-    }
-  };
 
   // ---------- labels and edge chips ----------
   const labelsEl = $('labels');
@@ -311,7 +148,7 @@ async function main() {
   streetLabel('main', 'main', 'st'); streetLabel('ns', 'ns_north', 'st'); streetLabel('washington', 'washington_e', 'st');
   streetLabel('mill', 'mill', 'st');
   addLabel(T.layers.water, at3(LBL.water), 'st', (y) => y < 1994 && stateAt(layerById.water.spans, y) === 'solid');
-  for (const k of ['original', 'goodale', 'ferrier', 'barcalow']) addLabel(T.layers[k], at3(LBL[k], 2), 'add', (y) => y < 1994 && stateAt(layerById['blocks_' + k].spans, y) === 'solid');
+  for (const k of ['original', 'goodale', 'ferrier', 'barcalow']) addLabel(T.layers[k], at3(LBL[k], 2), 'add', (y) => y < LOTS_TO && stateAt(layerById['blocks_' + k].spans, y) === 'solid');
   addLabel(T.layers.york, at3([corner.x - 62, corner.z - 15]), 'tw', () => true);
   addLabel(T.layers.richland, at3([corner.x - 62, corner.z + 15]), 'tw', () => true);
 
@@ -353,9 +190,11 @@ async function main() {
 
   // ---------- plate levels: hinterland and county ----------
   const [hgeo, cgeo] = await Promise.all([loadJSON('./cases/metz/geo/hinterland.json'), loadJSON('./cases/metz/geo/county.json')]);
-  const LV = { hinterland: buildLinePlate(hgeo, { kind: 'hinterland', ve: 4, lineMats }), county: buildLinePlate(cgeo, { kind: 'county', lineMats }) };
+  // the countryside data is on the UTM grid and the village on the state plane grid, which lie at a small angle to each other
+  const GRID = [[0.999904, -0.015461, 71.478734], [0.015461, 0.999904, 104.559442]];
+  const LV = { hinterland: buildLinePlate(hgeo, { kind: 'hinterland', over: { hAt, grid: GRID, half: walk.outer.half - 6 }, lineMats }), county: buildLinePlate(cgeo, { kind: 'county', lineMats }) };
   for (const [k, P] of Object.entries(LV)) {
-    P.group.visible = false; scene.add(P.group);
+    P.group.visible = false; (k === 'hinterland' ? air : scene).add(P.group);
     for (const l of P.labels) addLabel(l.text, l.p, l.cls === 'water' ? 'water' : l.cls === 'twp' ? 'tw' : 'st', (y) => !l.spans || stateAt(l.spans, y) === 'solid', k);
     for (const st of P.sites) {
       const tt = T.sites[st.id] || T.arrows[st.id] || { name: st.name };
@@ -372,9 +211,9 @@ async function main() {
   }
   let level = 'place';
   const LEVEL = {
-    place: { size: W, scale: 1, target: () => new THREE.Vector3(corner.x + 40, 6, corner.z - 20) },
-    hinterland: { size: LV.hinterland.size, scale: LV.hinterland.scale, target: () => new THREE.Vector3(0, 30, 0) },
-    county: { size: LV.county.size, scale: LV.county.scale, target: () => new THREE.Vector3(0, 0, 0) },
+    place: { size: W, scale: 1, el: 42, target: () => new THREE.Vector3(corner.x + 40, 6, corner.z - 20) },
+    hinterland: { size: LV.hinterland.size, scale: LV.hinterland.scale, target: () => new THREE.Vector3(380, 0, -260), el: 70 },
+    county: { size: LV.county.size, scale: LV.county.scale, target: () => new THREE.Vector3(0, 0, 0), el: 40 },
   };
 
   // ---------- camera ----------
@@ -384,17 +223,17 @@ async function main() {
   controls.maxPolarAngle = THREE.MathUtils.degToRad(78); controls.minPolarAngle = THREE.MathUtils.degToRad(12);
   controls.minDistance = 120; controls.maxDistance = 2600;
   controls.screenSpacePanning = false;
-  const home = { target: new THREE.Vector3(corner.x + 40, 6, corner.z - 20), az: THREE.MathUtils.degToRad(-14), el: THREE.MathUtils.degToRad(40) };
+  const home = { target: new THREE.Vector3(corner.x + 40, 6, corner.z - 20), az: THREE.MathUtils.degToRad(-14), el: 0 };
   const fitDist = () => {
     const aspect = camera.aspect, vfov = THREE.MathUtils.degToRad(camera.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
     const S = LEVEL[level].size;
-    const span = aspect < 1 ? S * (level === 'place' ? 0.74 : 0.92) : S * 0.98;
+    const span = level === 'hinterland' ? S * (aspect < 1 ? 0.46 : 0.62) : aspect < 1 ? S * (level === 'place' ? 0.6 : 0.92) : S * 0.98;
     return Math.max(span / 2 / Math.tan(hfov / 2), span * 0.78 / 2 / Math.tan(vfov / 2)) * (aspect < 1 ? 1.0 : 1.06);
   };
   const resetView = () => {
     const d = fitDist();
-    home.target = LEVEL[level].target();
+    home.target = LEVEL[level].target(); home.el = THREE.MathUtils.degToRad(LEVEL[level].el);
     controls.target.copy(home.target);
     camera.position.set(home.target.x + d * Math.cos(home.el) * Math.sin(home.az), home.target.y + d * Math.sin(home.el), home.target.z + d * Math.cos(home.el) * Math.cos(home.az));
     controls.update();
@@ -402,11 +241,13 @@ async function main() {
   function setLevel(k) {
     level = k;
     const sc = LEVEL[k].scale;
-    g.visible = k === 'place'; table.visible = k === 'place';
+    g.visible = k === 'place';
+    stage.dataset.level = k;
     for (const [kk, P] of Object.entries(LV)) P.group.visible = kk === k;
-    scene.fog.near = 1600 * sc; scene.fog.far = 3200 * sc;
     camera.near = 5 * sc; camera.far = 9000 * sc; camera.updateProjectionMatrix();
-    controls.minDistance = 120 * sc; controls.maxDistance = 2600 * sc;
+    controls.minDistance = (k === 'place' ? 60 : 120) * sc; controls.maxDistance = k === 'place' ? 1700 : k === 'hinterland' ? 5200 : 2600 * sc;
+    controls.maxPolarAngle = THREE.MathUtils.degToRad(k === 'place' ? 66 : k === 'hinterland' ? 48 : 78);
+    light();
     [...$('levels').children].forEach((b, i) => b.setAttribute('aria-pressed', String(T.levels[i].key === k)));
     $('levelnote').textContent = T.levels.find((l) => l.key === k).note;
     $('hint').textContent = k === 'place' ? ($('hint').dataset.place || '') : '';
@@ -460,17 +301,11 @@ async function main() {
   function apply(animate) {
     for (const P of Object.values(LV)) P.update(year, ghost);
     for (const L of layers) {
-      const s = stateAt(L.spans, year);
+      const s = year < LOTS_TO ? stateAt(L.spans, year) : 'before';
       const look = s === 'solid' ? 1 : s === 'unknown' || s === 'probable' ? 0.4 : (s === 'after' && L.gone && ghost) ? 0.18 : 0;
       setLayerLook(L, look);
     }
-    for (const b of buildings) {
-      const s = stateAt(b.spans, year);
-      let look = s === 'solid' || s === 'probable' || s === 'unknown' ? s : (s === 'after' && b.gone && ghost) ? 'gone' : null;
-      if (look) setBuildingLook(b, look);
-      b.target = look ? 1 : 0;
-      if (!animate) b.k = b.target;
-    }
+    V.setYear(year, !animate, ghost); fresh();
   }
   let lastEra = -1;
   function setYear(y, fromButton) {
@@ -553,7 +388,7 @@ async function main() {
       if (hs) openCard({ site: hs.object.userData.site, level }); else closeCard();
       return;
     }
-    const vis = pickables.filter((m) => m.userData.grp.userData.target > 0);
+    const vis = picks.filter((m) => m.userData.B.to > 0);
     // a fat pick: try the exact hit, then a small ring around it so small houses are tappable on a phone
     let hit = ray.intersectObjects(vis, false)[0];
     if (!hit) {
@@ -564,16 +399,35 @@ async function main() {
         if (hit) break;
       }
     }
-    if (hit) openCard({ bid: hit.object.userData.bid }); else closeCard();
+    if (hit) openCard({ bid: hit.object.userData.B.b.id }); else closeCard();
   });
 
   // ---------- frame loop ----------
+  // Drawn only when something moves. While it moves the picture is a little coarser, and it is drawn once more in full when it rests.
+  const FINE = Math.min(window.devicePixelRatio || 1, 2), QUICK = Math.min(FINE, coarse ? 1.25 : 1.5);
+  let dirty = true, rest = 0, ratio = 0;
+  function fresh() { dirty = true; renderer.shadowMap.needsUpdate = true; }
+  /** The sun's shadow covers what the level shows. Haze is only used toward the far edge of the modeled land. */
+  function light() {
+    const R = level === 'hinterland' ? 1500 : 300, c = V.sun.shadow.camera, [x, z] = level === 'hinterland' ? [420, -330] : geo.corner;
+    Object.assign(c, { left: -R, right: R, top: R, bottom: -R, near: 1, far: level === 'hinterland' ? 6000 : 1400 }); c.updateProjectionMatrix(); V.sun.shadow.bias = -R * 2.2e-6;
+    V.sun.target.position.set(x, 0, z); V.sun.position.copy(V.sun.target.position).addScaledVector(V.SUN, level === 'hinterland' ? 2500 : 600); fresh();
+  }
+  function draw(dt) {
+    camera.updateMatrixWorld();
+    const sky = level !== 'county';
+    renderer.toneMapping = sky ? TONE.map : THREE.NoToneMapping; renderer.toneMappingExposure = sky ? TONE.exposure : 1;
+    if (!sky) { renderer.render(scene, camera); return; }
+    V.land.haze3 = level === 'place' ? 1 / 3600 : 1 / (2.6 * camera.position.distanceTo(controls.target));
+    V.land.before(camera, year, dt); renderer.render(air, camera);
+  }
   const v = new THREE.Vector3();
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     for (const m of lineMats) m.resolution.set(w, h);
+    dirty = true;
   }
   function placeLabels(w, h) {
     const used = [];
@@ -589,8 +443,10 @@ async function main() {
     for (const [k, P] of Object.entries(LV)) for (const st of P.sites) {
       if (k !== level || !st.live) { st.el.style.display = 'none'; continue; }
       v.copy(st.anchor).project(camera);
-      const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h - 12;
+      let x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h - 12;
+      if (st.beyond && v.z < 1) y = Math.max(14, Math.min(h - 14, y));   // a place past the modeled land keeps its name at the edge
       st.el.style.display = v.z > 1 || x < 0 || x > w || y < 0 || y > h ? 'none' : '';
+      const half = (st.el.offsetWidth || 120) / 2 + 4; x = Math.max(half, Math.min(w - half, x));
       st.el.style.left = x + 'px'; st.el.style.top = y + 'px';
     }
     // the year, the compass and the buttons keep clear space, and nothing on the map may touch them
@@ -601,7 +457,7 @@ async function main() {
       live.forEach((c, i) => {
         v.copy(c.p).project(camera);
         let x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h + (i - (live.length - 1) / 2) * (innerWidth < 900 ? 21 : 26);
-        if (c.over && (x < 0 || x > w || y < 0 || y > h)) { c.el.style.display = 'none'; return; }
+        if ((c.over || camera.position.distanceTo(controls.target) < fitDist() * .8) && (x < 0 || x > w || y < 0 || y > h)) { c.el.style.display = 'none'; return; }
         if (c.over) y -= 3;
         const bw = c.el.offsetWidth || 120;
         x = Math.max(bw / 2 + 4, Math.min(w - bw / 2 - 4, x));
@@ -628,19 +484,16 @@ async function main() {
   let lastT = performance.now();
   function tick(now) {
     const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-    controls.update();
-    for (const b of buildings) {
-      if (b.k !== b.target) {
-        b.k += Math.sign(b.target - b.k) * dt / 0.35;
-        b.k = b.target > b.k ? Math.min(b.k, b.target) : Math.max(b.k, b.target);
-        if (Math.abs(b.k - b.target) < 0.001) b.k = b.target;
-      }
-      b.grp.visible = b.k > 0.001;
-      b.grp.scale.y = Math.max(0.001, b.k);
-    }
+    if (controls.update()) dirty = true;
+    if (V.grow(dt)) { dirty = true; renderer.shadowMap.needsUpdate = true; }
+    if (dirty) rest = 0; else rest += dt;
+    const want = rest > .16 ? FINE : QUICK;
+    if (want !== ratio && (dirty || rest > .16)) { ratio = want; renderer.setPixelRatio(ratio); resize(); }
+    if (!dirty) { requestAnimationFrame(tick); return; }
+    dirty = false;
     const az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
     $('needle').setAttribute('transform', `rotate(${THREE.MathUtils.radToDeg(az)} 15 15)`);
-    renderer.render(scene, camera);
+    draw(dt);
     placeLabels(stage.clientWidth, stage.clientHeight);
     requestAnimationFrame(tick);
   }
@@ -661,22 +514,21 @@ async function main() {
     const pages = [];
     for (const e of eras) {
       year = e.year; ghost = e.key === 'F' ? true : keepGhost; apply(false);
-      for (const b of buildings) { b.grp.visible = b.k > 0.001; b.grp.scale.y = Math.max(0.001, b.k); }
-      renderer.render(scene, camera);
+      V.grow(0); renderer.shadowMap.needsUpdate = true; draw(0);
       const c2 = document.createElement('canvas'); c2.width = PW; c2.height = PH;
       const ctx = c2.getContext('2d');
       ctx.drawImage(renderer.domElement, 0, 0, PW, PH);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (const L of LB) {
-        if (!L.when(year)) continue;
+        if (L.lvl !== 'place' || !L.when(year)) continue;
         v.copy(L.p).project(camera);
         if (v.z > 1) continue;
         const x = (v.x + 1) / 2 * PW, y = (1 - v.y) / 2 * PH;
         const st = L.el.classList.contains('st');
         ctx.font = (st ? '700 19px' : L.el.classList.contains('add') ? 'italic 21px' : '18px') + (L.el.classList.contains('add') ? ' "Source Serif 4"' : ' Archivo');
         const txt = st ? L.el.textContent.toUpperCase() : L.el.textContent;
-        ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(txt, x, y);
-        ctx.fillStyle = '#2a2a2c'; ctx.fillText(txt, x, y);
+        ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(20,28,12,.7)'; ctx.strokeText(txt, x, y);
+        ctx.fillStyle = '#fff'; ctx.fillText(txt, x, y);
       }
       for (const grp of Object.values(chipGroups)) {
         const live = grp.filter((c) => stateAt(c.spans, year) === 'solid');
@@ -691,7 +543,7 @@ async function main() {
           ctx.fillStyle = '#1d1d1f'; ctx.fillText(c.el.textContent, x, y + 1);
         });
       }
-      ctx.font = '700 64px Archivo'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(29,29,31,.85)';
+      ctx.font = '700 64px Archivo'; ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
       ctx.fillText(e.button, 28, 56);
       const off = T.offMap[e.key] || [];
       pages.push(`<section class="page"><div class="eyebrow">${esc(T.eyebrow)} · ${esc(U.eraOf.replace('{n}', e.key))} · ${esc(e.range)}</div>
@@ -704,7 +556,7 @@ async function main() {
     out.innerHTML = pages.join('');
     out.dataset.built = String(ghost);
     // restore the live view
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    ratio = 0; renderer.setPixelRatio(FINE);
     year = keep.year; ghost = keepGhost; apply(false);
     camera.position.copy(keep.pos); controls.target.copy(keep.tgt);
     resize();
@@ -712,13 +564,14 @@ async function main() {
   window.addEventListener('beforeprint', () => { buildPrint(); });
 
   // ---------- start ----------
-  resize(); resetView();
+  V.land.hazeAll();
+  resize(); setLevel('place');
   window.addEventListener('resize', () => { resize(); });
   const q = new URLSearchParams(location.search);
   const startYear = q.get('year') ? +q.get('year') : eras[2].year;
   if (q.has('ghost')) { ghost = true; $('ghost').checked = true; }
   setYear(startYear, true);
-  for (const b of buildings) b.k = b.target;
+  V.setYear(year, true, ghost);
   $('hint').dataset.place = window.matchMedia('(min-width: 900px)').matches ? U.hint : U.hintShort;
   $('hint').textContent = $('hint').dataset.place;
   $('levelnote').textContent = T.levels[0].note;
@@ -799,8 +652,7 @@ async function main() {
     for (const m of lineMats) m.resolution.set(SW, PH3);
     resetView();
     year = e.year; ghost = key === 'F'; apply(false);
-    for (const b of buildings) { b.grp.visible = b.k > 0.001; b.grp.scale.y = Math.max(0.001, b.k); }
-    renderer.render(scene, camera);
+    V.grow(0); renderer.shadowMap.needsUpdate = true; draw(0);
     const c2 = document.createElement('canvas'); c2.width = SW; c2.height = SH;
     const ctx = c2.getContext('2d');
     ctx.fillStyle = '#f3f2ee'; ctx.fillRect(0, 0, SW, SH);
@@ -820,7 +672,7 @@ async function main() {
     ctx.font = '400 18px Archivo'; ctx.fillStyle = '#77777a'; ctx.fillText(text.credit.split(' · ')[0], 48, SH - 28);
     const url = c2.toDataURL('image/png');
     year = keep.year; ghost = keep.ghost; apply(false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    ratio = 0; renderer.setPixelRatio(FINE);
     resize(); if (keepLevel !== 'place') setLevel(keepLevel); else resetView();
     return url;
   }

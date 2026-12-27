@@ -145,6 +145,7 @@
   "ui": {
    "year": "Year",
    "ghost": "Show what's gone",
+   "loading": "Drawing the village…",
    "hint": "Drag to turn · pinch or scroll to zoom · tap a building",
    "hintShort": "Drag to turn · tap a building",
    "offMap": "Not placed on the map",
@@ -917,7 +918,7 @@
    "pred-1984"
   ],
   "method": [
-   "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and stretched four times taller in the three-mile view so the hills show.",
+   "The ground is a 2017 laser survey of the land by the US Geological Survey. It is shown at true scale in the village view and the three-mile view. Woods come from maps for 1938, 1961, and today. Earlier woods are a best guess from county farm counts, and the crops in past fields are typical ones, not a record.",
    "Streets and lots follow the 1880 county atlas map, matched to today’s roads within about thirteen feet. Buildings in 1880 sit where that map marks them, and their shapes are a best guess unless a photograph shows them.",
    "Today’s buildings are mapped outlines. They are dated with two government maps, one surveyed in 1938 and one made from 1960 air photographs and checked on the ground in 1961, and with aerial photographs from 1951, the 1960s, and 1994 to 2025. The maps mark each building with a small square, so they show where it stood but not how big it was. A building on both maps is solid in 1951, one only on the later map is pale before 1960, and one on neither map is left out. Buildings that are gone today are placed within about twenty-five feet, and most of their shapes are a best guess. With “Show what’s gone” on, faint buildings are ones that are gone. Homes before 1938 are imagined. A lot gets a pale home when a later map marks a building on it, and the lots fill outward from the corner between about 1856 and 1880. Fourteen of today’s houses and shops are dated by their look in recent street photographs, a guess good to perhaps fifteen years. Those not seen in a photograph are drawn from 1910. A 1936 map of mail and school bus routes shows about how many homes stood in each quarter of town, but not exactly where. In 1880 this comes to thirty-six homes for about two hundred people.",
    "Roads, streams, lakes, and rail lines come from 2024 Census maps. A road appears from the first year a record shows it, so US 20 appears from 1917, when it became a state road, the old US 27 through Angola from 1918, State Road 120 from 1937, the toll road from 1956, and I-69 faintly from 1964 and fully from 1967, when it was finished through the county. State roads with no known date appear only today. The proposed 1880 railroad is a rough sketch. The St. Joseph Valley Railway is traced from the banks and cuts that still show on the ground from Angola to the Ohio line. It is drawn as a railroad from 1915 to 1918 and as an old grade after that. The part west of Angola is not drawn.",
@@ -933,7 +934,7 @@
    {
     "key": "hinterland",
     "button": "Countryside",
-    "note": "About three miles square around Metz, with hills stretched four times taller so they show. Fish Creek, the mill crossing, the farm stores, the country schools, and the highways show where Metz drew its people from and where traffic later passed it by."
+    "note": "About three miles square around Metz, at true scale. Fish Creek, the mill crossing, the farm stores, the country schools, and the highways show where Metz drew its people from and where traffic later passed it by."
    },
    {
     "key": "county",

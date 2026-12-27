@@ -73,7 +73,10 @@ mean = lambda v: nd.mean(v, fid, np.arange(fid.max() + 1))[fid]; chance = lambda
 w80 = fill(w38 & (village > 1), mean(np.minimum(road, 400) / 400 + hyd * .8) + chance() * .7 + (noise(2) * .02) - 9 * (village < 1.5), SHARE[1880]); w80 = drop(w80 | w38, 30)
 w54 = fill(w80, np.minimum(road, 420) / 420 * 1.1 + hyd * .7 + (stream < 60) * .3 + noise(9) * .3 + noise(3) * .12 - 9 * (village + noise(5) * .08 < 1), SHARE[1854]); w54 = ~drop(~drop(w54, 40), 25)
 def fields(corn, other, hay): c = chance(); return np.select([c < corn, c < corn + other, c < corn + other + hay], (1, 3, 2), 0).astype('u1')
-open_ = village > .8; f80, f38, f61 = (np.where(open_, fields(*v), 0) for v in ((.27, .28, .2), (.3, .28, .2), (.4, .26, .14))); wet = hyd > .6
+# the fields come up to the lots and the houses, not to a circle round the village
+from shapely.geometry import Point, Polygon; from shapely.ops import unary_union; from shapely import contains_xy
+lots = unary_union([Polygon(r).buffer(35, join_style=2) for L in town['layers'] if L['kind'] == 'block' for r in L['geom']] + [Point(b.get('at') or b['obb']['c']).buffer(38, cap_style=3) for b in town['buildings']]).buffer(30, join_style=2).buffer(-30, join_style=2)
+open_ = ~contains_xy(lots, X, Z); f80, f38, f61 = (np.where(open_, fields(*v), 0) for v in ((.27, .28, .2), (.3, .28, .2), (.4, .26, .14))); wet = hyd > .6
 R = w54 * 1 | w80 * 2 | w38 * 4 | w61 * 8 | wet * 16; B = f80 | f38 << 2 | f61 << 4
 Image.fromarray(np.dstack([R, now, B]).astype('u1')).save('src/cases/metz/geo/cover.png', optimize=True)
 print('wooded', {k: round(float(v.mean()), 3) for k, v in ((1854, w54), (1880, w80), (1938, w38), (1961, w61))}, 'wet soil', round(float(wet[known].mean()), 3), 'soil known', round(float(known.mean()), 2), 'today corn, hay, other', [round(float((now == k).mean()), 3) for k in (1, 2, 3)])

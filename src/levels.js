@@ -5,7 +5,6 @@ import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { terrainModel } from './lib/terrain.js';
 import { COLORS } from './lib/parts.js';
 
 export function stateAt(spans, year) {
@@ -28,18 +27,29 @@ const LINE = {
 };
 
 // kind: 'hinterland' (relief, ve) or 'county' (flat, extruded outline)
-export function buildLinePlate(geo, { kind, ve = 4, lineMats }) {
+// over: the hinterland's lines and places laid over the village scene's own land, moved into its coordinates
+const AIR = { stream: [0xa4d8f5, 2.6], local: [0xe9e2d3, 1.1], state: [0xe9e2d3, 2], us20: [0xffdf87, 3.2, 1], interstate: [0xffffff, 4, 1], toll: [0xffffff, 4, 1], township: [0xffffff, 1.2], rail: [0x1d1d1f, 2.6], oldgrade: [0xffb95e, 2.2], proposed: [0xffb95e, 2] };
+function lay(geo, { grid: [A, B], half }) {
+  const mv = ([x, z]) => [A[0] * x + A[1] * z + A[2], B[0] * x + B[1] * z + B[2]], ok = ([x, z]) => Math.abs(x) <= half && Math.abs(z) <= half, lines = [];
+  for (const l of geo.lines) {
+    let run = [];
+    const pts = l.pts.map(mv).flatMap((b, i, A) => { if (!i) return [b]; const a = A[i - 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 25)); return Array.from({ length: n }, (_, k) => [a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n]); });
+    for (const p of [...pts, null]) { if (p && ok(p)) run.push(p); else { if (run.length > 1) lines.push({ ...l, pts: run }); run = []; } }
+  }
+  const edge = (p) => mv(p).map((v) => Math.max(-half, Math.min(half, v)));
+  return { ...geo, lines, areas: geo.areas.map((a) => ({ ...a, ring: a.ring.map(mv) })).filter((a) => a.ring.every(ok)), sites: geo.sites.map((s) => ({ ...s, at: edge(s.at), beyond: !ok(mv(s.at)) })), labels: geo.labels.map((l) => ({ ...l, at: mv(l.at) })).filter((l) => ok(l.at)), corner: geo.corner && mv(geo.corner) };
+}
+
+export function buildLinePlate(geo, { kind, over, lineMats }) {
+  if (over) {   // the village streets are left to the scene, which has them year by year
+    geo = lay(geo, over); const [cx, cz] = geo.corner;
+    geo.lines = geo.lines.filter((l) => l.cls !== 'local' || !l.pts.every(([x, z]) => Math.hypot(x - cx, z - cz) < 330));
+  }
   const g = new THREE.Group();
   const W = geo.frame.size;
   const scale = W / 520;              // line dash and marker sizes relative to the crossroads plate
   let hAt = () => 0;
-  if (kind === 'hinterland') {
-    const t = terrainModel(geo.dem, W, W, ve);
-    hAt = t.hAt;
-    g.add(t.terrain, t.skirt);
-    const pl = new THREE.Mesh(new THREE.BoxGeometry(W, 18 * scale, W), new THREE.MeshLambertMaterial({ color: COLORS.plinth }));
-    pl.position.y = -9 * scale; g.add(pl);
-  } else {
+  if (over) hAt = over.hAt; else {
     for (const ring of geo.outline) {
       const shape = new THREE.Shape(ring.map(([x, z]) => new THREE.Vector2(x, -z)));
       const top = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshLambertMaterial({ color: COLORS.ground }));
@@ -68,13 +78,18 @@ export function buildLinePlate(geo, { kind, ve = 4, lineMats }) {
   }
   const feats = [];
   for (const grp of groups.values()) {
-    const st = LINE[grp.cls] || LINE.local;
+    const st = { ...(LINE[grp.cls] || LINE.local) }, A = over && (AIR[grp.cls] || AIR.local);
+    if (A) [st.color, st.width] = A;
     const mat = new LineMaterial({ color: st.color, linewidth: st.width, dashed: !!st.dashed, dashSize: (st.dash || 1) * 14 * scale, gapSize: (st.gap || 1) * 10 * scale, transparent: true });
     lineMats.push(mat);
     const ls = new LineSegments2(new LineSegmentsGeometry().setPositions(grp.segs), mat);
     if (st.dashed) ls.computeLineDistances();
     g.add(ls);
     feats.push({ obj: ls, spans: grp.spans, mats: [mat] });
+    if (over) {   // over the trees, with a dark edge on the highways
+      mat.depthTest = false; ls.renderOrder = A[2] ? 8 : 6;
+      if (A[2]) { const m2 = mat.clone(); m2.color.setHex(0x1d1d1f); m2.linewidth = A[1] + 2.4; lineMats.push(m2); const l2 = new LineSegments2(ls.geometry, m2); l2.renderOrder = 7; g.add(l2); feats.push({ obj: l2, spans: grp.spans, mats: [m2] }); }
+    }
   }
   for (const a of geo.areas) {
     const shape = new THREE.Shape(a.ring.map(([x, z]) => new THREE.Vector2(x, -z)));
@@ -100,8 +115,9 @@ export function buildLinePlate(geo, { kind, ve = 4, lineMats }) {
     grp.position.set(s.at[0], y, s.at[1]);
     cap.userData.site = s.id; stem.userData.site = s.id;
     pickables.push(cap);
+    if (over) { grp.scale.setScalar(.001); }   // the place itself is there to see, so only its name is added
     g.add(grp);
-    return { ...s, obj: grp, cap, anchor: new THREE.Vector3(s.at[0], y + h + r * 2, s.at[1]) };
+    return { ...s, obj: grp, cap, anchor: new THREE.Vector3(s.at[0], y + (over ? 12 : h + r * 2), s.at[1]) };
   });
   const labels = geo.labels.map((l) => ({ ...l, p: new THREE.Vector3(l.at[0], hAt(l.at[0], l.at[1]) + 6 * scale, l.at[1]) }));
   const corner = geo.corner ? new THREE.Vector3(geo.corner[0], hAt(...geo.corner), geo.corner[1]) : null;
