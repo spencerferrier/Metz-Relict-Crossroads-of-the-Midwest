@@ -18,6 +18,7 @@ h1{font-family:Archivo,sans-serif;font-weight:700;font-size:22px;line-height:1.1
 .lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:10.5px;color:#3a3a3c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff;letter-spacing:.02em}
 .lb.st{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#2a2a2c}
 .lb.add{font-style:italic;font-family:'Source Serif 4',serif;font-size:11px;color:#55555a}
+.lb.shop{font-weight:600;font-size:9.5px;color:#6b4a2f}
 .lb.tw{font-family:'Space Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:#6a6a6d}
 .chip{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#fff;border:1px solid var(--plinth);border-radius:3px;padding:3px 7px;font-family:Archivo,sans-serif;font-size:10.5px;color:var(--ink);white-space:nowrap;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .chip:focus-visible{outline:2px solid var(--soc)}
@@ -142,7 +143,7 @@ body.printview #print .page{border-bottom:1px dashed #bbb;padding-bottom:.3in;ma
 @media (max-width:899px){
   .chip{font-size:9px;line-height:1.35;padding:1px 5px;background:rgba(255,255,255,.9);border-color:#8d8d90;box-shadow:none}
   .chip.site{font-size:8.5px;padding:1px 4px}
-  .lb{font-size:9px}.lb.st{font-size:8px;letter-spacing:.05em}.lb.add,.lb.water{font-size:9.5px}.lb.tw{font-size:8px}
+  .lb{font-size:9px}.lb.st{font-size:8px;letter-spacing:.05em}.lb.add,.lb.water{font-size:9.5px}.lb.tw{font-size:8px}.lb.shop{font-size:8px}
   #yearbig{font-size:21px;left:10px;top:6px}
   #compass{width:24px;height:24px}#compass svg{width:24px;height:24px;display:block}#compassN{font-size:8px;top:-10px}
   .ghostbtn{font-size:10px;padding:3px 7px}#walklink{bottom:36px}

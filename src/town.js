@@ -304,6 +304,12 @@ async function main() {
   addLabel(T.layers.york, at3([corner.x - 62, corner.z - 15]), 'tw', () => true);
   addLabel(T.layers.richland, at3([corner.x - 62, corner.z + 15]), 'tw', () => true);
 
+  // shop names on Main Street, in the years a record names them; they come after the streets, so they give way where they would touch
+  for (const s of T.shops) {
+    const b = buildings.find((q) => q.id === s.b), c = b.at || b.obb.c;
+    addLabel(s.name, at3(c, (b.h || b.form[3]) * 0.3048 + 1.5), 'shop', (y) => y >= s.from && y <= s.to);
+  }
+
   const chips = geo.arrows.map((a) => {
     const el = document.createElement('button');
     el.className = 'chip'; el.type = 'button';

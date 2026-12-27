@@ -143,7 +143,7 @@ async function main() {
   const rot = Math.atan2(town.transform.b, town.transform.a);
   const partsOf = (b) => {
     const R = walk.roofs[b.id]; if (R && !b.old) return { parts: R.parts.map((p) => ({ ...p, ang: R.ang })), base: R.base, fit: R.fit };
-    if (b.at) { const [w, l, e, r] = b.form.map((v) => v * FT); return { parts: [{ c: b.at, ang: rot + (b.turn || 0), w, l, along: 'v', roof: 'gable', eave: e, ridge: r }], fit: b.id[0] === 'H' ? (b.text === 'home36' ? 'guess36' : 'guess') : b.id === 'M17' ? 'mill' : /^M\d+$/.test(b.id) && +b.id.slice(1) > 60 ? 'symbol' : 'plat' }; }
+    if (b.at) { const [w, l, e, r] = b.form.map((v) => v * FT); return { parts: [{ c: b.at, ang: rot + (b.turn || 0), w, l, along: 'v', roof: 'gable', eave: e, ridge: r }], fit: b.id[0] === 'S' ? 'shop' : b.id[0] === 'H' ? (b.text === 'home36' ? 'guess36' : 'guess') : b.id === 'M17' ? 'mill' : /^M\d+$/.test(b.id) && +b.id.slice(1) > 60 ? 'symbol' : 'plat' }; }
     const h = b.h * FT, o = b.obb; return { parts: [{ c: o.c, ang: o.ang, w: o.w, l: o.l, along: o.w >= o.l ? 'u' : 'v', roof: b.roof === 'flat' ? 'flat' : 'gable', eave: b.roof === 'flat' ? h : h - 2.4, ridge: h }], fit: b.old === 'M40' ? 'old' : b.old ? 'oldPlain' : 'traced' };
   };
   // the school wore flat roofs behind parapets on the 1919 postcard; its pitched roof and metal walls are drawn from 1994

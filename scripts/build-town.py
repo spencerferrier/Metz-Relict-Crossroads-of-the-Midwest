@@ -278,9 +278,9 @@ for i, b in enumerate(osm):
 # Lost buildings traced from the 1960s view (local ft, E and N of the corner), checked against 1951 and 1994.
 def rect(E0, E1, N0, N1): return [P(E0, N0), P(E1, N0), P(E1, N1), P(E0, N1), P(E0, N0)]
 LOST = [  # id, ring, height, roof, spans
-    ("M62", rect(30, 62, -95, -14), 26, "flat", [[1938, 1994, "solid"]]),    # on both sheets; SE corner block, west section: a mass in 1951, clear in the 1960s, gone by Apr 1994
-    ("M63", rect(62, 95, -95, -14), 26, "flat", [[1938, 1994, "solid"]]),   # SE corner block, east section
-    ("M64", rect(98, 131, 50, 98), 16, "flat", [[1951, 1994, "solid"]]),     # NE row, east of the storefront: a roof in 1951 and the 1960s, gone by 1994
+    ("M62", rect(30, 62, -95, -14), 26, "flat", [[1897, 1938, "probable"], [1938, 1994, "solid"]]),    # hardware by the 1902 order (1897 directory); on both sheets; SE corner block, west section: a mass in 1951, clear in the 1960s, gone by Apr 1994
+    ("M63", rect(62, 95, -95, -14), 26, "flat", [[1897, 1938, "probable"], [1938, 1994, "solid"]]),   # SE corner block, east section
+    ("M64", rect(98, 131, 50, 98), 16, "flat", [[1902, 1951, "probable"], [1951, 1994, "solid"]]),     # NE row, east of the storefront: a roof in 1951 and the 1960s, gone by 1994
     ("M65", rect(206, 272, -251, -205), 18, "flat", [[V60, 1995, "solid"]]),  # light-roofed building east of the lane: 1960s; a roof on the site in 1994; not standing today
     ("M66", rect(-57, -24, -355, -332), 20, "gable", [[V60, 1970, "solid"]]), # house west of S 800 E: open ground in 1951, a house in the 1960s, not standing today
 ]
@@ -347,6 +347,14 @@ FASTSP = [[1880, 1881, "solid"], [1881, V60, "probable"], [V60, NOW, "solid"]]
 for k, x0, x1, z0, z1, h in (("fast_h", -118.8, -110.4, 160.6, 169.0, 23), ("fast_s", -122.4, -117.5, 169.4, 178.6, 15)):
     bld(k, k, FASTSP if k == "fast_h" else FASTSP[2:], ring=[[x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]], h=h, roof="gable", gone=False,
         extra={"obb": {"c": [round((x0 + x1) / 2, 2), round((z0 + z1) / 2, 2)], "w": round(x1 - x0, 2), "l": round(z1 - z0, 2), "ang": 0.0}})
+# Main Street shops with no later outline (Spencer, 2026-12-27: locate the businesses). The Steuben Republican of May 14, 1902 names the
+# shops of East Main Street in order. South side, west to east: hardware (M62), Ferrier block (M63), meat (osm11), drugs (osm12), harness
+# (M60, on the 1938 sheet; the Burch building was a grocery until 1942), then these four, which no 1938 symbol marks. North side: hotel
+# (M48), general store in the Odd Fellows block, implements (M64). The order is recorded; the spots along the street are inferred.
+FORMS["shop"] = [22, 38, 12, 19]; FORMS["block"] = [36, 54, 22, 28]
+for k, Em, Nm, form, a, z in (("S01", 246, -46, "shop", 1897, 1938), ("S02", 270, -46, "shop", 1897, 1938), ("S03", 314, -46, "shop", 1897, 1938),
+                              ("S04", 338, -46, "shop", 1897, 1938), ("S05", 77, 69, "block", 1902, 1951)):
+    bld(k, k, [[a, z, "probable"]], at=P(Em, Nm), form=FORMS[form])
 # homes on lots, each before the house that stands there later: outline number, first year
 EARLIER = {49: 1856, 4: 1857, 50: 1858, 51: 1862, 55: 1864, 11: 1866, 52: 1866, 56: 1870, 57: 1870, 15: 1870, 35: 1870, 18: 1873,
            25: 1874, 26: 1875, 20: 1876, 30: 1877, 21: 1878, 61: 1879}
