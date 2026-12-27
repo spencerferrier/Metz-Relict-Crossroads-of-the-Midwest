@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { loadJSON, loadCase } from './lib/text.js';
 import { schoolParts, toPlate } from './lib/school-shape.js';
-import { nature } from './lib/nature/index.ts';
+import { nature, ground as makeLand } from './lib/nature/index.ts';
 
 const FT = 0.3048, $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -67,19 +67,19 @@ async function main() {
   const oz = (i, j) => { const x = i * O.step - O.half, z = j * O.step - O.half, m = Math.max(Math.abs(x), Math.abs(z)); return m <= 241 ? O.z[j * O.n + i] / 10 - 2.5 : m <= 261 ? hi(x, z) : O.z[j * O.n + i] / 10; };
   const ozs = Float32Array.from({ length: O.n * O.n }, (_, k) => oz(k % O.n, Math.floor(k / O.n)));
   const hAt = (X, Z) => (Math.abs(X) < H && Math.abs(Z) < H ? hi(X, Z) : tri(O.n, O.n, O.step, O.half, (i, j) => ozs[j * O.n + i], X, Z));
-  const grassMat = new THREE.MeshLambertMaterial({ map: ground('#8ea65f', 5, .22, 9000), vertexColors: true });
-  const mesh = (n, m, step, half, z, drop, tint) => {
-    const p = [], u = [], c = [], ix = [];
-    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const x = i * step - half, y = j * step - half; p.push(x, z(i, j), y); u.push(x, y); const f = .93 + .07 * Math.sin(x * .031 + 1.3 * Math.sin(y * .017)) + .05 * Math.sin(y * .043 + x * .011), t = tint(i, j); c.push(f * t[0], f * t[1], f * t[2]); }
+  const wooded = (x, z) => { const i = Math.round((x + O.half) / O.step), j = Math.round((z + O.half) / O.step); return O.wood[j * O.n + i] === '1'; };
+  const ways = [], base = await makeLand('./cases/metz/geo/cover.png', ways, wooded, coarse);   // grass, fields, woods floor, roads and streams
+  const mesh = (n, m, step, half, z, drop) => {
+    const p = [], ix = [];
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const x = i * step - half, y = j * step - half; p.push(x, z(i, j), y); }
     for (let j = 0; j < m - 1; j++) for (let i = 0; i < n - 1; i++) { if (drop && [i, i + 1].every((a) => Math.abs(a * step - half) <= 241) && [j, j + 1].every((a) => Math.abs(a * step - half) <= 241)) continue; const a = j * n + i, b = a + n; ix.push(a, b, a + 1, b, b + 1, a + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals();
-    const M = new THREE.Mesh(g, grassMat); M.receiveShadow = true; scene.add(M); return M;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
+    const M = new THREE.Mesh(g, base.mat); M.receiveShadow = true; scene.add(M);
   };
-  mesh(D.nx, D.nz, D.step, H, (i, j) => D.z[j * D.nx + i] - D.min, false, () => [1, 1, 1]);
-  const outer = mesh(O.n, O.n, O.step, O.half, (i, j) => ozs[j * O.n + i], true, () => [.96, .98, .9]);
-  const outCol = outer.geometry.attributes.color, plain = outCol.array.slice(), wooded = plain.map((v, k) => (O.wood[Math.floor(k / 3)] === '1' ? v * [.5, .62, .5][k % 3] : v));
+  mesh(D.nx, D.nz, D.step, H, (i, j) => D.z[j * D.nx + i] - D.min, false);
+  mesh(O.n, O.n, O.step, O.half, (i, j) => ozs[j * O.n + i], true);
 
-  // ---------- strips laid on the ground ----------
+  // ---------- roads and streams: drawn in the ground, with only the yellow line laid on it ----------
   const strip = (pts, w, lift, mat, dash) => {
     const P = []; for (let k = 0; k < pts.length - 1; k++) { const [a, b] = [pts[k], pts[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / (dash ? 1.5 : 2))); for (let i = 0; i < n; i++) P.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); } P.push(pts[pts.length - 1]);
     const F = new Faces(); let s = 0, prev = null; const cols = dash ? 1 : 4;
@@ -93,30 +93,29 @@ async function main() {
     const m = new THREE.Mesh(F.geo(), mat); m.receiveShadow = true; scene.add(m); return m;
   };
   const flat = (map, k, o = {}) => new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -k, polygonOffsetUnits: -k * 2, ...o });
-  const mDirt = flat(ground('#a48f6c', 4, .25, 6000), 2), mGravel = flat(ground('#b8b0a0', 3, .35, 9000), 2), mTar = flat(ground('#6c6b6e', 3, .16, 9000), 2), mRow = flat(ground('#a2ad70', 5, .22, 8000), 1), mLine = flat(null, 4, { color: 0xe7c24a }), mWater = flat(null, 1, { color: 0x7f9fae });
-  const timed = []; const T_ = (on, ...o) => timed.push({ on, o });
-  const cx = town.corner[0], cz = town.corner[1];
+  const mLine = flat(null, 4, { color: 0xe7c24a }), timed = [], T_ = (on, ...o) => timed.push({ on, o }), DIRT = 0, GRAVEL = 1, PAVED = 2, WATER = 3, PLATTED = 4;
+  const way = (on, pts, w, ch) => ways.push({ on, pts, w, ch }), cx = town.corner[0], cz = town.corner[1];
   for (const r of walk.roads) {
     const main = /Metz|800/.test(r.name || '');
-    if (!main) T_((y) => y >= 1886 && y < 1919, strip(r.pts, 2.8, .07, mDirt));
-    T_((y) => y >= 1919 && !(main && y >= 1994), strip(r.pts, r.w, .07, mGravel)); if (main) T_((y) => y >= 1994, strip(r.pts, r.w, .07, mTar), ...(r.name === 'Metz Road' ? [strip(r.pts, .12, .09, mLine, true)] : []));
+    if (!main) way((y) => y >= 1886 && y < 1919, r.pts, 2.8, DIRT);
+    way((y) => y >= 1919 && !(main && y >= 1994), r.pts, r.w, GRAVEL); if (main) way((y) => y >= 1994, r.pts, r.w, PAVED); if (r.name === 'Metz Road') T_((y) => y >= 1994, strip(r.pts, .12, .09, mLine, true));
   }
   for (const L of town.layers.filter((l) => l.kind === 'street' && !l.id.startsWith('road_'))) {
     const [a, b, c, d] = L.geom[0], long = Math.hypot(b[0] - a[0], b[1] - a[1]) > Math.hypot(d[0] - a[0], d[1] - a[1]);
     const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ends = (long ? [mid(a, d), mid(b, c)] : [mid(a, b), mid(c, d)]).map((p) => [clamp(p[0], -H + 1, H - 1), clamp(p[1], -H + 1, H - 1)]), wid = long ? Math.hypot(d[0] - a[0], d[1] - a[1]) : Math.hypot(b[0] - a[0], b[1] - a[1]);
     const first = L.id === 'main' || L.id === 'ns_north', on = (y) => stateAt(L.spans, y) === 'solid';
-    T_(on, strip(ends, wid, .04, mRow)); T_((y) => (first ? y < 1919 : on(y) && y >= 1880), strip(ends, first ? 4.2 : 2.8, .07, mDirt));
+    way(on, ends, wid, PLATTED); way((y) => (first ? y < 1919 : on(y) && y >= 1880), ends, first ? 4.2 : 2.8, DIRT);
   }
-  T_((y) => y < 1919, strip([[cx, cz], [cx, H - 1]], 4.2, .075, mDirt));
+  way((y) => y < 1919, [[cx, cz], [cx, H - 1]], 4.2, DIRT);
   for (const l of walk.lines) {
     const w = { stream: 5, township: 0, toll: 20, us20: 11, rail: 3, oldgrade: 0, local: 6 }[l.cls]; if (!w) continue;
-    const on = (y) => stateAt(l.spans, y) === 'solid' || (l.cls !== 'toll' && l.cls !== 'rail' && l.cls !== 'us20');
-    if (l.cls === 'stream') { T_(() => true, strip(l.pts, w, .2, mWater)); continue; }
-    if (l.cls === 'local') { const paved = /Metz|200 S|800 E/.test(l.name || ''); T_((y) => y < 1919, strip(l.pts, 4.2, .2, mDirt)); T_((y) => y >= 1919 && !(paved && y >= 1994), strip(l.pts, w, .2, mGravel)); if (paved) T_((y) => y >= 1994, strip(l.pts, w, .2, mTar)); } else T_(on, strip(l.pts, w, .25, l.cls === 'rail' ? mGravel : mTar));
+    if (l.cls === 'stream') way(() => true, l.pts, w, WATER);
+    else if (l.cls === 'local') { const paved = /Metz|200 S|800 E/.test(l.name || ''); way((y) => y < 1919, l.pts, 4.2, DIRT); way((y) => y >= 1919 && !(paved && y >= 1994), l.pts, w, GRAVEL); if (paved) way((y) => y >= 1994, l.pts, w, PAVED); }
+    else way((y) => stateAt(l.spans, y) === 'solid', l.pts, w, l.cls === 'rail' ? GRAVEL : PAVED);
   }
   for (const r of walk.ponds) {
     const g = new THREE.ShapeGeometry(new THREE.Shape(r.map(([x, z]) => new THREE.Vector2(x, -z)))); g.rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(g, mWater); m.position.y = Math.max(...r.map(([x, z]) => hAt(x, z))) * .3 + Math.min(...r.map(([x, z]) => hAt(x, z))) * .7 + .1; scene.add(m); T_((y) => y >= 1994, m);
+    const m = new THREE.Mesh(g, base.pond); m.position.y = Math.max(...r.map(([x, z]) => hAt(x, z))) * .3 + Math.min(...r.map(([x, z]) => hAt(x, z))) * .7 + .1; scene.add(m); T_((y) => y >= 1994, m);
   }
 
   // ---------- survey stakes at the lot corners ----------
@@ -124,15 +123,6 @@ async function main() {
   for (const id of ['blocks_original', 'lotlines_original']) for (const g of town.layers.find((l) => l.id === id).geom) for (const p of g) if (!stakes.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < .8)) stakes.push(p);
   const stakeM = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, 1.1, .07), new THREE.MeshLambertMaterial({ color: 0xe2cf9f }), stakes.length), M4 = new THREE.Matrix4();
   stakes.forEach(([x, z], i) => stakeM.setMatrixAt(i, M4.makeTranslation(x, hAt(x, z) + .4, z))); stakeM.castShadow = true; scene.add(stakeM); T_((y) => y >= 1854 && y < 1860, stakeM);
-
-  // ---------- sky, sun, and trees where the lidar found them ----------
-  const unpack = (a) => Array.from({ length: a.length / 4 }, (_, i) => a.slice(i * 4, i * 4 + 4)).filter((t) => !(t[2] > 6.5 && t[3] < 1.75))   // tall and thin is a pole or a wire, not a crown
-    .sort((p, q) => q[2] - p[2]).reduce((keep, t) => {   // one crown per tree: drop peaks inside a taller neighbour
-      const near = (keep.g[Math.round(t[0] / 8) + ',' + Math.round(t[1] / 8)] ||= []), r = Math.min(6.4, Math.max(t[3], t[2] * .21));
-      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of keep.g[(Math.round(t[0] / 8) + i) + ',' + (Math.round(t[1] / 8) + j)] || []) if (Math.hypot(q[0] - t[0], q[1] - t[1]) < q[3] * .8) return keep;
-      const n = [t[0], t[1], t[2], r]; near.push(n); keep.push(n); return keep;
-    }, Object.assign([], { g: {} }));
-  const land = await nature(renderer, scene, [...unpack(walk.trees), ...unpack(walk.farTrees)], hAt, coarse), { sun, dir: SUN } = land;   // sky, sun and trees
 
   // ---------- buildings ----------
   const TEX = { plain: ground('#cfc9bd', 3, .08, 3000), white: siding('#f1efe8'), tan: siding('#cdbb9b'), board: upright('#9b8f80', 10), metal: upright('#dcdedd', 16), redbrick: brick('#8f4a3a'), stone: brick('#8b7768'), orangebrick: brick('#b5673f') };
@@ -233,6 +223,27 @@ async function main() {
     B.box = new THREE.Box3().setFromObject(B.grp); scene.add(B.grp);
   }
 
+  // ---------- sky, sun, and trees where the lidar found them ----------
+  const unpack = (a) => Array.from({ length: a.length / 4 }, (_, i) => a.slice(i * 4, i * 4 + 4)).filter((t) => !(t[2] > 6.5 && t[3] < 1.75))   // tall and thin is a pole or a wire, not a crown
+    .sort((p, q) => q[2] - p[2]).reduce((keep, t) => {   // one crown per tree: drop peaks inside a taller neighbour
+      const near = (keep.g[Math.round(t[0] / 8) + ',' + Math.round(t[1] / 8)] ||= []), r = Math.min(6.4, Math.max(t[3], t[2] * .21));
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of keep.g[(Math.round(t[0] / 8) + i) + ',' + (Math.round(t[1] / 8) + j)] || []) if (Math.hypot(q[0] - t[0], q[1] - t[1]) < q[3] * .8) return keep;
+      const n = [t[0], t[1], t[2], r]; near.push(n); keep.push(n); return keep;
+    }, Object.assign([], { g: {} }));
+  // Before the lidar: no tree on a road, in a building or on the school grounds, and one or two beside each house that then stood.
+  const SPAN = [[1851, 1870], [1870, 1900], [1900, 1951], [1951, 1994], [1994, 2027]], off = (P, x, z) => { let m = 1e9; for (let k = 0; k < P.length - 1; k++) { const [a, b] = [P[k], P[k + 1]], dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); m = Math.min(m, Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t)); } return m; };
+  const cache = {}, then = (p) => { p = p < 0 ? 4 : p; if (cache[p]) return cache[p]; const [f, t] = SPAN[p], years = []; for (let y = f; y < t; y += 3) years.push(y); return (cache[p] = { ways: ways.filter((w) => w.ch !== PLATTED && years.some(w.on)).map((w) => ({ ...w, x0: Math.min(...w.pts.map((q) => q[0])) - 20, x1: Math.max(...w.pts.map((q) => q[0])) + 20, z0: Math.min(...w.pts.map((q) => q[1])) - 20, z1: Math.max(...w.pts.map((q) => q[1])) + 20 })), homes: built.filter((B) => B.b.spans.some(([a, b]) => a < t && b > f)) }); };
+  const past = {
+    free(p, x, z, r) { const N = then(p); return !N.ways.some((w) => x > w.x0 && x < w.x1 && z > w.z0 && z < w.z1 && off(w.pts, x, z) < w.w / 2 + r) && !(Math.abs(x) < 300 && Math.abs(z) < 300 && N.homes.some((B) => B.parts.some((q) => inside(q, x, z, r + 1)))); },
+    yard(p) {
+      const out = [], N = then(p); if (!p) return out; const h = (a, b) => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
+      for (const B of N.homes) { if (B.parts[0].w * B.parts[0].l < 40 || !/home|house|_h$|hotel|^M(8|9)|^M1?0/.test(B.b.text + ' ' + B.b.id)) continue;
+        const q = B.parts[0], want = h(q.c[0], q.c[1]) < .45 ? 2 : 1; for (let k = 0, n = 0; k < 14 && n < want; k++) { const a = h(q.c[0] + k, q.c[1]) * 6.283, d = Math.hypot(q.w, q.l) / 2 + 3.5 + 6 * h(q.c[1] + k, q.c[0]), x = q.c[0] + Math.cos(a) * d, z = q.c[1] + Math.sin(a) * d; if (Math.hypot(x - 45, z + 85) < 62 || !past.free(p, x, z, 2.5) || out.some((o) => Math.hypot(o[0] - x, o[1] - z) < 9)) continue; const v = h(x, z), t = p === 1 ? 6 + 6 * v : 11 + 8 * v; out.push([x, z, t, t * .3, p < 3 && v < .55 ? 9 : v < .85 ? 0 : 5]); n++; } }
+      return out;
+    },
+  };
+  const land = await nature(renderer, scene, [...unpack(walk.trees), ...unpack(walk.farTrees)], hAt, coarse, base, past), { sun, dir: SUN } = land;   // sky, sun and trees
+
   // ---------- the year ----------
   let year = 0, dirty = true;
   const eraFor = (y) => T.eras.reduce((a, e) => (y >= e.year ? e : a), T.eras[0]);
@@ -240,7 +251,7 @@ async function main() {
   function setYear(y, jump) {
     year = y; $('year').value = y; $('yearout').textContent = y; $('yearbig').textContent = y; $('year').setAttribute('aria-valuetext', y);
     for (const { on, o } of timed) for (const m of o) m.visible = !!on(y);
-    outCol.array.set(y >= 1994 ? wooded : plain); outCol.needsUpdate = true;
+    base.setYear(y);
     for (const B of built) { const s = stateAt(B.b.spans, y), show = s === 'solid' || s === 'probable'; B.state = s; B.to = show ? 1 : 0; if (jump) B.k = B.to; if (show) for (const m of B.m) { m.material = matFor(m.userData.key, m.userData.map, s === 'probable'); m.castShadow = s === 'solid'; } }
     [...$('shots').children].forEach((b, i) => b.setAttribute('aria-selected', String(K.shots[i].year === y)));
     const s = shotOf(y), e = eraFor(y); $('iname').textContent = s ? `${s.year}. ${s.name}` : `${y}. ${e.name}`; $('icap').textContent = s ? s.caption : e.caption;

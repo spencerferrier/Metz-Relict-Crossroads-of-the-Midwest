@@ -8,9 +8,9 @@ What is documented, what is inferred and what is missing for each moment in the 
 |---|---|
 | Documented | The survey date (August 22, 1854), the proprietors, the street lines and lots of the Original Town (1880 plat, fitted to today's roads) |
 | Reported, place not found | Fayette Barron's cabin (1836), Justus Barron's store and Joel Wilson's smithy (1851), Edward Sargeant's hotel and Nathaniel Petitt's wagon shop (1854). Dr. E. Pattee's hotel (1851) was probably on lot 9, where the 1880 hotel stood |
-| Inferred | The slope of the ground, taken from the 2017 survey; the width of the wagon track |
+| Inferred | The slope of the ground, taken from the 2017 survey; the width of the wagon track; how much was wooded (see "Woods, fields and roads") |
 | Missing | Every building site and form, the edge of the woods, fences, wells |
-| Drawn | Streets and lot stakes only |
+| Drawn | Streets, lot stakes, and reconstructed woods and clearings |
 
 ## 1880, height
 
@@ -18,8 +18,8 @@ What is documented, what is inferred and what is missing for each moment in the 
 |---|---|
 | Documented | Places of the hotel, the store and post office, the church, the school, the W. Ferrier steam sawmill and four houses on the outlying tracts (1880 plat). The church outline, less the 1901 steeple and the 1956 addition |
 | Inferred | Size, height and look of all of them except the church outline. The Ferrier sawmill is documented as to place and use. Its open shed, its size and its stack are inferred |
-| Missing | Houses on the town lots (the plat does not mark them; 32 pale homes stand in for them, each where a later map marks a building), the 1885 shops, the lodge hall, the tract houses north of the model's edge, trees, fences, any photograph of the village before 1900 |
-| Drawn | Nine buildings |
+| Missing | Houses on the town lots (the plat does not mark them; 32 pale homes stand in for them, each where a later map marks a building), the 1885 shops, the lodge hall, the tract houses north of the model's edge, the places of trees and woods, fences, any photograph of the village before 1900 |
+| Drawn | Nine buildings, 32 pale homes, reconstructed woods, fields and yard trees |
 
 The Pepper Mill and the creek grist mill stood at Fish Creek, about a mile east, outside the detailed ground. They are not in the walk. The sawmill card opens the Ferrier mills graphic.
 
@@ -35,6 +35,32 @@ The Pepper Mill and the creek grist mill stood at Fish Creek, about a mile east,
 ## In between
 
 The slider also covers the years between. The best supported is 1951 (two government surveys and an aerial photograph). Between 1886 and 1937 almost nothing is dated. Buildings in those years are pale. Fourteen are dated by their look in street photographs, and the others rest on the plat, the 1938 survey, and the 1936 map. See "Inferred homes and house ages" in the case profile.
+
+## Woods, fields and roads
+
+Added December 27, 2026. `scripts/build-cover.py` makes `src/cases/metz/geo/cover.png`, a 10 m grid 4.6 km on a side. `src/lib/nature/past.ts` places the trees and `src/lib/nature/ground.ts` draws the ground.
+
+| Years in the walk | Woods | Status |
+|---|---|---|
+| to 1869 | 70 percent of the square | Reconstructed. Amount from the census, places by rule |
+| 1870 to 1899 | 25 percent | Reconstructed. Every wood of 1938 is kept, and the rest fills whole woodlots on wetter land away from roads |
+| 1900 to 1950 | 12 percent | Mapped in 1938 and 1939 |
+| 1951 to 1993 | 15 percent, and one orchard | Mapped in 1961 |
+| from 1994 | Single trees out to about 1,200 m, woods beyond | Measured in 2017 |
+
+**The farm census of Steuben County.** Improved land was 32,125 acres in 1850 (with 63,189 unimproved acres in farms) and 66,365 acres in 1860 (with 86,336 unimproved), of about 197,700 acres in the county. A straight line between them leaves about 77 percent not yet cleared in 1854. Seventy is drawn, since part of that was open wet ground or prairie. In 1880 farms held 49,034 acres of woodland, 27 percent of farmland. These are county figures. How York and Richland Townships differed is open.
+
+- US Census Office. 1853. *The Seventh Census of the United States: 1850*, 791 (Table XI, Indiana). Read on the page image.
+- US Census Office. 1864. *Agriculture of the United States in 1860*, 42. Read on the page image.
+- The 1880 figure is taken from the Steuben County atlas (`farms_1880` in its case file) and was not read again here.
+
+**The federal maps** (public domain, 1:24,000, US Geological Survey historical topographic maps). Metz, Indiana, surveyed 1938 and printed 1940 (scan 160668). Clear Lake, Indiana, 1939 (scan 159624). Edon, Ohio, 1961 (scan 156470). Clear Lake, 1961 (scan 159625). The woods are the green tint. The printed roads fall within about 8 m of today's. The Steuben County atlas read the same sheets on its own, and the two readings share 80 percent (1938) and 92 percent (1961) of the ground either one calls woods. Small green flecks beside the 1938 roads were left out as stray ink.
+
+**Fields.** Today's come from the USDA Cropland Data Layer for 2025 (public domain). Before 1994 the fields are typical shapes on the quarter-quarter lines of the federal survey, and what grew in each is made up. Wet ground, which steers the kinds of trees and the last land cleared, is from the USDA soil survey (SSURGO, public domain).
+
+**Trees.** Outside the 2017 survey every single tree is placed by rule. So are the one or two trees beside each house from 1870 to 1993. The school grounds are kept bare before 1994, as in the 1919 postcard. The kinds are typical in every year.
+
+**Roads** keep their old places, widths and years. They are now drawn in the ground, not laid on it. All follow today's lines.
 
 ## Measured heights worth checking on the map
 

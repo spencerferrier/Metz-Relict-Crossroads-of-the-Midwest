@@ -13,8 +13,8 @@ writeFileSync(`${out}/index.html`, pin(readFileSync('src/town.html', 'utf8')));
 cp('src/town.css', 'town.css');
 writeFileSync(`${out}/walk.html`, pin(readFileSync('src/walk.html', 'utf8')));
 cp('src/walk.css', 'walk.css');
-for (const f of ['cases/metz/case.json', `cases/metz/text/${V}.json`, `text/${V}.json`, 'cases/metz/geo/town.json', 'cases/metz/geo/hinterland.json', 'cases/metz/geo/county.json', 'cases/metz/geo/walk.json']) cp(`src/${f}`, f);
-for (const f of ['leaves.webp', 'leaves_a.webp', 'bark.webp']) cp(`src/tex/${f}`, `tex/${f}`);   // the walk's trees
+for (const f of ['cases/metz/case.json', `cases/metz/text/${V}.json`, `text/${V}.json`, 'cases/metz/geo/town.json', 'cases/metz/geo/hinterland.json', 'cases/metz/geo/county.json', 'cases/metz/geo/walk.json', 'cases/metz/geo/cover.png']) cp(`src/${f}`, f);
+for (const f of ['leaves.webp', 'leaves_a.webp', 'bark.webp', 'ground.webp', 'ground_n.webp']) cp(`src/tex/${f}`, `tex/${f}`);   // the walk's trees and ground
 const F = 'node_modules/@fontsource';
 const fonts = {
   'archivo-400.woff2': 'archivo/files/archivo-latin-400-normal.woff2', 'archivo-700.woff2': 'archivo/files/archivo-latin-700-normal.woff2',
