@@ -1,11 +1,12 @@
 // Showcase cutaway: the Metz Consolidated School (1919) and its gym, isometric, in the style of the Ferrier mills graphic.
 // Units are feet. x runs south toward the front (right-front), y runs west (left-front), z up; the school's grade is z = 0.
 // The school: front at x = 92 between two wings, windowed long side at y = 85. The gym: north of it, behind and to the left.
-// From the postcard and the cover of Metz School Memoirs: wings, parapets, shields, raised centre, window bands, belt course,
+// From the postcard, the 1952 front and air photographs, and the cover of Metz School Memoirs (src/lib/school-shape.js): wings, parapets, shields, raised centre, window bands, belt course,
 // skylights, vents, chimney, flagpole, and the gym's banks of windows. Footprints and the gym's eave and ridge are measured on
 // today's buildings (2017 laser survey). Rooms, desks, court and bleachers are probable (not found).
 // Wording lives in src/cases/metz/text/<version>.json; facts in src/cases/metz/case.json.
 import { loadCase, fill } from './lib/text.js';
+import { SCH, FRONT, SIDE, wingTop, centerTop, shield, roofArc as arc } from './lib/school-shape.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
@@ -57,12 +58,10 @@ function marker(parent, p, n, prob, r = 1.7) {
 }
 
 // ---- geometry (feet) ----
-const L = 92, D = 85, W1 = 24.5, W2 = 60.5;   // footprint, and the two lines where the wings meet the centre
-const XC = 86;                                // the centre stands back from the wings
-const ZF = 2.5, ZTOP = 17.5, ZC = 21.5, ZR = 24.5; // main floor, wing walls, centre walls, crown of the centre roof
+const { L, D, W1, W2, XC, ZTOP, ZC, ZR, BELT } = SCH;   // shared with the map and the walk
+const ZF = 1.5;                               // main floor
 const CUTX = 56;                              // roof lifted for x < CUTX
-const SILL = 5.8, HEAD = 13.2;                // window band of the wings
-const BELT = [14, 14.7];
+const [SILL, HEAD] = SIDE.z;                  // tall windows on the long sides
 
 // a window on a face: face 'x' (plane x = c, spans y) or 'y' (plane y = c, spans x)
 function win(parent, face, c, a0, a1, z0, z1, cls = 'glass', mull = true) {
@@ -77,23 +76,12 @@ function win(parent, face, c, a0, a1, z0, z1, cls = 'glass', mull = true) {
 function band(parent, face, c, a0, a1, z0, z1, cls = 'white f') {
   poly(parent, face === 'x' ? [[c, a0, z0], [c, a1, z0], [c, a1, z1], [c, a0, z1]] : [[a0, c, z0], [a1, c, z0], [a1, c, z1], [a0, c, z1]], cls);
 }
-// Mission parapet outline in a face's plane: base from a0 to a1 at z0, shoulders, then a round crown.
-function parapet(parent, face, c, a0, a1, z0, rise, shieldScale = 1) {
-  const w = a1 - a0, mid = (a0 + a1) / 2, r = w * 0.2, zc = z0 + rise - r;
-  const pts2 = [[a0, z0], [a0, z0 + rise * 0.28], [a0 + w * 0.12, z0 + rise * 0.28], [a0 + w * 0.12, z0 + rise * 0.4], [mid - r * 1.35, z0 + rise * 0.42]];
-  // concave sweep up into the crown
-  for (let i = 1; i <= 6; i++) { const t = i / 6; pts2.push([mid - r * 1.35 + r * 0.35 * t, z0 + rise * 0.42 + (zc - z0 - rise * 0.42) * Math.sin(t * Math.PI / 2)]); }
-  for (let i = 0; i <= 16; i++) { const t = Math.PI - i / 16 * Math.PI; pts2.push([mid + r * Math.cos(t), zc + r * Math.sin(t)]); }
-  for (let i = 0; i <= 6; i++) { const t = 1 - i / 6; pts2.push([mid + r * 1.35 - r * 0.35 * t, z0 + rise * 0.42 + (zc - z0 - rise * 0.42) * Math.sin(t * Math.PI / 2)]); }
-  pts2.push([a1 - w * 0.12, z0 + rise * 0.4], [a1 - w * 0.12, z0 + rise * 0.28], [a1, z0 + rise * 0.28], [a1, z0]);
-  const to3 = ([a, z]) => (face === 'x' ? [c, a, z] : [a, c, z]);
+// a curved brick top in a face's plane, with its stone coping and shield
+function parapet(parent, face, c, pts2, sz, k) {
+  const to3 = ([a, z]) => (face === 'x' ? [c, a, z] : [a, c, z]), mid = (pts2[0][0] + pts2[pts2.length - 1][0]) / 2;
   poly(parent, pts2.map(to3), 'brick-face f');
-  // coping along the outline
-  pl(parent, pts2.slice(1, -1).map(([a, z]) => to3([a, z + 0.25])), 'coping');
-  // shield
-  const sw = 1.5 * shieldScale, sh = 2.1 * shieldScale, sz = zc - r * 0.25;
-  const sp = [[mid - sw, sz + sh * 0.5], [mid + sw, sz + sh * 0.5], [mid + sw, sz - sh * 0.1], [mid, sz - sh * 0.75], [mid - sw, sz - sh * 0.1]];
-  poly(parent, sp.map(to3), 'white f');
+  pl(parent, pts2.slice(1, -1).map(([a, z]) => to3([a, z + 0.2])), 'coping');
+  poly(parent, shield(mid, sz, k).map(to3), 'white f');
   return pts2;
 }
 
@@ -190,8 +178,8 @@ async function main() {
   box(S, -1, -1, 0, CUTX + 1, 1, ZTOP, 'brick');
   poly(S, [[0, 0, ZF], [0, D, ZF], [0, D, ZTOP - 1.6], [0, 0, ZTOP - 1.6]], 'f').setAttribute('style', 'fill:var(--plaster)');
   poly(S, [[0, 0, ZF], [CUTX, 0, ZF], [CUTX, 0, ZTOP - 1.6], [0, 0, ZTOP - 1.6]], 'f').setAttribute('style', 'fill:var(--plaster-dk)');
-  const BANDW = [4, 10, 16, 22, 28, 38.5, 43, 47.5];
-  for (const x0 of BANDW) win(S, 'y', 0.02, x0, x0 + 3.6, SILL, HEAD, 'glass-in', false);
+  const BANDW = [...SIDE.x.filter((w) => w[1] < CUTX), ...SIDE.bayX];
+  for (const [x0, x1] of BANDW) win(S, 'y', 0.02, x0, x1, SILL, HEAD, 'glass-in', false);
   for (const y0 of [5, 13, 67, 75]) poly(S, [[0.02, y0, 6], [0.02, y0 + 6, 6], [0.02, y0 + 6, 10], [0.02, y0, 10]], 'board');
   poly(S, [[0, 0, ZF], [CUTX, 0, ZF], [CUTX, D, ZF], [0, D, ZF]], 'plank f');
   for (let x = 2; x < CUTX; x += 2) ln(S, [x, 0, ZF], [x, D, ZF], 'thin', 0.03);
@@ -210,7 +198,7 @@ async function main() {
   };
   wing(0); ywall(W1, 0, CUTX);
   // chimney at the back of the centre, on the west side
-  box(S, 14, 55.6, ZF, 4, 4, 33, 'brick'); box(S, 13.6, 55.2, ZF + 33, 4.8, 4.8, 1.2, 'brick');
+  box(S, 14, 55.6, ZF, 4, 4, 40 - ZF, 'brick'); box(S, 13.6, 55.2, 40, 4.8, 4.8, 0.8, 'brick');
   ywall(W2, 0, CUTX); wing(W2);
 
   // ---------- long west wall, cut below the sills, with the wall and parapet that were lifted away ----------
@@ -218,28 +206,26 @@ async function main() {
   box(S, 36, D + 1, 0, 17, 1, SILL - 0.8, 'brick');
   const ph = g(S, '');
   pl(ph, [[0, D + 1, SILL - 0.8], [0, D + 1, ZTOP], [CUTX, D + 1, ZTOP]], 'phantom');
-  const pp = parapet(g(svg, 'tmp'), 'y', D + 2, 37, 52, ZTOP, 7);
-  svg.querySelector('g.tmp').remove();
+  const pp = wingTop(...SIDE.bay, ZTOP);
   pl(ph, pp.map(([a, z]) => [a, D + 2, z]), 'phantom');
-  for (const x0 of BANDW) pl(ph, [[x0, D + 1, SILL], [x0, D + 1, HEAD], [x0 + 3.6, D + 1, HEAD], [x0 + 3.6, D + 1, SILL]], 'phantom');
+  for (const [x0, x1] of BANDW) pl(ph, [[x0, D + 1, SILL], [x0, D + 1, HEAD], [x1, D + 1, HEAD], [x1, D + 1, SILL]], 'phantom');
   pl(ph, [[0, 0, ZTOP], [0, D + 1, ZTOP]], 'phantom');
 
   // ---------- the roofed front: east wing, raised centre, west wing ----------
   const panels = (y0) => {   // three blank brick panels, the middle one taller, in place of windows
-    for (const [a, w, h] of [[y0, 4, 10.6], [y0 + 4.5, 4.4, 12.2], [y0 + 9.4, 4, 10.6]]) poly(S, [[L + 0.01, a, 4], [L + 0.01, a + w, 4], [L + 0.01, a + w, h], [L + 0.01, a, h]], 'brick-face-dk f');
+    for (const [a, w, h] of [[y0, 3.9, 12.6], [y0 + 4.2, 4.4, 14], [y0 + 8.9, 3.9, 12.6]]) poly(S, [[L + 0.01, a, 4.3], [L + 0.01, a + w, 4.3], [L + 0.01, a + w, h], [L + 0.01, a, h]], 'brick-face-dk f');
   };
   const vent = (x, y) => box(S, x, y, ZTOP, 3, 2.4, 2, 'ventb');
   const front = (y0, y1) => {
-    panels(y0 + (y1 - y0 - 13.4) / 2);
-    band(S, 'x', L + 0.02, y0, y1, BELT[0], BELT[1]); band(S, 'x', L + 0.02, y0, y1, ZTOP - 0.6, ZTOP);
-    parapet(S, 'x', L, y0 + 3.5, y1 - 3.5, ZTOP, 6.4, 0.8);
+    panels(y0 + (y1 - y0 - 12.8) / 2); band(S, 'x', L + 0.03, y0 + 5.5, y1 - 5.5, 3.7, 4.2);
+    band(S, 'x', L + 0.02, y0, y1, BELT[0], BELT[1]);
+    parapet(S, 'x', L + 0.02, wingTop(y0, y1), 20.6, 0.9);
   };
   box(S, CUTX, -1, 0, L - CUTX, W1 + 1, ZTOP, 'roofb');
   band(S, 'y', W1 + 0.01, XC, L, BELT[0], BELT[1]); band(S, 'y', W1 + 0.01, XC, L, ZTOP - 0.6, ZTOP);
   vent(62, W1 - 3); vent(72, W1 - 3); front(-1, W1);
   // centre: two floors of windows, two name panels, low arched roof with skylights
   box(S, CUTX, W1, 0, XC - CUTX, W2 - W1, ZC, 'roofb');
-  const arc = (y) => ZC + (ZR - ZC) * Math.sin(Math.PI * (y - W1) / (W2 - W1));
   for (let i = 0; i < 12; i++) { const a = W1 + 3 * i, b = a + 3; poly(S, [[CUTX, a, arc(a)], [XC, a, arc(a)], [XC, b, arc(b)], [CUTX, b, arc(b)]], 'arch'); }
   pl(S, Array.from({ length: 13 }, (_, i) => [CUTX, W1 + 3 * i, arc(W1 + 3 * i)]), 'thin');
   for (const x of [60.5, 71]) {
@@ -248,19 +234,17 @@ async function main() {
   }
   const EX = XC + 0.01;
   poly(S, [[EX, W1, 0], [EX, W2, 0], [EX, W2, ZC], [EX, W1, ZC]], 'brick-face f');
-  for (const y0 of [36.2, 40.9, 45.6]) { win(S, 'x', EX + 0.01, y0, y0 + 3.6, 2.6, 7.6); win(S, 'x', EX + 0.01, y0, y0 + 3.6, 12, 17.4); }
-  band(S, 'x', EX + 0.01, 35.4, 50, 8.6, 10.2); band(S, 'x', EX + 0.01, W1, W2, 10.9, 11.5); band(S, 'x', EX + 0.01, 35.4, 50, 18.3, 19.8);
-  for (const y0 of [27, 55.6]) {   // small windows and the two canopied doors in the corners by the wings
-    win(S, 'x', EX + 0.01, y0, y0 + 2.4, 12, 16.4);
-    poly(S, [[EX, y0 - 0.8, 0], [EX, y0 + 3.4, 0], [EX, y0 + 3.4, 7], [EX, y0 - 0.8, 7]], 'glass');
-    box(S, XC, y0 - 1.4, 7.6, 3.2, 5.4, 0.6, 'white');
-  }
+  for (const w of FRONT.windows) win(S, 'x', EX + 0.01, ...w);
+  for (const [a, b, c, d] of FRONT.bands) band(S, 'x', EX + 0.01, a, b, c, d);
+  band(S, 'x', EX + 0.01, W1, W2, 12.1, 12.6); band(S, 'x', EX + 0.01, 28.5, 55, 2.7, 3.1);
+  for (const w of FRONT.doors) win(S, 'x', EX + 0.01, ...w);
+  for (const [a, b] of FRONT.canopies) box(S, XC, Math.max(a, W1), 8.7, 4, Math.min(b, W2) - Math.max(a, W1), 0.6, 'white');
   band(S, 'x', EX + 0.02, W1, W2, ZC - 0.6, ZC);
-  parapet(S, 'x', XC, W1 + 3, W2 - 3, ZC, 9, 1.35);
+  parapet(S, 'x', XC + 0.02, centerTop(W1, W2, ZC), 26.8, 1.7);
   // west wing, with its band of five tall windows
   box(S, CUTX, W2, 0, L - CUTX, D - W2 + 1, ZTOP, 'roofb');
   vent(62, W2 + 0.6); vent(72, W2 + 0.6);
-  for (let i = 0; i < 5; i++) { const x0 = 60 + i * 5.7; win(S, 'y', D + 1.01, x0, x0 + 3.7, SILL, HEAD); }
+  for (const [x0, x1] of SIDE.x) if (x0 > CUTX) win(S, 'y', D + 1.01, x0, x1, SILL, HEAD);
   band(S, 'y', D + 1.02, CUTX, L, BELT[0], BELT[1]); band(S, 'y', D + 1.02, CUTX, L, ZTOP - 0.6, ZTOP);
   front(W2, D + 1);
   // flagpole
@@ -272,8 +256,8 @@ async function main() {
 
   // ---------- markers ----------
   const M = g(svg, 'marks');
-  marker(M, [XC, 42.5, ZC + 11.4], 1, false);
-  marker(M, [XC, 53, 14.4], 2, false);
+  marker(M, [XC, 42.5, ZC + 12.2], 1, false);
+  marker(M, [XC, 52.4, 15.4], 2, false);
   marker(M, [58, D + 1, 9.5], 3, false);
   marker(M, [L, 79.6, 7.6], 4, false);
   marker(M, [109, 42.5, 0], 5, false);

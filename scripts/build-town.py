@@ -158,7 +158,7 @@ HALF_PI = math.pi / 2
 # SCHEMATIC forms, feet: width, length, eave, ridge (not found in any record)
 FORMS = {"house": [22, 30, 12, 20], "hotel": [32, 44, 22, 31], "store": [24, 48, 20, 28],
          "school": [26, 36, 12, 21], "sawmill": [26, 64, 10, 16]}
-bld("M14", "school1880", [[1880, 1881, "solid"], [1881, 1919, "probable"]], at=pp(*SYM["M14"]), form=FORMS["school"], turn=HALF_PI)
+bld("M14", "school1880", [[1880, 1881, "solid"], [1881, 1922, "probable"]], at=pp(*SYM["M14"]), form=FORMS["school"], turn=HALF_PI)
 bld("M15", "hotel1880", [[1880, 1886, "solid"], [1886, 1938, "probable"]], at=pp(*SYM["M15"]), form=FORMS["hotel"])
 bld("M16", "store1880", [[1880, 1886, "solid"], [1886, 1890, "probable"]], at=pp(*SYM["M16"]), form=FORMS["store"], turn=HALF_PI)
 bld("M17", "sawmill", [[1880, 1886, "solid"]], at=pp(*SYM["M17"]), form=FORMS["sawmill"], turn=HALF_PI, extra={"stack": 40})
@@ -229,9 +229,10 @@ for i, b in enumerate(osm):
         kept += 1
         continue
     if i == 59:   # the 1919 school: the south building, flat roofs behind parapets (postcard; cover of Metz School Memoirs)
-        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 20, "flat"
+        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 23, "gable"
     elif i == 58:  # the gym, behind the school: a long pitched roof (Metz School Memoirs); the north arm of the L on the 1938 sheet
-        spans = [[1919, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 26, "gable"
+        # built after spring 1922: the 1922 yearbook says the teams had no gym and used the auditorium
+        spans = [[1922, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = 26, "gable"
     elif i == 1:   # the Christian church: building 1864 (reported); on the 1880 plat; today's form
         spans = [[1864, 1880, "probable"], [1880, 1881, "solid"], [1881, 1938, "probable"], [1938, NOW, "solid"]]; h, roof = None, "church"
     elif i == 2:   # firehouse: today's building from the 2003 view

@@ -38,6 +38,9 @@ No number is estimated to fill a gap. Positions are in feet east (E) and north (
 | SR1912 | *Steuben Republican*, 7 Aug 1912, via Steuben Indiana History blog, as summarized in plan Part 8 |
 | PC1920 | Postcard "Consolidated Schools, Metz, Ind." no. 3591, undated |
 | MSM | Cover of a booklet, "Metz School Memoirs, Metz Mohawk," with a drawing of the school and gym from above the front; photograph of the cover from Spencer, 2026-12-26; author, year and inside pages not seen |
+| GR22 | *The Goldenrod*, Metz High School yearbook for 1921 to 1922; archive.org item goldenrod1922metz (Allen County Public Library); read 2026-12-27 |
+| MH52 | *Mohawk*, Metz High School yearbook, 1952; archive.org item mohawk1952metz; front and air photographs of the school, p. 9 of the PDF; read 2026-12-27 |
+| MH53 | *Mohawk*, Metz High School yearbook, 1952 to 1953; archive.org item mohawk1953metz; read 2026-12-27 |
 | P1950 | Metz vs Hamilton program and Metz Mohawks roster, 21 Nov 1950 |
 | SF2026 | Spencer Ferrier, note in the Session 0 review, 2026-12-20, with screenshots of a school corporation map of Steuben County and the stats.indiana.edu map of Metz |
 | UNSD | US Census TIGER/Line 2024, unified school districts, Indiana (tl_2024_18_unsd), read 2026-12-20 |
@@ -313,7 +316,7 @@ Reading (Sociometabolic, E M D): steam freed processing from the creek. The saw 
 | Alonzo Williams, blacksmith, "of Metz," with wife and 14 children | household | persons | reported | SR1912 | 1912 |
 | Metz Consolidated School | long two-story brick building, curved Mission-style parapets with shields, taller centre block, end pavilions; about 150 students and staff in front | building | documented | PC1920 | about 1919 to 1920 |
 | Metz Consolidated School, site | the south building of the two on the rise east of the Washington St loop, about E 570, N 312, about 250 ft SE of the 1880 school symbol; roof about 87 x 92 ft (corrected 2026-12-27) | building | documented (standing); inferred (which of the two, from MSM and SV; size from GE, +/- 10 ft) | MSM; SF2026; SV; GE | today |
-| School gymnasium | the basketball gym, always part of the school; the north building, behind the school, about E 518, N 402; roof about 100 x 67 ft (corrected 2026-12-27); date built not found, standing by 1938 | building | reported (use, Spencer); inferred (which of the two, from MSM and SV; size) | MSM; SF2026; SV; GE; US38 | before 1959 |
+| School gymnasium | the basketball gym, always part of the school; the north building, behind the school, about E 518, N 402; roof about 100 x 67 ft (corrected 2026-12-27); built after the 1921 to 1922 season (GR22) and standing by 1938 (US38) | building | reported (use, Spencer); inferred (which of the two, from MSM and SV; size) | GR22; MH52; MSM; SF2026; SV; GE; US38 | before 1959 |
 | Village houses, when built | most of the houses in the village were built between 1880 and 1950; year built for each not found (assessor) | houses | reported (Spencer) | SF2026 | 1880 to 1950 |
 | Coach and principal | Quentin Shore; Edgar Mills | persons | documented | P1950 | 1950 |
 
@@ -804,3 +807,21 @@ Not found, and where to look:
 ## Blocked from this session
 
 archive.org and tnmaccess.nationalmap.gov are blocked from the shell. Neither stopped the work: the bundled atlas PDF is the archive.org item, and the LiDAR tiles came from the USGS S3 bucket. Also blocked: INGenWeb, Indiana Memory, Find a Grave, ldsgenealogy, Genealogy Trails and the church website. These hold the 1936 scan, the 1885 town history page, the cemetery listing and the church history book.
+
+## Yearbooks, 1922, 1952 and 1953 (added 2026-12-27)
+
+| Item | Value | Status | Source | Date |
+|---|---|---|---|---|
+| Yearbooks found | 1922 (*The Goldenrod*), 1952 and 1953 (*Mohawk*), all on archive.org; an index of holdings also lists 1946, not seen and not confirmed as this Metz | documented (three); reported (1946) | GR22; MH52; MH53 | read 2026-12-27 |
+| A yearbook to leave out | a 1954 Metz High School yearbook on archive.org (classmates-yearbook-51988) is from Metz, Missouri | documented | its staff page names Missouri colleges | 1954 |
+| No gym in the 1921 to 1922 season | the teams practiced in an old rural school a mile from town that had stored fertilizer and could not be heated, then in the high school auditorium with the seats moved out, about six weeks before the season closed | documented | GR22, pp. 31 to 32 | 1921 to 1922 |
+| "New gym" in the school calendar | November 16, 1921, "Practice basket ball in the new gym"; probably that old rural school | inferred | GR22 | Nov 1921 |
+| Gym built | after spring 1922 and by 1938; exact year not found | inferred | GR22; US38 | 1922 to 1938 |
+| Rooms named | auditorium, assembly room, library, domestic science room, grade rooms; floor plan not found | documented | GR22 | 1921 to 1922 |
+| Old district school on the school grounds | still standing, repaired by the students as a separate room for the vocational course (farm shop); probably the school on the 1880 plat (M14) | documented (standing); inferred (which building) | GR22 | 1921 to 1922 |
+| School life | first hot lunch served November 29, 1921; new lighting plant installed December 1, 1921 | documented | GR22 | 1921 |
+| Outside of the school | wings with blank brick panels, a curved top and a shield; center two floors high with two name panels and flat canopies over the corner doors; long west side with five tall windows, a bay with its own curved top, then more windows; tall chimney; long gym behind and to the west with high banks of windows | documented | MH52 | 1952 |
+| Heights as drawn | wing walls about 21.6 ft, center walls about 23.5 ft, top of the center about 33 ft, chimney about 40 ft; scaled from the 1952 front photograph against the measured width, about 2 ft either way (chimney less certain) | inferred | MH52; 3DEP 2017 | 1952 |
+| Businesses at Metz in the advertisements, 1922 | The Metz Store (dry goods, shoes, groceries), Citizens Bank, J. L. Robinett (drugs and school supplies), S. D. Fee (feed ground) | documented | GR22 | 1922 |
+| Businesses at Metz in the advertisements, 1952 and 1953 | Metz Hardware, Metz General Store, a tire repair, a painter and roofer, Metz Dairy Barr (groceries and meats, 1953) | documented | MH52; MH53 | 1952; 1953 |
+| Other advertisers | most are from Angola, Edon and nearby towns in all three books | documented | GR22; MH52; MH53 | 1922 to 1953 |

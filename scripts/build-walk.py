@@ -161,7 +161,7 @@ for r in json.load(open('data/osm/osm-roads-local.json')):
     for a in getattr(q, 'geoms', [q]): roads.append(dict(name=r['name'], w=round(WID.get(r['name'], 12) * FT, 2), pts=[[round(x, 2), round(y, 2)] for x, y in a.coords]))
 LOOKS = {
     'M12': dict(wall='white', church=1), 'M12t': dict(wall='white'), 'M12a': dict(wall='white'),
-    'M53': dict(wall='orangebrick', bays=1), 'M40': dict(wall='metal', wainscot=1, bigdoor='s'), 'M47': dict(wall='metal', bigdoor='e'),
+    'M53': dict(wall='orangebrick', banks='shut'), 'M40': dict(wall='metal', wainscot=1, bigdoor='s'), 'M47': dict(wall='metal', bigdoor='e'),
     'M48': dict(wall='white'), 'M48w': dict(wall='orangebrick', shop='s'), 'M56': dict(wall='redbrick', chimney=1),
     'M54': dict(wall='white', roof='red'), 'M87': dict(wall='stone', roof='red'), 'osm12': dict(wall='board', shop='n', falsefront='n'),
     'osm53': dict(wall='tan', bigdoor='s'), 'M17': dict(wall='board', shed=1, roof='board'), 'M62': dict(wall='redbrick', shop='n'), 'M63': dict(wall='redbrick', shop='n')}

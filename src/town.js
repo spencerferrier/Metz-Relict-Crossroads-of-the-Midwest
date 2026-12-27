@@ -14,6 +14,7 @@ import { loadJSON, loadCase } from './lib/text.js';
 import { terrainModel } from './lib/terrain.js';
 import { COLORS } from './lib/parts.js';
 import { buildLinePlate } from './levels.js';
+import { schoolParts, toPlate } from './lib/school-shape.js';
 
 const FT = 0.3048;
 const $ = (id) => document.getElementById(id);
@@ -176,7 +177,10 @@ async function main() {
     roofG.setIndex(idx); roofG.computeVertexNormals();
     return [walls, roofG];
   };
-  const buildings = geo.buildings.map((b) => {
+  // the school kept its 1919 form until its roof was replaced, first seen in the 1990s, so it is drawn as two buildings in turn
+  const cutSpans = (sp, a, z) => sp.map(([f, t, s]) => [Math.max(f, a), Math.min(t, z), s]).filter(([f, t]) => f < t);
+  const inTurn = geo.buildings.flatMap((b) => (b.id === 'M40' ? [{ ...b, old: true, all: b.spans, spans: cutSpans(b.spans, 0, 1994) }, { ...b, all: b.spans, spans: cutSpans(b.spans, 1994, 3000) }] : [b]));
+  const buildings = inTurn.map((b) => {
     const grp = new THREE.Group();
     const parts = [];
     let base = 0, top = 0;
@@ -199,7 +203,16 @@ async function main() {
       base = minUnder(ring);
       const h = b.h * FT;
       const { c, w, l, ang } = b.obb;   // w along ang (counterclockwise from east), l across
-      if (b.roof === 'tower') {
+      if (b.old) {
+        const at = toPlate(b.obb);
+        for (const q of schoolParts(0).filter((o) => o.mass)) {
+          const gm = new THREE.ExtrudeGeometry(new THREE.Shape(q.pts.map(([a, z]) => new THREE.Vector2(a, z))), { depth: q.c1 - q.c0, bevelEnabled: false }), P = gm.attributes.position;
+          for (let i = 0; i < P.count; i++) { const a = P.getX(i), k = P.getZ(i) + q.c0, w = q.axis === 'x' ? at(k, a, P.getY(i)) : at(a, k, P.getY(i)); P.setXYZ(i, w[0], base + w[1], w[2]); }
+          if (q.axis === 'x') { const n = gm.attributes.position.array; for (let i = 0; i < n.length; i += 9) for (let j = 0; j < 3; j++) { const t = n[i + 3 + j]; n[i + 3 + j] = n[i + 6 + j]; n[i + 6 + j] = t; } }
+          gm.computeVertexNormals(); parts.push(gm);
+        }
+        top = base + 33 * FT;
+      } else if (b.roof === 'tower') {
         // the 1901 steeple and entry at the church's southeast corner (church history, 1993). The flat belfry roof is about 47 ft up,
         // measured in the 2017 lidar; the spire's tip, about 65 ft, is estimated from a street photograph. The tower stands at the east end of the entry.
         const [ex, ez] = c, L = Math.max(w, l), S = Math.min(w, l), tx = ex + L / 2 - 5 * FT, tz = ez;
@@ -232,7 +245,7 @@ async function main() {
     }
     const meshes = parts.map((gm) => {
       const m = new THREE.Mesh(gm, M.solid());
-      m.castShadow = true; m.receiveShadow = true; m.userData.bid = b.id;
+      m.castShadow = true; m.receiveShadow = true; m.userData.bid = b.id; m.userData.grp = grp;
       pickables.push(m);
       const eg = new THREE.EdgesGeometry(gm, 20);
       const solidE = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x3a3a3c, transparent: true }));
@@ -246,7 +259,7 @@ async function main() {
     grp.position.y = base; grp.children.forEach((o) => { o.position.y -= base; });
     g.add(grp);
     const cx = b.at ? b.at[0] : b.obb.c[0], cz = b.at ? b.at[1] : b.obb.c[1];
-    return { ...b, grp, meshes, look: null, k: 0, target: 0, anchor: new THREE.Vector3(cx, top + 2, cz) };
+    return Object.assign(grp.userData, { ...b, grp, meshes, look: null, k: 0, target: 0, anchor: new THREE.Vector3(cx, top + 2, cz) });
   });
   const byId = Object.fromEntries(buildings.map((b) => [b.id, b]));
   const setBuildingLook = (b, look) => {
@@ -316,8 +329,8 @@ async function main() {
     labelsEl.appendChild(el);
     el.addEventListener('click', (ev) => { ev.stopPropagation(); openSchool(); });
     const xs = schoolB.ring.map((p) => p[0]), zs = schoolB.ring.map((p) => p[1]), mid = (a) => (Math.min(...a) + Math.max(...a)) / 2;
-    const p = new THREE.Vector3(mid(xs), hAt(mid(xs), mid(zs)) + (schoolB.h || 9), mid(zs));
-    chipGroups.school = [{ id: 'school', el, p, spans: schoolB.spans, over: true }];
+    const p = new THREE.Vector3(mid(xs), hAt(mid(xs), mid(zs)) + 11, mid(zs));
+    chipGroups.school = [{ id: 'school', el, p, spans: schoolB.all, over: true }];
   }
   chips.forEach((c) => { const k = c.p.x.toFixed(0) + ',' + c.p.z.toFixed(0); (chipGroups[k] ||= []).push(c); });
 
@@ -487,7 +500,7 @@ async function main() {
       t = { ...(T.buildings[b.text] || {}), ...(T.buildings[b.id] || {}) };
       built = builtFor(b);
       gone = t.gone ?? (b.osm != null ? T.builtRules.gone : undefined);
-      const s = stateAt(b.spans, year);
+      const s = stateAt(b.all || b.spans, year);
       if (s === 'unknown') now = U.unknownNow.replace('{year}', year);
       else if (s === 'probable') now = U.probableNow.replace('{year}', year);
       else if (s === 'after') now = U.notStanding.replace('{year}', year);
@@ -523,7 +536,7 @@ async function main() {
       if (hs) openCard({ site: hs.object.userData.site, level }); else closeCard();
       return;
     }
-    const vis = pickables.filter((m) => { const b = byId[m.userData.bid]; return b.target > 0; });
+    const vis = pickables.filter((m) => m.userData.grp.userData.target > 0);
     // a fat pick: try the exact hit, then a small ring around it so small houses are tappable on a phone
     let hit = ray.intersectObjects(vis, false)[0];
     if (!hit) {

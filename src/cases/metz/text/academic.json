@@ -58,7 +58,7 @@
   "eyebrow": "Metz Interactive · Showcase cutaway · Rendering D, 1936 to 1958",
   "title": "Metz Consolidated School",
   "deck": "In {school_consolidated} the York and Richland Township schools were gathered into one school at Metz, {school_grades}. It closed in {school_closed}, and its students went to {school_split}. The building still stands, and today it is {school_today}.",
-  "caption": "Cutaway from the front corner seen on the postcard, with part of the school’s roof and the gym’s roof and near walls lifted away. Dashed ink marks what was removed. The outside follows the postcard and a later drawing of the school. The scale is in feet, and most heights are estimated.",
+  "caption": "Cutaway from the front corner seen on the postcard, with part of the school’s roof and the gym’s roof and near walls lifted away. Dashed ink marks what was removed. The outside follows the postcard and later photographs of the school. The scale is in feet, and most heights are estimated.",
   "statusDoc": "documented",
   "statusProb": "probable",
   "legendDoc": "Documented",
@@ -121,7 +121,7 @@
    {
     "n": 8,
     "prob": true,
-    "t": "Classrooms in the wings, with desks in rows. The floor plan and the use of the center are not found."
+    "t": "Classrooms in the wings, with desks in rows. In 1922 the school also had an auditorium, an assembly room, and a library. The floor plan is not found."
    },
    {
     "n": 9,
@@ -131,7 +131,7 @@
    {
     "n": 10,
     "prob": false,
-    "t": "Gym, about 98 x 66 ft, standing by 1938. Its banks of large windows are closed up today."
+    "t": "Gym, about 98 x 66 ft, built after 1922 and standing by 1938. Its banks of large windows are closed up today."
    }
   ],
   "legendCut": "Cut away"
@@ -245,7 +245,7 @@
     "button": "1951",
     "name": "School town",
     "range": "1936 to 1958",
-    "caption": "In 1919 the York and Richland Township schools were consolidated into a two-story brick school on the rise north of the village, with kindergarten through grade twelve and a basketball gym for the Mohawks. In 1936 the roads through Metz were school bus and mail routes, and US 20 ran a mile north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, a through route with no exit for Metz. A government survey of 1938 and a second from 1960 and 1961 mark the houses in the village, so a building in both is drawn as standing in 1951. About fifty stand here, among them the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The pale buildings are ones that only one of the two surveys shows, or neither.",
+    "caption": "In 1919 the York and Richland Township schools were consolidated into a two-story brick school on the rise north of the village, with kindergarten through grade twelve. A basketball gym for the Mohawks came later, after 1922. In 1936 the roads through Metz were school bus and mail routes, and US 20 ran a mile north. In 1956 the Indiana Toll Road opened a mile and a half to the northeast, a through route with no exit for Metz. A government survey of 1938 and a second from 1960 and 1961 mark the houses in the village, so a building in both is drawn as standing in 1951. About fifty stand here, among them the school, the church, a two-part block on the southeast corner, and rows of houses and shops along Main Street and S 800 E. About a dozen of the houses and shops are probably gone today. The pale buildings are ones that only one of the two surveys shows, or neither.",
     "lenses": [
      {
       "lens": "Sociospatial",
@@ -464,9 +464,9 @@
     "name": "School gym",
     "cutaway": true,
     "use": "Basketball gym, part of the school",
-    "built": "Not found, standing by 1938",
+    "built": "After 1922, standing by 1938",
     "gone": "Standing",
-    "note": "Home court of the Mohawks. It stands behind the school and forms the north arm of the L-shaped school in the 1938 survey."
+    "note": "Home court of the Mohawks. Before it was built, the teams practiced in an old schoolhouse a mile away and then in the school auditorium. It stands behind the school and forms the north arm of the L-shaped school in the 1938 survey."
    },
    "M47": {
     "name": "Metz Volunteer Fire Department",
@@ -508,7 +508,7 @@
     "use": "School",
     "built": "By 1880",
     "gone": "Not found",
-    "note": "North of Washington Street, about 160 feet from where the 1919 school stands."
+    "note": "North of Washington Street, about 160 feet from where the 1919 school stands. It may be the old district school that still stood on the school grounds in 1922, repaired by the students for farm shop classes."
    },
    "hotel1880": {
     "name": "Hotel, 1880",
@@ -995,7 +995,7 @@
     "mill": "The place and the use are documented. The open shed, its size, and its stack are inferred.",
     "symbol": "The place is documented to within about 25 feet. Size, height, and look are inferred.",
     "traced": "Place and outline are documented. Height and look are inferred.",
-    "old": "Place, outline, brick walls, and flat roof are documented. The height and the spacing of the windows are inferred. When the pitched roof of today was added is not found.",
+    "old": "Place, outline, brick walls, curved tops, windows, and chimney follow photographs. The heights are estimated. When the pitched roof of today was added is not found.",
     "probable": "Whether it stood in this year is inferred.",
     "oldPlain": "Place, outline, brick walls, pitched roof, and large windows are documented. The height and the spacing of the windows are inferred.",
     "guess": "The lot is documented. The home itself, its date, size, and look are inferred.",

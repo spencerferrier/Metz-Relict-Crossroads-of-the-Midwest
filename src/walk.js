@@ -4,6 +4,7 @@
 // All wording comes from the text files (town.walk); none is held here.
 import * as THREE from 'three';
 import { loadJSON, loadCase } from './lib/text.js';
+import { schoolParts, toPlate } from './lib/school-shape.js';
 
 const FT = 0.3048, $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -153,7 +154,7 @@ async function main() {
   const TEX = { plain: ground('#cfc9bd', 3, .08, 3000), white: siding('#f1efe8'), tan: siding('#cdbb9b'), board: upright('#9b8f80', 10), metal: upright('#dcdedd', 16), redbrick: brick('#8f4a3a'), stone: brick('#8b7768'), orangebrick: brick('#b5673f') };
   const ROOF = { gray: shingle('#77736e'), red: shingle('#8d3b30'), board: upright('#8c8072', 14) };
   const mats = {}; const matFor = (key, map, ghost) => (mats[key + ghost] ||= new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, vertexColors: key === 'detail', ...(ghost ? { transparent: true, opacity: .42, depthWrite: false } : {}) }));
-  const C = { trim: rgb(0xfaf9f4), glass: rgb(0x33424c), door: rgb(0x6b5442), big: rgb(0xc9cbc8), stone: rgb(0x9a958b), stain: rgb(0x8a4a3c), brick: rgb(0x8f4a3a), iron: rgb(0x3b3b3d) };
+  const C = { trim: rgb(0xfaf9f4), glass: rgb(0x33424c), door: rgb(0x6b5442), big: rgb(0xc9cbc8), stone: rgb(0x9a958b), stain: rgb(0x8a4a3c), brick: rgb(0x8f4a3a), iron: rgb(0x3b3b3d), panel: rgb(0x9c5736), sky: rgb(0xb9c6c9) };
   const roadPts = walk.roads.flatMap((r) => r.pts.slice(1).flatMap((b, i) => { const a = r.pts[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6); return Array.from({ length: n }, (_, k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }));
   const rot = Math.atan2(town.transform.b, town.transform.a);
   const partsOf = (b) => {
@@ -168,10 +169,17 @@ async function main() {
   const inside = (p, x, z, m) => { const dx = x - p.c[0], dz = z - p.c[1], ca = Math.cos(p.ang), sa = Math.sin(p.ang); return Math.abs(dx * ca - dz * sa) < p.w / 2 + m && Math.abs(dx * sa + dz * ca) < p.l / 2 + m; };
   const picks = [];
   for (const B of built) {
-    const { b, parts } = B, look = b.old ? { wall: 'orangebrick', bays: 1 } : walk.looks[b.id] || {}, W = new Faces(), R = new Faces(), X = new Faces(), kin = FAM.find((f) => f.includes(b.id)) || [b.id], near = built.filter((o) => kin.includes(o.b.id)).flatMap((o) => o.parts);
+    const { b, parts } = B, look = b.old === 'M40' ? { wall: 'orangebrick' } : b.old === 'M53' ? { wall: 'orangebrick', banks: 'open' } : walk.looks[b.id] || {}, W = new Faces(), R = new Faces(), X = new Faces(), kin = FAM.find((f) => f.includes(b.id)) || [b.id], near = built.filter((o) => kin.includes(o.b.id)).flatMap((o) => o.parts);
     if (B.base === undefined) { const hs = parts.flatMap((p) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => hAt(p.c[0] + s * p.w / 2, p.c[1] + t * p.l / 2))); B.base = hs.reduce((a, v) => a + v, 0) / hs.length; }
     const small = b.text === 'osm_garage' || (b.text === 'osm_building' && parts[0].w * parts[0].l < 95);
-    parts.forEach((p, pi) => {
+    if (b.old === 'M40') {   // the school in its 1919 form, from photographs
+      const at = toPlate(b.obb);
+      for (const q of schoolParts(-4)) {
+        const P = (a, z, k) => (q.axis === 'x' ? at(k, a, z) : at(a, k, z)), F = q.m === 'brick' ? W : q.m === 'roof' ? R : X, col = F === X ? C[q.m] : null, V = q.pts.map(([a, z]) => new THREE.Vector2(a, z)), n = q.pts.length;
+        for (const t of THREE.ShapeUtils.triangulateShape(V, [])) for (const k of [q.c0, q.c1]) F.tri(...t.map((i) => P(...q.pts[i], k)), ...t.map((i) => q.pts[i].map((v) => v * FT)), col);
+        for (let i = 0; i < n; i++) { const a = q.pts[i], c = q.pts[(i + 1) % n], up = Math.abs(a[0] - c[0]) < Math.abs(a[1] - c[1]) ? 1 : 0; F.quad(P(...a, q.c0), P(...a, q.c1), P(...c, q.c1), P(...c, q.c0), [q.c0 * FT, a[up] * FT], [q.c1 * FT, a[up] * FT], [q.c1 * FT, c[up] * FT], [q.c0 * FT, c[up] * FT], col); }
+      }
+    } else parts.forEach((p, pi) => {
       const ca = Math.cos(p.ang), sa = Math.sin(p.ang), eU = [ca, -sa], eV = [sa, ca], alongU = p.along !== 'v', A = alongU ? eU : eV, N = alongU ? eV : eU, La = alongU ? p.w : p.l, Lb = alongU ? p.l : p.w, e = p.eave, r = p.ridge;
       const at = (a, n, y) => [p.c[0] + A[0] * a + N[0] * n, y, p.c[1] + A[1] * a + N[1] * n];
       if (b.roof === 'tower') {   // the 1901 entry and steeple: belfry roof measured, spire estimated from a street photograph
@@ -222,6 +230,13 @@ async function main() {
         const len = f[2];
         if (look.church) { if (f[4] === 0) for (let i = 0; i < 3; i++) { const s = (i - 1) * len * .3; if (free(f, s)) pane(f, s, 1.6, .9, 2.4, C.glass); } else if (f[1][0] > .5) { pane(f, .4, 1.9, 1.5, 2.5, C.stain, .15); } continue; }
         if (f === front && (look.bigdoor || (small && !look.shop))) { const n = look.bigdoor ? Math.max(1, Math.floor(len / 9)) : len > 6 ? 2 : 1; for (let i = 0; i < n; i++) { const s = (i - (n - 1) / 2) * Math.min(5, len / n); if (free(f, s)) pane(f, s, .3, Math.min(3.4, len / n - .8), Math.min(3, e - .7), C.big); } continue; }
+        if (look.banks) {   // the gym: a row of large windows under the eave, closed up today
+          if (f[4]) { if (f === facing('w')) pane(f, len * .3, .3, 1.8, 2.4, C.door); continue; }
+          const shut = look.banks === 'shut', bw = len / 6, wy = 9.6 * FT, wh = 7.6 * FT;
+          if (!shut) pane(f, 0, wy - .15, len, wh + .35, C.trim, 0);
+          for (let i = 0; i < 6; i++) { const s = (i - 2.5) * bw; if (!free(f, s)) continue; if (shut) { pane(f, s, wy, bw * .8, wh, C.big, 0); continue; } for (let a = 0; a < 6; a++) for (let c = 0; c < 3; c++) { const pw = bw * .8 / 6; pane([f[0], f[1], f[2], f[3] + .03, 0], s + (a - 2.5) * pw, wy + c * wh / 3, pw - .06, wh / 3 - .06, C.glass, 0); } }
+          continue;
+        }
         if (small && !look.wall) continue;
         if (f === front && look.shop) { for (const s of [-len * .28, len * .28]) if (free(f, s)) pane(f, s, .8, len * .32, 1.8, C.glass); if (free(f, 0)) pane(f, 0, .3, 1, 2.2, C.door); if (e > 6) for (let i = 0; i < 4; i++) pane(f, (i - 1.5) * len * .23, 4.4, .9, 1.6, C.glass); continue; }
         const tall = look.bays, n = Math.max(1, Math.round(len / (tall ? 2.6 : 3.3))), floors = e > 4.6 ? 2 : 1;
